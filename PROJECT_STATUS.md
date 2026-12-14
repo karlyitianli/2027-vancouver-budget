@@ -174,3 +174,4 @@ Updated: Dec 14, 2026 (evening).
     District 5, 88 officers covering DTES/Gastown/Chinatown, p. 286; $5M facility
     renovations, p. 150). Note: the document does not itemize the $33M increase itself.
   - Tests 5/5, build green.
+- Dec 14 ~2:56pm PT: Fixed the City budget page link in the Data sources section (and site-wide) from the dead vancouver.ca/home/property-development/annual-budget.aspx URL to https://vancouver.ca/your-government/budgets.aspx (Karl's m296/m297, IMG_6891).

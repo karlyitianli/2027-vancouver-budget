@@ -4,7 +4,7 @@
 export const PDF_URL =
   "https://syc.vancouver.ca/projects/2027-budget/proposed-budget-2027.pdf";
 export const BUDGET_PAGE_URL =
-  "https://vancouver.ca/home/property-development/annual-budget.aspx";
+  "https://vancouver.ca/your-government/budgets.aspx";
 
 export type Cite = { label: string; page: string };
 
