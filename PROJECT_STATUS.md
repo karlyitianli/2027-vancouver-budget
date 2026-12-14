@@ -185,3 +185,5 @@ Updated: Dec 14, 2026 (evening).
 - Dec 14 ~4:40pm PT: Page anchors offset by 4 per Karl's report (PDF's first 4 pages are covers/art with no printed number; printed p. 10 = PDF page 14). Added pdfUrlForPage()/PDF_PAGE_OFFSET=4 in budget.ts; Source lines and chat page chips now anchor to printed page + 4.
 
 - Dec 14 ~4:45pm PT: Header wordmark per Karl's feedback: green line now "Vancouver Budget Explorer", gray line now "2027".
+
+- Dec 14 ~4:48pm PT: Removed the green underline under each category header in the Questions sidebar per Karl's feedback; section headers retained.

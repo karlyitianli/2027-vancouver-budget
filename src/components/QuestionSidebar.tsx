@@ -66,7 +66,6 @@ export default function QuestionSidebar({
                     <span className="text-xs font-bold uppercase tracking-wider text-covgreen">
                       {g.label}
                     </span>
-                    <span className="mt-1.5 block h-0.5 w-8 bg-covgreen" />
                   </span>
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 text-covgreen transition-transform ${
