@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import {
-  citeText,
   PDF_URL,
   questions,
   revenueSources,
@@ -33,18 +32,26 @@ function StatCard({
 }
 
 function SourceLine({ cites }: { cites: Question["cites"] }) {
-  const text = cites.map(citeText).join(" · ");
+  const firstPage = (page: string) => {
+    const m = page.match(/\d+/);
+    return m ? Number(m[0]) : null;
+  };
   return (
     <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
-      Source:{" "}
-      <a
-        href={PDF_URL}
-        target="_blank"
-        rel="noreferrer"
-        className="font-medium text-covblue hover:underline"
-      >
-        {text}
-      </a>
+      Source: {cites[0]?.label}{" "}
+      {cites.map((c, i) => (
+        <span key={`${c.page}-${i}`}>
+          {i > 0 && <span className="text-slate-300"> · </span>}
+          <a
+            href={firstPage(c.page) ? `${PDF_URL}#page=${firstPage(c.page)}` : PDF_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="font-medium text-covblue hover:underline"
+          >
+            {c.page}
+          </a>
+        </span>
+      ))}
     </p>
   );
 }
