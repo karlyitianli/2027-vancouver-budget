@@ -101,3 +101,9 @@ Updated: Dec 14, 2026 (evening).
   services, capital plan, having a say, biggest expense). New variants "facts"
   (label/value rows) and "checks" (checklist) added to QuestionCard. Hero count
   now dynamic; data test updated to 42.
+
+- Hero rebuilt to match Figma frame 17-1813 (Karl's Dec 14 1:22pm PT request):
+  headline row first ("Vancouver's" + "2027 Budget" white badge at full headline
+  size), tagline moved below, content column now centered max-w-6xl with
+  left-aligned text, tighter headline-to-tagline spacing. Question count in the
+  tagline stays dynamic (42).
