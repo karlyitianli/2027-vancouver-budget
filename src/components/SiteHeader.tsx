@@ -24,7 +24,7 @@ export default function SiteHeader() {
         </Link>
         <nav className="flex items-center gap-5">
           <NavLink to="/" end className={navClass}>
-            Questions
+            Home
           </NavLink>
           <NavLink to="/charts" className={navClass}>
             Charts

@@ -77,3 +77,8 @@ Updated: Dec 14, 2026 (evening).
   set; pushes to main now build and deploy automatically).
 - Site target: https://karls.design/2027-vancouver-budget/ (GH Pages project
   site, custom domain to be pointed after first deploy).
+
+- Frame 17-871 comments applied (Karl's comments 12:09-12:12pm PT):
+  - Header nav first item relabeled Questions -> Home.
+  - Hero headline rewritten to "Vancouver's 2027 Budget" with "2027 Budget"
+    highlighted in the white badge (supersedes the earlier "reorder" note).

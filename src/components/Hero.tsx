@@ -20,10 +20,10 @@ export default function Hero() {
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <span className="text-5xl font-extrabold tracking-tight sm:text-6xl">
-            BUDGET
+            Vancouver's
           </span>
           <span className="bg-white px-4 py-2 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
-            VANCOUVER 2027
+            2027 Budget
           </span>
         </div>
       </div>
