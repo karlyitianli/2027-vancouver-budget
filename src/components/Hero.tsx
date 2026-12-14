@@ -1,0 +1,29 @@
+export default function Hero() {
+  return (
+    <section className="relative overflow-hidden bg-navy text-white">
+      <div
+        aria-hidden
+        className="absolute -top-24 right-[-10%] h-[200%] w-1/2 rotate-12 bg-white/5"
+      />
+      <div
+        aria-hidden
+        className="absolute -bottom-24 right-[15%] h-[200%] w-1/4 rotate-12 bg-white/5"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6">
+        <p className="max-w-xl text-sm leading-relaxed text-sky-100">
+          Plain-language answers to 11 questions about the City of
+          Vancouver's Proposed 2027 Budget. Every number is cited to a page
+          of the 363-page budget document.
+        </p>
+        <div className="mt-5 flex flex-wrap items-center gap-4">
+          <span className="text-5xl font-extrabold tracking-tight sm:text-6xl">
+            BUDGET
+          </span>
+          <span className="bg-white px-4 py-2 text-3xl font-extrabold tracking-tight text-navy sm:text-4xl">
+            VANCOUVER 2027
+          </span>
+        </div>
+      </div>
+    </section>
+  );
+}

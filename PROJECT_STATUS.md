@@ -1,32 +1,62 @@
 # PROJECT STATUS — 2027 Vancouver Budget Explorer
 
-Last updated: Dec 14, 2026 (Fo)
+Independent Q&A site that makes the City of Vancouver's Proposed 2027 Budget
+(363-page PDF) easy to read. Every number is cited to a printed page of the
+document. Live: https://karls.design/2027-vancouver-budget/ (GitHub Pages,
+deploys on push to main).
 
-## What this is
-A static web app for exploring the City of Vancouver's proposed 2027 budget in a curated Q&A format: simple questions ("What is the Vancouver budget?", "What are its primary sources?"), plain-language answers with charts, and every number cited to a page in the official budget PDF (363 pages, the single source of truth). Future milestone: a chat feature with RAG answers grounded in the same document.
+Updated: Dec 14, 2026.
 
-## Current status: planning + design, no app code yet
+## What exists now (v1, milestones 1 + home view of the Figma design)
 
-### What exists
-- `budget-explorer-plan.md` — full build plan: goal, Q&A concept with 11 starter questions, tech stack (section 3), City of Vancouver visual standards + Noto Sans typography (section 6), milestones 1-8, RAG chat milestone + its stack (sections 9-10).
-- `mockup-home.svg` / `mockup-home.png` — home-view mockup (1440x1240) in City of Vancouver visual language: navy #1e366c, blue #0074c8, green #61a644, Noto Sans with Helvetica Neue/system-ui fallback.
-- Figma file for design review: https://www.figma.com/design/VafaNRjtu7GmJAZNJlwl0J/2027-Vancouver-Budget (named "2027 Vancouver Budget", anyone-with-link can view; currently holds the imported/flat mockup work, not yet auto-layout).
+- **Home page** implementing Figma frame "Home / Split screen v2" (node 13-2):
+  - Header: City of Vancouver logo (vectors exported from the Figma frame),
+    title block, nav (Questions / Charts / Data sources / Budget report ↗ / About).
+  - Navy hero: "BUDGET / VANCOUVER 2027" headline, tagline, diagonal accents.
+  - Left sidebar: search + 11 questions grouped (Basics; Where the money comes
+    from; Where the money goes; What's changing) with one-line answers; click
+    scrolls to the card and highlights it.
+  - Right column: one answer card per question — stat cards, step cards, rate
+    rows, Recharts donut (revenue sources), horizontal bars (spend by service),
+    2026-vs-2027 police bars, and a waterfall for the 10.5% tax build-up.
+  - Footer: data source + independent-project disclaimer.
+- **Charts page**: the four charts standalone.
+- **Data sources page**: the PDF link, extraction method, page-number note.
+- **About page**: short about + open-source link.
 
-### Data source
-- Official document: City of Vancouver Proposed 2027 Budget, 363-page PDF (proposed-budget-2027.pdf), pulled from syc.vancouver.ca (requires a browser user-agent to download; the plain fetch is bot-blocked). Key numbers for the plan's sample questions were extracted from pages 4-11 (contents, capital budget highlights).
+## Data
 
-### Decisions locked
-- Stack: Vite 8 + React 19 + TypeScript, Tailwind CSS 4 + shadcn/ui, Recharts, Noto Sans font, oxlint, Vitest data-integrity checks. Static typed JSON in `src/data/`, no backend for v1.
-- Routing/deploy: React Router browser history, Vite `base: '/2027-vancouver-budget/'`, GitHub Actions to GH Pages (same workflow shape as Vigil), live at karls.design/2027-vancouver-budget.
-- RAG chat (later milestone): Cloudflare Worker chat API so GH Pages stays static; Gemini via Karl's existing Google AI Studio key; answers grounded only in the budget PDF with page citations; eval set to catch answer drift.
+- Source: https://syc.vancouver.ca/projects/2027-budget/proposed-budget-2027.pdf
+- Key numbers extracted from printed pages 6, 7, 10-11, 12, 48, 49-50:
+  $2.571B operating, $933M annual capital, 10.5% tax = 8.5% + 2.0% levy,
+  utilities 4.9% (water 3.3% / sewer 6.0% / solid waste 5.1%), median
+  single-family home +8.3% combined, police $527M→$559M (+$33M, 6%),
+  revenue shares (property tax 56%, utility 21%), $3.5B 2027-2030 capital plan
+  (~22% in 2027), waterfall 7.8% pressure − 1.3% revenue − 1.0% savings + 1.0%
+  prior direction = 6.5% + 2.0% priorities + 2.0% levy.
+- Citations use the printed page numbers ("12 | CITY OF VANCOUVER …").
+- `src/data/budget.test.ts` guards data integrity (revenue shares sum to 100,
+  amounts sum to $2,571M within rounding, waterfall arithmetic, sort order).
 
-### Next steps (in order)
-1. Scaffold the Vite/React/TS app with Tailwind 4 + shadcn/ui + Recharts (match conventions from the Vigil repo).
-2. Extract the budget's key tables/figures into `src/data/*.json` with page citations; add Vitest integrity checks (category sums must equal stated totals).
-3. Build the Q&A home view to match `mockup-home.svg`, then the per-question pages.
-4. GH Pages deploy workflow; wire karls.design/2027-vancouver-budget.
-5. Later: RAG chat milestone per plan sections 9-10.
+## Stack (same conventions as Vigil)
 
-## Repo notes
-- Nothing is deployed yet; the site does not exist at karls.design/2027-vancouver-budget.
-- Do not edit `budget-explorer-plan.md` numbers without re-checking them against the budget PDF page cited.
+- Vite 8 + React 19 + TypeScript, Tailwind 4 (Tailwind-first theme in
+  `src/index.css`), shadcn/ui components (`card`, `button`, `badge`), Recharts,
+  React Router 7 with basename `/2027-vancouver-budget/`, Noto Sans via
+  @fontsource (Helvetica/system-ui fallback), oxlint, Vitest.
+- `npm run build` = `tsc -b && vite build` + postbuild copies index.html to
+  404.html for SPA deep links.
+- GH Pages workflow at `.github/workflows/deploy.yml` (matches Vigil's).
+
+## Next steps (plan file: budget-explorer-plan.md)
+
+1. Design pass with Karl: below-the-fold cards (Q4-Q11) follow the same card
+   system as the approved frame; tune colors/spacing against the Figma file.
+2. Milestone: RAG chat (plan sections 9-10) — Cloudflare Worker chat API,
+   Gemini, answers grounded in the budget PDF with page citations.
+3. Mobile pass (design frame is desktop-only right now).
+
+## Known gaps
+
+- Charts page reuses the card charts; no dedicated chart layouts yet.
+- Q1's relative-size bar compares operating vs capital budget only.

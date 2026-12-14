@@ -1,3 +1,9 @@
 node_modules/
 dist/
-.DS_Store
+*.log
+budget-text.txt
+figma-node-13-2.png
+frame13-2.svg
+logo-check.png
+*.zip
+.github/workflows/deploy.yml
