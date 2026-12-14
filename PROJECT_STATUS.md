@@ -183,3 +183,5 @@ Updated: Dec 14, 2026 (evening).
 - Dec 14 ~4:35pm PT: Source lines reworked per Karl's feedback: one plain "Proposed 2027 Budget, City of Vancouver" label, then each cited page range as its own link ("pp. 10-11", "p. 7"), each opening the PDF in a new tab with a #page=N anchor (first page of the range). Chat panel page chips already followed this pattern.
 
 - Dec 14 ~4:40pm PT: Page anchors offset by 4 per Karl's report (PDF's first 4 pages are covers/art with no printed number; printed p. 10 = PDF page 14). Added pdfUrlForPage()/PDF_PAGE_OFFSET=4 in budget.ts; Source lines and chat page chips now anchor to printed page + 4.
+
+- Dec 14 ~4:45pm PT: Header wordmark per Karl's feedback: green line now "Vancouver Budget Explorer", gray line now "2027".

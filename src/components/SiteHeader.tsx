@@ -17,9 +17,9 @@ export default function SiteHeader() {
           <div className="hidden h-10 w-px bg-slate-200 sm:block" />
           <div className="hidden sm:block">
             <div className="text-lg font-bold leading-tight text-covgreen">
-              2027 Vancouver Budget
+              Vancouver Budget Explorer
             </div>
-            <div className="text-xs text-slate-500">Budget Explorer</div>
+            <div className="text-xs text-slate-500">2027</div>
           </div>
         </Link>
         <nav className="flex items-center gap-5">
