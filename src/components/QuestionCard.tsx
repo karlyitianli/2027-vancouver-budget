@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Check } from "lucide-react";
 import {
   PDF_URL,
+  pdfUrlForPage,
   questions,
   revenueSources,
   taxSteps,
@@ -39,11 +40,13 @@ function SourceLine({ cites }: { cites: Question["cites"] }) {
   return (
     <p className="mt-4 border-t border-slate-100 pt-3 text-xs text-slate-500">
       Source: {cites[0]?.label}{" "}
-      {cites.map((c, i) => (
+      {cites.map((c, i) => {
+        const n = firstPage(c.page);
+        return (
         <span key={`${c.page}-${i}`}>
           {i > 0 && <span className="text-slate-300"> · </span>}
           <a
-            href={firstPage(c.page) ? `${PDF_URL}#page=${firstPage(c.page)}` : PDF_URL}
+            href={n ? pdfUrlForPage(n) : PDF_URL}
             target="_blank"
             rel="noreferrer"
             className="font-medium text-covblue hover:underline"
@@ -51,7 +54,8 @@ function SourceLine({ cites }: { cites: Question["cites"] }) {
             {c.page}
           </a>
         </span>
-      ))}
+        );
+      })}
     </p>
   );
 }

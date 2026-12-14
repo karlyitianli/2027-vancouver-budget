@@ -6,6 +6,14 @@ export const PDF_URL =
 export const BUDGET_PAGE_URL =
   "https://vancouver.ca/your-government/budgets.aspx";
 
+// The PDF's first 4 pages are covers and section art with no printed page
+// number, so printed page N sits on physical PDF page N + 4. #page= anchors
+// take physical pages, hence the offset (Karl verified: printed p. 10 is
+// PDF page 14).
+export const PDF_PAGE_OFFSET = 4;
+export const pdfUrlForPage = (page: number) =>
+  `${PDF_URL}#page=${page + PDF_PAGE_OFFSET}`;
+
 export type Cite = { label: string; page: string };
 
 export const citeText = (c: Cite) =>

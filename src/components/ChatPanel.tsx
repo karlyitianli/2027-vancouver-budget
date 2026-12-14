@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { ask, type RagAnswer } from "@/lib/rag";
-import { PDF_URL } from "@/data/budget";
+import { PDF_URL, pdfUrlForPage } from "@/data/budget";
 
 type Msg =
   | { role: "user"; text: string }
@@ -28,7 +28,7 @@ const STARTERS = [
 function PageChip({ page }: { page: number }) {
   return (
     <a
-      href={`${PDF_URL}#page=${page}`}
+      href={pdfUrlForPage(page)}
       target="_blank"
       rel="noreferrer"
       className="ml-1 inline-flex shrink-0 items-center rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-covblue ring-1 ring-slate-200 hover:underline"
