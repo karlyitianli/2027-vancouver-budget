@@ -117,3 +117,34 @@ Updated: Dec 14, 2026 (evening).
   results because the filter matched only question title + blurb. Sidebar search now
   also matches category titles (FOR STUDENTS, FOR HOMEOWNERS, ...), so "student"
   surfaces the five For students Q&As.
+
+- Site title updated to "2027 - Vancouver Budget Explorer" and favicon rebuilt
+  (Karl's Dec 14 1:32-1:38pm PT requests). Favicon: vancouver.ca is
+  Cloudflare-blocked for direct asset download, so the mark is derived from the
+  in-repo City of Vancouver logo SVG (src/assets/cov-logo.svg): the lotus is
+  isolated by connected-component analysis of the rendered logo, the crop is
+  viewBox 70.5 20.5 62.6 43.45 with the CITY OF wordmark masked out (the lotus's
+  right arc passes above it; VANCOUVER sits below the crop). public/favicon.svg,
+  favicon.ico (16/32/48), apple-touch-icon.png (180), icon-512.png regenerated;
+  index.html icon links keep the /2027-vancouver-budget/ base path.
+
+- Three new Q&As (Karl's Dec 14 1:41-1:45pm PT requests), total 45:
+  - "Who are the members of the city staff?" (Basics): the budget has no staff
+    directory; it shows City Manager Donny van Dyk (p. 2) and departments led by
+    General Managers reporting to the City Manager (glossary p. 357).
+  - "How do I find my city council representative?" (Basics): council is elected
+    at large, so no ward reps; 2026-2030 council named from p. 18 (Mayor Pete
+    Fry + 10 councillors), contact via vancouver.ca.
+  - "Does the city have a budget deficit?" (Where the money goes): no operating
+    deficit - the City must balance its budget by legislation (p. 20); it does
+    carry an estimated $500M/year infrastructure renewal deficit, with 72% of
+    recreation facilities in poor or very poor condition, and the 2% levy
+    shortens the renewal gap from ~40 years to ~20 (p. 71).
+
+- Dollar examples added to q4/q5/q6 (Karl's Dec 14 1:47pm PT request), from the
+  indicative impact tables (pp. 64-65, median single-family home $2,092,000):
+  property taxes $4,042 -> $4,466 (+$424), utility fees $2,540 -> $2,665
+  (+$125), combined $6,582 -> $7,131 (+$549). Dollar lines also added to the
+  q4/q5/q6 card visuals. Data test updated to 45.
+
+- README and PROJECT_STATUS refreshed (Karl's Dec 14 1:44pm PT request).

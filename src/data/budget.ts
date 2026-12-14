@@ -35,6 +35,13 @@ export const P = {
   opExpense: { label: B, page: "p. 54" } as Cite,
   downloading: { label: B, page: "p. 27" } as Cite,
   grantNote: { label: B, page: "p. 36" } as Cite,
+  cmMsg: { label: B, page: "p. 2" } as Cite,
+  council: { label: B, page: "p. 18" } as Cite,
+  balanced: { label: B, page: "p. 20" } as Cite,
+  taxImpact: { label: B, page: "p. 64" } as Cite,
+  taxUtilityImpact: { label: B, page: "p. 65" } as Cite,
+  infraDeficit: { label: B, page: "p. 71" } as Cite,
+  glossary: { label: B, page: "p. 357" } as Cite,
 };
 
 export const totals = {
@@ -178,8 +185,42 @@ export const questions: Question[] = [
     cites: [P.intro],
   },
   {
-    id: "q3",
+    id: "q-staff",
     num: 3,
+    group: "basics",
+    groupLabel: "THE BASICS",
+    title: "Who are the members of the city staff?",
+    blurb: "City Manager Donny van Dyk; departments led by General Managers",
+    variant: "facts",
+    body: [
+      "The budget doesn't include a staff directory. What it shows is the structure: the City Manager leads the organization, and each department is run by a General Manager who reports to the City Manager. The document names the City Manager, Donny van Dyk, in his message at the front of the budget.",
+    ],
+    rows: [
+      { label: "City Manager", value: "Donny van Dyk", note: "named in his budget message" },
+      { label: "Departments", value: "Led by General Managers", note: "reporting to the City Manager" },
+    ],
+    cites: [P.cmMsg, P.glossary],
+  },
+  {
+    id: "q-council",
+    num: 4,
+    group: "basics",
+    groupLabel: "THE BASICS",
+    title: "How do I find my city council representative?",
+    blurb: "No wards: the Mayor and 10 councillors represent everyone",
+    variant: "facts",
+    body: [
+      "Vancouver's council is elected at large, so there are no ward representatives to look up: the Mayor and all ten councillors represent every resident. The budget lists the 2026-2030 council: Mayor Pete Fry, and councillors Bridget Burns, Camil Dumont, Mike Klassen, Chloe Leslie, Lucy Maloney, Sean Orr, Annette Reilly, Devyani Singh, Stephanie Smith and Solomon Yi-Kieran. Contact details for each are on vancouver.ca.",
+    ],
+    rows: [
+      { label: "Mayor", value: "Pete Fry", note: "2026-2030 term" },
+      { label: "Councillors", value: "10, elected at large", note: "represent all residents" },
+    ],
+    cites: [P.council],
+  },
+  {
+    id: "q3",
+    num: 5,
     group: "in",
     groupLabel: "WHERE THE MONEY COMES FROM",
     title: "What are the primary sources of the budget?",
@@ -192,7 +233,7 @@ export const questions: Question[] = [
   },
   {
     id: "q4",
-    num: 4,
+    num: 6,
     group: "in",
     groupLabel: "WHERE THE MONEY COMES FROM",
     title: "How much are property taxes going up?",
@@ -205,33 +246,33 @@ export const questions: Question[] = [
   },
   {
     id: "q5",
-    num: 5,
+    num: 7,
     group: "in",
     groupLabel: "WHERE THE MONEY COMES FROM",
     title: "How much are utility fees going up?",
     blurb: "Water 3.3%, sewer 6.0%, solid waste 5.1%: combined 4.9%",
     variant: "rates",
     body: [
-      "Utility fees rise 4.9% combined in 2027, following 4.2% in 2026. Utility fees are set to recover the full cost of running the utilities, and this year's increases are driven mainly by higher reserve contributions for future landfill closure and Metro Vancouver sewer levy increases, plus a 41% jump in water capital investment for pipe replacement.",
+      "Utility fees rise 4.9% combined in 2027, following 4.2% in 2026. Utility fees are set to recover the full cost of running the utilities, and this year's increases are driven mainly by higher reserve contributions for future landfill closure and Metro Vancouver sewer levy increases, plus a 41% jump in water capital investment for pipe replacement. For the median single-family home, utility fees rise $125 to $2,665 a year (water $896, sewer $1,312, solid waste $457).",
     ],
-    cites: [P.glance, P.revenueDetail],
+    cites: [P.glance, P.revenueDetail, P.taxUtilityImpact],
   },
   {
     id: "q6",
-    num: 6,
+    num: 8,
     group: "in",
     groupLabel: "WHERE THE MONEY COMES FROM",
     title: "How much more will the average homeowner pay?",
     blurb: "Median single-family home: +8.3% combined",
     variant: "rates",
     body: [
-      "For the median single-family home, the combined increase in municipal property tax and utility fees is 8.3% in 2027. The property tax portion rises 10.5% while utility fees rise 4.9%, which is why the combined figure lands lower than the tax increase alone.",
+      "For the median single-family home, the combined increase in municipal property tax and utility fees is 8.3% in 2027. The property tax portion rises 10.5% while utility fees rise 4.9%, which is why the combined figure lands lower than the tax increase alone. In dollars, the combined bill for the median single-family home goes from $6,582 to $7,131, up $549 a year.",
     ],
-    cites: [P.glance],
+    cites: [P.glance, P.taxUtilityImpact],
   },
   {
     id: "q7",
-    num: 7,
+    num: 9,
     group: "out",
     groupLabel: "WHERE THE MONEY GOES",
     title: "What is the budget going towards?",
@@ -244,7 +285,7 @@ export const questions: Question[] = [
   },
   {
     id: "q8",
-    num: 8,
+    num: 10,
     group: "out",
     groupLabel: "WHERE THE MONEY GOES",
     title: "How much is the police budget?",
@@ -257,7 +298,7 @@ export const questions: Question[] = [
   },
   {
     id: "q9",
-    num: 9,
+    num: 11,
     group: "out",
     groupLabel: "WHERE THE MONEY GOES",
     title: "What is the capital budget going towards?",
@@ -269,8 +310,26 @@ export const questions: Question[] = [
     cites: [P.capital],
   },
   {
+    id: "q-deficit",
+    num: 12,
+    group: "out",
+    groupLabel: "WHERE THE MONEY GOES",
+    title: "Does the city have a budget deficit?",
+    blurb: "No operating deficit; a $500M annual infrastructure deficit",
+    variant: "facts",
+    body: [
+      "No. Unlike federal and provincial governments, the City is required by legislation to balance its annual operating budget, and the proposed 2027 budget is balanced. What the city does carry is an infrastructure deficit: an estimated $500 million a year of renewal work left unfunded by past capital plans, with 72% of recreation facilities in poor or very poor condition. The new 2% infrastructure levy shortens the timeline for closing that renewal gap from roughly 40 years to 20.",
+    ],
+    rows: [
+      { label: "Operating budget", value: "Balanced", note: "required by legislation" },
+      { label: "Annual infrastructure deficit", value: "$500M", note: "renewal work left unfunded" },
+      { label: "Levy effect", value: "40 to 20 years", note: "timeline to close the renewal gap" },
+    ],
+    cites: [P.balanced, P.infraDeficit],
+  },
+  {
     id: "q10",
-    num: 10,
+    num: 13,
     group: "change",
     groupLabel: "WHAT'S CHANGING",
     title: "Why is the budget bigger than last year's?",
@@ -283,7 +342,7 @@ export const questions: Question[] = [
   },
   {
     id: "q11",
-    num: 11,
+    num: 14,
     group: "change",
     groupLabel: "WHAT'S CHANGING",
     title: "What's new in the 2027 budget?",
@@ -296,7 +355,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-eht",
-    num: 12,
+    num: 15,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "What's happening to the Empty Homes Tax?",
@@ -316,7 +375,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-levy",
-    num: 13,
+    num: 16,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "What is the Infrastructure Levy?",
@@ -336,7 +395,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-grant",
-    num: 14,
+    num: 17,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "Do I still qualify for the homeowner grant?",
@@ -355,7 +414,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-total",
-    num: 15,
+    num: 18,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "How much property tax does the City collect?",
@@ -375,7 +434,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-renew",
-    num: 16,
+    num: 19,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "What's being renewed or built?",
@@ -398,7 +457,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-renters",
-    num: 17,
+    num: 20,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "What does the budget do for renters?",
@@ -418,7 +477,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-eht",
-    num: 18,
+    num: 21,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "Does the Empty Homes Tax help renters?",
@@ -438,7 +497,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-services",
-    num: 19,
+    num: 22,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "What City services can renters use?",
@@ -459,7 +518,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-fees",
-    num: 20,
+    num: 23,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "Are fees going up for renters?",
@@ -479,7 +538,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-tax",
-    num: 21,
+    num: 24,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "Do renters pay property tax?",
@@ -498,7 +557,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-licences",
-    num: 22,
+    num: 25,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "Are licence and permit fees changing?",
@@ -518,7 +577,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-licdev",
-    num: 23,
+    num: 26,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "How much does the City collect in licence & development fees?",
@@ -537,7 +596,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-parking",
-    num: 24,
+    num: 27,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "What's changing for parking?",
@@ -557,7 +616,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-iml",
-    num: 25,
+    num: 28,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "What changed for the inter-municipal business licence?",
@@ -576,7 +635,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-exempt",
-    num: 26,
+    num: 29,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "What does the City give up in exemptions and grants?",
@@ -595,7 +654,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-cac",
-    num: 27,
+    num: 30,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "How do developer contributions fund amenities?",
@@ -614,7 +673,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-numbers",
-    num: 28,
+    num: 31,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "What are the headline numbers?",
@@ -636,7 +695,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-revenue",
-    num: 29,
+    num: 32,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "Which revenue lines changed most?",
@@ -658,7 +717,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-services",
-    num: 30,
+    num: 33,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "Which service lines are growing fastest?",
@@ -679,7 +738,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-downloading",
-    num: 31,
+    num: 34,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "What costs does the City absorb from other governments?",
@@ -698,7 +757,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-next",
-    num: 32,
+    num: 35,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "What happens next?",
@@ -717,7 +776,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-schools",
-    num: 33,
+    num: 36,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "Does the City fund schools?",
@@ -737,7 +796,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-childcare",
-    num: 34,
+    num: 37,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "What's in the budget for childcare?",
@@ -756,7 +815,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-parks",
-    num: 35,
+    num: 38,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "What's happening with parks and recreation?",
@@ -775,7 +834,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-library",
-    num: 36,
+    num: 39,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "What's happening with the library?",
@@ -795,7 +854,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-fees",
-    num: 37,
+    num: 40,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "Are program fees going up for families?",
@@ -815,7 +874,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-schools",
-    num: 38,
+    num: 41,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "Does the City fund your school?",
@@ -835,7 +894,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-free",
-    num: 39,
+    num: 42,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "What can you use for cheap or free?",
@@ -856,7 +915,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-building",
-    num: 40,
+    num: 43,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "What is the City building for the future?",
@@ -876,7 +935,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-say",
-    num: 41,
+    num: 44,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "How can you have a say?",
@@ -895,7 +954,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-biggest",
-    num: 42,
+    num: 45,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "What's the City's single biggest expense?",

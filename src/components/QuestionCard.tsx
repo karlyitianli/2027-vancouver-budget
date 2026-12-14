@@ -132,6 +132,9 @@ function Rates({ q }: { q: Question }) {
             <div className="mt-1 text-sm text-slate-600">Infrastructure Levy for renewing aging infrastructure</div>
           </div>
         </div>
+        <div className="text-xs text-slate-500">
+          Median single-family home: $4,042 to $4,466 City property taxes, up $424 a year.
+        </div>
       </div>
     );
   }
@@ -143,6 +146,9 @@ function Rates({ q }: { q: Question }) {
         <RateRow label="Solid waste" value="5.1%" />
         <RateRow label="Combined utility fees" value="4.9%" emphasis />
         <div className="mt-2 text-xs text-slate-500">Also proposed: Neighbourhood Energy Utility 3.2%, most user fees 5.0%.</div>
+        <div className="text-xs text-slate-500">
+          Median single-family home: $2,540 to $2,665 utility fees, up $125 a year.
+        </div>
       </div>
     );
   }
@@ -152,6 +158,7 @@ function Rates({ q }: { q: Question }) {
       <div className="text-sm text-slate-600">
         Median single-family home, combined municipal property tax and utility fees, 2027 vs 2026.
       </div>
+      <div className="text-xs text-slate-500">$6,582 to $7,131 a year, up $549.</div>
     </div>
   );
 }
