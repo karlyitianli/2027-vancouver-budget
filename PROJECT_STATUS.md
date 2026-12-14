@@ -175,3 +175,5 @@ Updated: Dec 14, 2026 (evening).
     renovations, p. 150). Note: the document does not itemize the $33M increase itself.
   - Tests 5/5, build green.
 - Dec 14 ~2:56pm PT: Fixed the City budget page link in the Data sources section (and site-wide) from the dead vancouver.ca/home/property-development/annual-budget.aspx URL to https://vancouver.ca/your-government/budgets.aspx (Karl's m296/m297, IMG_6891).
+
+- Dec 14 ~2:45pm PT: RAG chat plan written to RAG_CHAT_PLAN.md per Karl's ask (plan only, nothing built): static build-time embedding of all 363 budget pages (all-MiniLM-L6-v2), ~1MB index in public/rag/, in-browser vector search, answer = top passages with page chips + curated Q&A fallback on strong matches, chat UI on a proposed /ask route awaiting Karl's design sign-off before build.
