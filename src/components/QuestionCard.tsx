@@ -156,6 +156,35 @@ function Rates({ q }: { q: Question }) {
   );
 }
 
+function Facts({ q }: { q: Question }) {
+  return (
+    <div className="space-y-1">
+      {(q.rows ?? []).map((r) => (
+        <RateRow
+          key={r.label}
+          label={r.label}
+          value={r.value}
+          note={r.note}
+          emphasis={r.emphasis}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Checks({ q }: { q: Question }) {
+  return (
+    <ul className="space-y-2">
+      {(q.checks ?? []).map((item) => (
+        <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-covgreen" />
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function Services() {
   return <ServicesBar />;
 }
@@ -208,6 +237,8 @@ function Variant({ q }: { q: Question }) {
     capital: Capital,
     waterfall: Waterfall,
     new: New,
+    facts: () => <Facts q={q} />,
+    checks: () => <Checks q={q} />,
   };
   const Render = map[q.variant];
   return <Render />;

@@ -20,6 +20,21 @@ export const P = {
   intro: { label: B, page: "p. 48" } as Cite,
   revenueChart: { label: B, page: "p. 49" } as Cite,
   revenueDetail: { label: B, page: "p. 50" } as Cite,
+  eht: { label: B, page: "p. 56" } as Cite,
+  ehtUse: { label: B, page: "p. 206" } as Cite,
+  licenceFees: { label: B, page: "p. 51" } as Cite,
+  exemptions: { label: B, page: "p. 35" } as Cite,
+  iml: { label: B, page: "p. 232" } as Cite,
+  cac: { label: B, page: "p. 21" } as Cite,
+  userFees: { label: B, page: "p. 46" } as Cite,
+  library: { label: B, page: "p. 108" } as Cite,
+  rentalStrategy: { label: B, page: "p. 154" } as Cite,
+  rentalCapital: { label: B, page: "p. 156" } as Cite,
+  schools: { label: B, page: "p. 34" } as Cite,
+  capProjects: { label: B, page: "p. 68" } as Cite,
+  opExpense: { label: B, page: "p. 54" } as Cite,
+  downloading: { label: B, page: "p. 27" } as Cite,
+  grantNote: { label: B, page: "p. 36" } as Cite,
 };
 
 export const totals = {
@@ -106,9 +121,20 @@ export type Question = {
     | "police"
     | "capital"
     | "waterfall"
-    | "new";
+    | "new"
+    | "facts"
+    | "checks";
   body: string[];
+  rows?: QuestionRow[];
+  checks?: string[];
   cites: Cite[];
+};
+
+export type QuestionRow = {
+  label: string;
+  value: string;
+  note?: string;
+  emphasis?: boolean;
 };
 
 export const GROUPS = [
@@ -116,6 +142,12 @@ export const GROUPS = [
   { id: "in", label: "Where the money comes from" },
   { id: "out", label: "Where the money goes" },
   { id: "change", label: "What's changing" },
+  { id: "h-owner", label: "For homeowners" },
+  { id: "renter", label: "For renters" },
+  { id: "biz", label: "For small business" },
+  { id: "watcher", label: "For journalists & city watchers" },
+  { id: "parent", label: "For parents & schools" },
+  { id: "student", label: "For students" },
 ] as const;
 
 export const questions: Question[] = [
@@ -261,6 +293,626 @@ export const questions: Question[] = [
       "Beyond keeping existing services running, the 2027 budget adds funding in a few specific places.",
     ],
     cites: [P.glance, P.opHighlights, P.capital],
+  },
+  {
+    id: "h-eht",
+    num: 12,
+    group: "h-owner",
+    groupLabel: "FOR HOMEOWNERS",
+    title: "What's happening to the Empty Homes Tax?",
+    blurb: "Forecast down $25M; net revenue funds affordable housing",
+    variant: "facts",
+    body: [
+      "The Empty Homes Tax is forecast to collect $25 million less in 2027, matching a lower anticipated vacancy rate. The decrease is fully offset by transfers to the Empty Homes Tax reserve, and every dollar of net revenue the program raises still goes to affordable housing initiatives.",
+    ],
+
+    rows: [
+      { label: "Forecast change for 2027", value: "-$25M", note: "lower anticipated vacancy rate" },
+      { label: "Where net revenue goes", value: "Affordable housing", emphasis: true },
+    ],
+
+    cites: [P.eht, P.ehtUse],
+
+  },
+  {
+    id: "h-levy",
+    num: 13,
+    group: "h-owner",
+    groupLabel: "FOR HOMEOWNERS",
+    title: "What is the Infrastructure Levy?",
+    blurb: "2.0% set aside to renew aging infrastructure",
+    variant: "facts",
+    body: [
+      "On top of the 8.5% that keeps existing services running, the budget adds a 2.0% Infrastructure Levy dedicated to renewing aging infrastructure. A visible example: water capital investment jumps 41% in 2027, mostly for water pipe replacement.",
+    ],
+
+    rows: [
+      { label: "Levy", value: "2.0%", note: "separate from the 8.5% service increase" },
+      { label: "Water capital investment", value: "+41%", note: "mostly pipe replacement" },
+    ],
+
+    cites: [P.opHighlights, P.glance],
+
+  },
+  {
+    id: "h-grant",
+    num: 14,
+    group: "h-owner",
+    groupLabel: "FOR HOMEOWNERS",
+    title: "Do I still qualify for the homeowner grant?",
+    blurb: "Threshold shifts the tax split; $2.1M median home qualified in 2026",
+    variant: "facts",
+    body: [
+      "The annual homeowner grant threshold can change how taxes and fees are distributed for a median single-family home. In 2026, a median single-family home assessed at $2.1 million could qualify for the grant. Check the current threshold before assuming you qualify.",
+    ],
+
+    rows: [
+      { label: "Median single-family assessment that qualified in 2026", value: "$2.1M" },
+    ],
+
+    cites: [P.grantNote],
+
+  },
+  {
+    id: "h-total",
+    num: 15,
+    group: "h-owner",
+    groupLabel: "FOR HOMEOWNERS",
+    title: "How much property tax does the City collect?",
+    blurb: "$1,447M in 2027, 56% of operating revenue",
+    variant: "facts",
+    body: [
+      "Property tax is the City's largest revenue source by far: $1,447 million is projected for 2027, 56% of operating revenue. That is up $114 million from 2026, a combination of the proposed tax increase and new construction adding taxable properties.",
+    ],
+
+    rows: [
+      { label: "2027 property tax revenue", value: "$1,447M", note: "56% of operating revenue" },
+      { label: "Increase vs 2026", value: "+$114M", note: "tax increase plus new construction" },
+    ],
+
+    cites: [P.revenueChart, P.summary],
+
+  },
+  {
+    id: "h-renew",
+    num: 16,
+    group: "h-owner",
+    groupLabel: "FOR HOMEOWNERS",
+    title: "What's being renewed or built?",
+    blurb: "Aquatic Centre, firehalls, Cambie Bridge, seniors centres, childcare",
+    variant: "checks",
+    body: [
+      "The 2027 capital budget of $933M advances about 22% of the four-year plan, and $1.3B of previously approved projects continue alongside it. Named projects include:",
+    ],
+
+    checks: [
+      "Vancouver Aquatic Centre renewal",
+      "Firehalls No. 8 and 9",
+      "Cambie Bridge rehabilitation",
+      "Upgrades to community and seniors centres",
+      "New childcare facilities",
+    ],
+
+    cites: [P.capital, P.capProjects, P.opExpense],
+
+  },
+  {
+    id: "r-renters",
+    num: 17,
+    group: "renter",
+    groupLabel: "FOR RENTERS",
+    title: "What does the budget do for renters?",
+    blurb: "City for renters direction; ~$50M purpose-built rental over 10 years",
+    variant: "facts",
+    body: [
+      "The budget's housing direction is explicit about renters: become a city for renters that provides more secure rental housing, with equitable treatment of renters and homeowners. The capital plan carries roughly $50 million for purpose-built rental units over ten years.",
+    ],
+
+    rows: [
+      { label: "Purpose-built rental capital", value: "~$50M", note: "over 10 years" },
+      { label: "Stated direction", value: "A city for renters", note: "more secure rental housing" },
+    ],
+
+    cites: [P.rentalStrategy, P.rentalCapital],
+
+  },
+  {
+    id: "r-eht",
+    num: 18,
+    group: "renter",
+    groupLabel: "FOR RENTERS",
+    title: "Does the Empty Homes Tax help renters?",
+    blurb: "All net revenue goes to affordable housing",
+    variant: "facts",
+    body: [
+      "Yes, by design: all net revenue from the Empty Homes Tax is allocated to affordable housing initiatives. For 2027 the tax is forecast to collect $25 million less because the anticipated vacancy rate is lower, and that decrease is offset by transfers to the Empty Homes Tax reserve.",
+    ],
+
+    rows: [
+      { label: "Use of net revenue", value: "Affordable housing", emphasis: true },
+      { label: "2027 forecast change", value: "-$25M" },
+    ],
+
+    cites: [P.ehtUse, P.eht],
+
+  },
+  {
+    id: "r-services",
+    num: 19,
+    group: "renter",
+    groupLabel: "FOR RENTERS",
+    title: "What City services can renters use?",
+    blurb: "Libraries, parks and recreation are the big three",
+    variant: "checks",
+    body: [
+      "Renters do not get a utility bill or a property tax bill, so most of what the City offers you comes through shared services:",
+    ],
+
+    checks: [
+      "20 branch libraries plus the Central Library downtown",
+      "Parks and Recreation: $203M in 2027",
+      "Recreation fees that recover only a portion of facility costs",
+    ],
+
+    cites: [P.library, P.summary, P.userFees],
+
+  },
+  {
+    id: "r-fees",
+    num: 20,
+    group: "renter",
+    groupLabel: "FOR RENTERS",
+    title: "Are fees going up for renters?",
+    blurb: "Most user fees +5.0%; recreation fees stay competitive",
+    variant: "facts",
+    body: [
+      "Most user fees rise 5.0% in 2027. Recreation facility fees, such as fitness centres, swimming pools and ice rinks, are typically set to recover only a portion of delivery costs and are kept competitive.",
+    ],
+
+    rows: [
+      { label: "Most user fees", value: "+5.0%" },
+      { label: "Recreation fees", value: "Portion of cost", note: "set to stay competitive" },
+    ],
+
+    cites: [P.glance, P.userFees],
+
+  },
+  {
+    id: "r-tax",
+    num: 21,
+    group: "renter",
+    groupLabel: "FOR RENTERS",
+    title: "Do renters pay property tax?",
+    blurb: "Bills go to owners; the City's direction calls for equitable treatment",
+    variant: "facts",
+    body: [
+      "Property tax bills go to property owners, not to tenants directly, though rents can reflect a building's costs. The City's stated housing direction is equitable treatment of renters and homeowners, alongside more secure rental housing.",
+    ],
+
+    rows: [
+      { label: "Stated housing direction", value: "Equitable treatment", note: "for renters and homeowners" },
+    ],
+
+    cites: [P.rentalStrategy],
+
+  },
+  {
+    id: "b-licences",
+    num: 22,
+    group: "biz",
+    groupLabel: "FOR SMALL BUSINESS",
+    title: "Are licence and permit fees changing?",
+    blurb: "Licence fees unchanged; permit fees +3.5%",
+    variant: "facts",
+    body: [
+      "Licence fees remain unchanged in 2027 while permit fees increase by 3.5%. This lands as the City works on reducing regulatory barriers and improving service delivery for businesses.",
+    ],
+
+    rows: [
+      { label: "Business licence fees", value: "Unchanged" },
+      { label: "Permit fees", value: "+3.5%", emphasis: true },
+    ],
+
+    cites: [P.licenceFees],
+
+  },
+  {
+    id: "b-licdev",
+    num: 23,
+    group: "biz",
+    groupLabel: "FOR SMALL BUSINESS",
+    title: "How much does the City collect in licence & development fees?",
+    blurb: "$149M in 2027, up $4M (2%)",
+    variant: "facts",
+    body: [
+      "Licence and development fees are projected at $149 million for 2027, a $4 million (2%) increase over 2026. That is about 6% of operating revenue.",
+    ],
+
+    rows: [
+      { label: "2027 licence & development fees", value: "$149M", note: "+$4M (2%)" },
+    ],
+
+    cites: [P.summary],
+
+  },
+  {
+    id: "b-parking",
+    num: 24,
+    group: "biz",
+    groupLabel: "FOR SMALL BUSINESS",
+    title: "What's changing for parking?",
+    blurb: "+$6M to $102M; St. Paul's Hospital area expansion",
+    variant: "facts",
+    body: [
+      "Parking revenue rises $6 million (6%) to $102 million. The increase reflects expansion of on-street parking for the St. Paul's Hospital area.",
+    ],
+
+    rows: [
+      { label: "2027 parking revenue", value: "$102M", note: "+$6M (6%)" },
+      { label: "Driver", value: "St. Paul's area", note: "expanded on-street parking" },
+    ],
+
+    cites: [P.licenceFees, P.summary],
+
+  },
+  {
+    id: "b-iml",
+    num: 25,
+    group: "biz",
+    groupLabel: "FOR SMALL BUSINESS",
+    title: "What changed for the inter-municipal business licence?",
+    blurb: "Expanded; fewer cost burdens across municipalities",
+    variant: "facts",
+    body: [
+      "The City expanded the inter-municipal business licence, extending opportunities and reducing administrative and cost burdens for eligible businesses that operate across participating municipalities.",
+    ],
+
+    rows: [
+      { label: "Inter-municipal licence", value: "Expanded" },
+    ],
+
+    cites: [P.iml],
+
+  },
+  {
+    id: "b-exempt",
+    num: 26,
+    group: "biz",
+    groupLabel: "FOR SMALL BUSINESS",
+    title: "What does the City give up in exemptions and grants?",
+    blurb: "About $160M in 2025",
+    variant: "facts",
+    body: [
+      "In 2025 the City contributed approximately $160 million in property tax exemptions and grants to healthcare and educational institutions, as well as charitable and not-for-profit organizations, including those providing social, housing and other services.",
+    ],
+
+    rows: [
+      { label: "Exemptions & grants, 2025", value: "~$160M", note: "healthcare, education, charities" },
+    ],
+
+    cites: [P.exemptions],
+
+  },
+  {
+    id: "b-cac",
+    num: 27,
+    group: "biz",
+    groupLabel: "FOR SMALL BUSINESS",
+    title: "How do developer contributions fund amenities?",
+    blurb: "CACs: voluntary contributions when rezoning is granted",
+    variant: "facts",
+    body: [
+      "Community Amenity Contributions are voluntary public benefit contributions offered by property owners when Council grants development rights through rezoning. They can fund amenities that development levies cannot, such as new or expanded recreation facilities, libraries, and cultural and social facilities.",
+    ],
+
+    rows: [
+      { label: "Amenities CACs can fund", value: "Rec, libraries, culture", note: "wherever levies do not apply" },
+    ],
+
+    cites: [P.cac],
+
+  },
+  {
+    id: "w-numbers",
+    num: 28,
+    group: "watcher",
+    groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
+    title: "What are the headline numbers?",
+    blurb: "$2.571B operating (+7%), $933M capital, 10.5% tax",
+    variant: "facts",
+    body: [
+      "The proposed 2027 operating budget is $2.571 billion, up $171 million (7%) from 2026. The capital budget is $933 million. The property tax increase is 10.5%, made up of 8.5% for services and a 2.0% Infrastructure Levy.",
+    ],
+
+    rows: [
+      { label: "Operating budget", value: "$2.571B", note: "+$171M (7%)" },
+      { label: "Capital budget", value: "$933M", note: "annual" },
+      { label: "Property tax increase", value: "10.5%", note: "8.5% + 2.0% levy" },
+      { label: "Four-year capital plan", value: "$3.5B" },
+    ],
+
+    cites: [P.summary, P.glance, P.capital],
+
+  },
+  {
+    id: "w-revenue",
+    num: 29,
+    group: "watcher",
+    groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
+    title: "Which revenue lines changed most?",
+    blurb: "Investment income +27%; Empty Homes Tax -$25M",
+    variant: "facts",
+    body: [
+      "Investment income posts the largest percentage jump, $40 million to $51 million (+27%). The Empty Homes Tax falls $25 million on a lower anticipated vacancy rate, parking grows 6%, and program revenue dips 4%.",
+    ],
+
+    rows: [
+      { label: "Investment income", value: "+27%", note: "$40M to $51M" },
+      { label: "Empty Homes Tax", value: "-$25M", note: "lower anticipated vacancy" },
+      { label: "Parking revenue", value: "+6%", note: "$97M to $102M" },
+      { label: "Program revenue", value: "-4%", note: "$99M to $94M" },
+    ],
+
+    cites: [P.summary, P.eht],
+
+  },
+  {
+    id: "w-services",
+    num: 30,
+    group: "watcher",
+    groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
+    title: "Which service lines are growing fastest?",
+    blurb: "Police +6%, parks +6%, library +4%",
+    variant: "facts",
+    body: [
+      "Police Services grows $33 million (6%) to $559 million, the largest dollar increase among service lines. Parks and Recreation adds $12 million (6%) to $203 million, and the Library grows 4% to $72 million.",
+    ],
+
+    rows: [
+      { label: "Police Services", value: "$559M", note: "+$33M (6%)" },
+      { label: "Parks & Recreation", value: "$203M", note: "+$12M (6%)" },
+      { label: "Library", value: "$72M", note: "+$3M (4%)" },
+    ],
+
+    cites: [P.summary],
+
+  },
+  {
+    id: "w-downloading",
+    num: 31,
+    group: "watcher",
+    groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
+    title: "What costs does the City absorb from other governments?",
+    blurb: "Housing, childcare and mental health supports",
+    variant: "facts",
+    body: [
+      "The City's funding model relies heavily on property taxes, and it contributes to services such as affordable housing, childcare and mental health supports where federal and provincial governments have traditionally played a role. The City seeks funding partnerships with other levels of government, TransLink, foundations and philanthropists to support those areas.",
+    ],
+
+    rows: [
+      { label: "Shared-cost areas", value: "Housing, childcare, mental health" },
+    ],
+
+    cites: [P.downloading],
+
+  },
+  {
+    id: "w-next",
+    num: 32,
+    group: "watcher",
+    groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
+    title: "What happens next?",
+    blurb: "Council votes December 15, 2026",
+    variant: "facts",
+    body: [
+      "Council considers the proposed operating budget on December 15, 2026, and the budget is subject to Council consideration and approval, so nothing here is final until then. The full 363-page document is public, and the City's annual budget page carries the official materials.",
+    ],
+
+    rows: [
+      { label: "Council decision date", value: "Dec 15, 2026" },
+    ],
+
+    cites: [P.intro],
+
+  },
+  {
+    id: "p-schools",
+    num: 33,
+    group: "parent",
+    groupLabel: "FOR PARENTS & SCHOOLS",
+    title: "Does the City fund schools?",
+    blurb: "No; the province does. The City collects the provincial school tax",
+    variant: "facts",
+    body: [
+      "Schools are funded by the provincial government, not the City. The City does collect the provincial school tax on property tax bills, including the additional school tax on homes valued above $3 million. What the City does fund around your child's day: parks, playgrounds, libraries and recreation.",
+    ],
+
+    rows: [
+      { label: "School funding", value: "Provincial", note: "City collects the provincial school tax" },
+      { label: "Additional school tax", value: "Homes above $3M" },
+    ],
+
+    cites: [P.schools],
+
+  },
+  {
+    id: "p-childcare",
+    num: 34,
+    group: "parent",
+    groupLabel: "FOR PARENTS & SCHOOLS",
+    title: "What's in the budget for childcare?",
+    blurb: "New childcare facilities in the capital plan",
+    variant: "facts",
+    body: [
+      "The capital plan funds new childcare facilities, including childcare at the Marpole-Oakridge Community Centre. Operating impacts of new childcare facilities are also factored into the operating budget.",
+    ],
+
+    rows: [
+      { label: "Named project", value: "Marpole-Oakridge CC", note: "childcare at the community centre" },
+    ],
+
+    cites: [P.capProjects, P.opExpense],
+
+  },
+  {
+    id: "p-parks",
+    num: 35,
+    group: "parent",
+    groupLabel: "FOR PARENTS & SCHOOLS",
+    title: "What's happening with parks and recreation?",
+    blurb: "$203M, up $12M (6%)",
+    variant: "facts",
+    body: [
+      "Parks and Recreation is proposed at $203 million for 2027, up $12 million (6%). The capital side adds upgrades to community and seniors centres; the Sunset Community Centre's seniors centre addition was delivered in 2026, and Sunset Seniors Centre plus Marpole-Oakridge Community Centre appear in the current project list.",
+    ],
+
+    rows: [
+      { label: "2027 budget", value: "$203M", note: "+$12M (6%)" },
+    ],
+
+    cites: [P.summary, P.capProjects],
+
+  },
+  {
+    id: "p-library",
+    num: 36,
+    group: "parent",
+    groupLabel: "FOR PARENTS & SCHOOLS",
+    title: "What's happening with the library?",
+    blurb: "$72M, up 4%; 20 branches plus Central Library",
+    variant: "facts",
+    body: [
+      "The Library is proposed at $72 million for 2027, up $3 million (4%). Vancouver Public Library services the city through a network of 20 branch libraries and the Central Library downtown.",
+    ],
+
+    rows: [
+      { label: "2027 budget", value: "$72M", note: "+$3M (4%)" },
+      { label: "Network", value: "21 locations", note: "20 branches + Central Library" },
+    ],
+
+    cites: [P.summary, P.library],
+
+  },
+  {
+    id: "p-fees",
+    num: 37,
+    group: "parent",
+    groupLabel: "FOR PARENTS & SCHOOLS",
+    title: "Are program fees going up for families?",
+    blurb: "Most user fees +5.0%; rec fees recover a portion of costs",
+    variant: "facts",
+    body: [
+      "Most user fees rise 5.0% in 2027. Fees at recreation facilities such as fitness centres, swimming pools and ice rinks are typically set to recover only a portion of the cost of delivering the service, and the City works to keep them competitive.",
+    ],
+
+    rows: [
+      { label: "Most user fees", value: "+5.0%" },
+      { label: "Rec facility fees", value: "Portion of cost", note: "kept competitive" },
+    ],
+
+    cites: [P.glance, P.userFees],
+
+  },
+  {
+    id: "s-schools",
+    num: 38,
+    group: "student",
+    groupLabel: "FOR STUDENTS",
+    title: "Does the City fund your school?",
+    blurb: "No; the province does. The City runs what's around it",
+    variant: "facts",
+    body: [
+      "Your school is funded by the provincial government. The City's money goes to what surrounds your school day: libraries, parks, recreation centres, and services like water, waste collection and street maintenance.",
+    ],
+
+    rows: [
+      { label: "School funding", value: "Provincial" },
+      { label: "City-run services", value: "Libraries, parks, rec" },
+    ],
+
+    cites: [P.schools],
+
+  },
+  {
+    id: "s-free",
+    num: 39,
+    group: "student",
+    groupLabel: "FOR STUDENTS",
+    title: "What can you use for cheap or free?",
+    blurb: "Libraries, rec fees that only cover part of costs, parks",
+    variant: "checks",
+    body: [
+      "A library card gets you the whole network, recreation fees are deliberately set below cost, and parks are free:",
+    ],
+
+    checks: [
+      "20 branch libraries plus the Central Library downtown",
+      "Rec fees recover only a portion of facility costs",
+      "Parks & Recreation: $203M of City spending behind the parks you use",
+    ],
+
+    cites: [P.library, P.userFees, P.summary],
+
+  },
+  {
+    id: "s-building",
+    num: 40,
+    group: "student",
+    groupLabel: "FOR STUDENTS",
+    title: "What is the City building for the future?",
+    blurb: "$933M this year inside a $3.5B four-year plan",
+    variant: "facts",
+    body: [
+      "The 2027 capital budget is $933 million, about 22% of the $3.5 billion 2027-2030 plan. Big renewals underway include the Vancouver Aquatic Centre, Firehalls No. 8 and 9 and the Cambie Bridge.",
+    ],
+
+    rows: [
+      { label: "2027 capital budget", value: "$933M" },
+      { label: "Four-year plan", value: "$3.5B", note: "2027-2030" },
+    ],
+
+    cites: [P.capital],
+
+  },
+  {
+    id: "s-say",
+    num: 41,
+    group: "student",
+    groupLabel: "FOR STUDENTS",
+    title: "How can you have a say?",
+    blurb: "Council votes Dec 15; the document is public",
+    variant: "facts",
+    body: [
+      "Council considers the proposed budget on December 15, 2026, and council meetings are public. The full 363-page budget document and the City's annual budget page are online, so you can read the same numbers everyone else argues about.",
+    ],
+
+    rows: [
+      { label: "Council decision date", value: "Dec 15, 2026" },
+    ],
+
+    cites: [P.intro],
+
+  },
+  {
+    id: "s-biggest",
+    num: 42,
+    group: "student",
+    groupLabel: "FOR STUDENTS",
+    title: "What's the City's single biggest expense?",
+    blurb: "Police at $559M, then sewer and fire",
+    variant: "facts",
+    body: [
+      "Police Services is the largest single line at $559 million, up $33 million (6%). The Sewer Utility follows at $305 million and Fire & Rescue at $233 million.",
+    ],
+
+    rows: [
+      { label: "Police Services", value: "$559M", note: "+$33M (6%)" },
+      { label: "Sewer Utility", value: "$305M" },
+      { label: "Fire & Rescue", value: "$233M" },
+    ],
+
+    cites: [P.summary],
+
   },
 ];
 

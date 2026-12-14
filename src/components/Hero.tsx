@@ -1,5 +1,7 @@
 import skyline from "@/assets/vancouver-skyline.jpg";
 
+import { questions } from "@/data/budget";
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-navy text-white">
@@ -14,9 +16,9 @@ export default function Hero() {
       />
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <p className="max-w-xl text-sm leading-relaxed text-sky-100">
-          Plain-language answers to 11 questions about the City of
-          Vancouver's Proposed 2027 Budget. Every number is cited to a page
-          of the 363-page budget document.
+          Plain-language answers to {questions.length} questions about the
+          City of Vancouver's Proposed 2027 Budget. Every number is cited to
+          a page of the 363-page budget document.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-4">
           <span className="text-5xl font-extrabold tracking-tight sm:text-6xl">

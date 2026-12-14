@@ -31,7 +31,7 @@ describe("budget data integrity", () => {
 
   it("every question belongs to a known group and has citations", () => {
     const groupIds = new Set<string>(GROUPS.map((g) => g.id));
-    expect(questions.length).toBe(11);
+    expect(questions.length).toBe(42);
     for (const q of questions) {
       expect(groupIds.has(q.group)).toBe(true);
       expect(q.cites.length).toBeGreaterThan(0);

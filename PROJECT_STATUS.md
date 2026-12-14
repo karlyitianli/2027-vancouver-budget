@@ -82,3 +82,22 @@ Updated: Dec 14, 2026 (evening).
   - Header nav first item relabeled Questions -> Home.
   - Hero headline rewritten to "Vancouver's 2027 Budget" with "2027 Budget"
     highlighted in the white badge (supersedes the earlier "reorder" note).
+
+- Audience sections added (Karl's Dec 14 1:14-1:15pm PT requests, "add 6 audience
+  sections, don't replace the existing questions"): 31 new questions, total 42.
+  Sidebar now has the original four theme groups plus six audience groups, each
+  with 5+ questions grounded in the PDF (printed page numbers verified from the
+  document footer): For homeowners (Empty Homes Tax -25% no wait, -$25M forecast,
+  Infrastructure Levy, homeowner grant threshold $2.1M median, $1,447M total,
+  named capital projects), For renters (city-for-renters direction p.154,
+  ~$50M purpose-built rental over 10 years p.156, EHT net revenue -> affordable
+  housing p.206, user fees, services), For small business (licence fees
+  unchanged / permits +3.5% p.51, $149M licence & dev, parking +6% St. Paul's,
+  inter-municipal licence p.232, ~$160M exemptions & grants p.35, CACs p.21),
+  For journalists & city watchers (headline numbers, revenue movers, fastest
+  growing service lines, downloading p.27, next steps Dec 15), For parents &
+  schools (provincial school tax p.34, childcare p.68, parks $203M, library
+  $72M / 20 branches p.108, fees), For students (city vs province, free/cheap
+  services, capital plan, having a say, biggest expense). New variants "facts"
+  (label/value rows) and "checks" (checklist) added to QuestionCard. Hero count
+  now dynamic; data test updated to 42.
