@@ -161,3 +161,16 @@ Updated: Dec 14, 2026 (evening).
     City rates computed from the p. 64 table: ~0.21% median single-family, ~0.78% median
     business; doc does not print the rate itself). q4 body now cross-references it.
   - Questions: 46. Tests 5/5, build green.
+
+- Dec 14 ~1:50pm PT: chart readability fixes (Karl's IMG_1134 + IMG_7814 notes).
+  - TaxWaterfall (q4 "How much are property taxes going up?"): value labels printed on
+    every segment (+/- with proper minus sign), two-line wrapped x labels replacing the
+    overlapping single-line ticks, height 340->380. Diagnosis: labels were hover-only,
+    deltas of 1-2% rendered as short slivers against a 0-12% axis, and nine long labels
+    overlapped.
+  - PoliceCompare (q8): $527M/$559M value labels on the bars; q8 body now states police
+    is about 22% of the operating budget (computed) and names where 2027 money goes
+    (in-house Police Training Academy at 351 Abbott St, p. 285, saves $1.6M in 2027;
+    District 5, 88 officers covering DTES/Gastown/Chinatown, p. 286; $5M facility
+    renovations, p. 150). Note: the document does not itemize the $33M increase itself.
+  - Tests 5/5, build green.

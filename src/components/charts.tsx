@@ -3,6 +3,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  LabelList,
   Pie,
   PieChart,
   ResponsiveContainer,
@@ -103,6 +104,13 @@ export function PoliceCompare() {
           <Bar dataKey="amount" barSize={64} radius={[6, 6, 0, 0]}>
             <Cell fill="#9db2c8" />
             <Cell fill={NAVY} />
+            <LabelList
+              dataKey="amount"
+              position="top"
+              offset={10}
+              formatter={(v: unknown) => `$${String(v)}M`}
+              style={{ fontSize: 13, fontWeight: 700, fill: "#1e366c" }}
+            />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -114,33 +122,56 @@ export function PoliceCompare() {
   );
 }
 
+function WaterfallTick(props: { x?: number; y?: number; payload?: { value?: string } }) {
+  const words = (props.payload?.value ?? "").split(" ");
+  const mid = Math.ceil(words.length / 2);
+  const lines = words.length > 2 ? [words.slice(0, mid).join(" "), words.slice(mid).join(" ")] : words;
+  return (
+    <text x={props.x} y={(props.y ?? 0) + 10} textAnchor="middle" fontSize={10} fill="#334155">
+      {lines.map((l, i) => (
+        <tspan key={i} x={props.x} dy={i === 0 ? 0 : 11}>
+          {l}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
 export function TaxWaterfall() {
   // Waterfall via stacked bars: a transparent base lifts each delta bar.
   let running = 0;
   const data = taxSteps.map((s) => {
     if (s.kind === "start") {
       running = s.value;
-      return { label: s.label, base: 0, delta: s.value, kind: s.kind };
+      return { label: s.label, base: 0, delta: s.value, kind: s.kind, deltaLabel: "" };
     }
     if (s.kind === "total") {
       const prev = running;
       running = s.value;
-      return { label: s.label, base: 0, delta: s.value, kind: s.kind, from: prev };
+      return { label: s.label, base: 0, delta: s.value, kind: s.kind, from: prev, deltaLabel: "" };
     }
     const base = s.value < 0 ? running + s.value : running;
     running += s.value;
-    return { label: s.label, base, delta: Math.abs(s.value), kind: s.kind };
+    return { label: s.label, base, delta: Math.abs(s.value), kind: s.kind, deltaLabel: "" };
+  });
+  data.forEach((d, i) => {
+    const step = taxSteps[i];
+    d.deltaLabel =
+      d.kind === "start" || d.kind === "total"
+        ? `${step.value}%`
+        : step.value < 0
+          ? `\u2212${Math.abs(step.value)}%`
+          : `+${step.value}%`;
   });
   return (
-    <ResponsiveContainer width="100%" height={340}>
-      <BarChart data={data} margin={{ top: 24, left: 0, right: 8 }}>
+    <ResponsiveContainer width="100%" height={380}>
+      <BarChart data={data} margin={{ top: 28, bottom: 6, left: 0, right: 8 }}>
         <XAxis
           dataKey="label"
-          tick={{ fontSize: 10, fill: "#334155" }}
+          tick={<WaterfallTick />}
           interval={0}
           tickLine={false}
           axisLine={{ stroke: "#e2e8f0" }}
-          tickFormatter={(l: string) => l.replace(" ", "\u00a0")}
         />
         <YAxis
           type="number"
@@ -164,6 +195,12 @@ export function TaxWaterfall() {
         />
         <Bar dataKey="base" stackId="w" fill="transparent" />
         <Bar dataKey="delta" stackId="w" barSize={40} radius={[3, 3, 0, 0]}>
+          <LabelList
+            dataKey="deltaLabel"
+            position="top"
+            offset={10}
+            style={{ fontSize: 12, fontWeight: 700, fill: "#1e366c" }}
+          />
           {data.map((d, i) => (
             <Cell
               key={i}

@@ -47,6 +47,9 @@ export const P = {
   capAmenities: { label: B, page: "p. 112" } as Cite,
   capRenewal: { label: B, page: "p. 123" } as Cite,
   cacDetail: { label: B, page: "p. 305" } as Cite,
+  policeAcademy: { label: B, page: "p. 285" } as Cite,
+  policeDistrict: { label: B, page: "p. 286" } as Cite,
+  policeFacilities: { label: B, page: "p. 150" } as Cite,
 };
 
 export const totals = {
@@ -315,9 +318,9 @@ export const questions: Question[] = [
     blurb: "$527M in 2026 to $559M in 2027, up 6%",
     variant: "police",
     body: [
-      "Police Services is proposed at $559 million for 2027, up $33 million (6%) from the 2026 restated budget of $527 million.",
+      "Police Services is proposed at $559 million for 2027, up $33 million (6%) from the 2026 restated budget of $527 million. That is about 22% of the $2.57B operating budget. The document doesn't itemize the $33M increase; the VPD section names what 2027 money is directed at: the in-house Police Training Academy at 351 Abbott Street (opened September 2026, first class of 40 recruits, saving taxpayers $1.6 million in 2027 by replacing Justice Institute training), a dedicated District 5 patrol of 88 officers covering the Downtown Eastside, Gastown and Chinatown, and $5 million for police facility renovations in the Civic Facilities portfolio.",
     ],
-    cites: [P.summary],
+    cites: [P.summary, P.policeAcademy, P.policeDistrict, P.policeFacilities],
   },
   {
     id: "q9",
