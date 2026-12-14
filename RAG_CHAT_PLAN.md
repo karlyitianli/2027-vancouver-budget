@@ -21,7 +21,7 @@ Goal: figure out the chat UI/UX for the budget explorer before committing to any
 - No answer found above a floor: honest "couldn't find that in the budget" state, not a fake answer.
 
 ## Chat UX v1 (the part we're actually testing)
-- Lives on a dedicated `/ask` route with an "Ask" nav item; gives the pattern room and matches the existing nav, no floating bubble for now.
+- Floating chat bubble (bottom-right) that opens a right side panel on click, Karl's design call. The panel gives the conversation its own surface without pulling people off the page they are reading.
 - Empty state: 4-6 starter questions seeded from the curated 46.
 - Layout: user bubbles right, answer cards left, page chips inline.
 - "Searching the budget..." indicator while the embed runs (matters on first query).
@@ -35,6 +35,9 @@ Goal: figure out the chat UI/UX for the budget explorer before committing to any
 
 ## Phase 2 (separate decision)
 - Keep the retrieval layer; swap the answer layer for an LLM on a small serverless endpoint (Cloudflare Worker or similar) with key management and per-query cost. Same `/ask` UI, same citations.
+
+## Updated Dec 14 ~3:30pm
+- Karl picked the floating chat bubble opening a right side panel on click (replacing the earlier /ask route idea).
 
 ## Definition of done for v1
 - 20-question test list (I'll write it into the repo with the script) retrieves the correct page for at least 17 of 20.

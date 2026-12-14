@@ -1,0 +1,240 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowUp,
+  Building2,
+  FileText,
+  Home,
+  MessageCircle,
+  Percent,
+  Scale,
+  ThumbsDown,
+  ThumbsUp,
+  X,
+} from "lucide-react";
+import { ask, type RagAnswer } from "@/lib/rag";
+import { PDF_URL } from "@/data/budget";
+
+type Msg =
+  | { role: "user"; text: string }
+  | { role: "assistant"; answer: RagAnswer | null; failed?: boolean };
+
+const STARTERS = [
+  { icon: Scale, text: "How much is the police budget?" },
+  { icon: Home, text: "What's in the budget for renters?" },
+  { icon: Percent, text: "What is the property tax rate?" },
+  { icon: Building2, text: "What's being built with the capital budget?" },
+];
+
+function PageChip({ page }: { page: number }) {
+  return (
+    <a
+      href={`${PDF_URL}#page=${page}`}
+      target="_blank"
+      rel="noreferrer"
+      className="ml-1 inline-flex shrink-0 items-center rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-covblue ring-1 ring-slate-200 hover:underline"
+    >
+      p. {page}
+    </a>
+  );
+}
+
+function AnswerBody({ answer }: { answer: RagAnswer }) {
+  return (
+    <div className="space-y-3">
+      {answer.qa && (
+        <a
+          href={PDF_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="block rounded-xl border border-slate-200 bg-page p-3 transition hover:border-covblue/40"
+        >
+          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+            Question {answer.qa.num}
+          </div>
+          <div className="mt-0.5 font-bold text-navy">{answer.qa.title}</div>
+          <div className="mt-1 text-sm text-slate-600">{answer.qa.blurb}</div>
+        </a>
+      )}
+      {answer.passages.map((p, i) => (
+        <div key={i} className="rounded-xl bg-page p-3">
+          <p className="text-sm leading-relaxed text-slate-700">
+            <FileText className="mr-1 inline h-3.5 w-3.5 text-slate-400" />
+            {p.text.length > 340 ? p.text.slice(0, 340) + "…" : p.text}
+            <PageChip page={p.page} />
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function ChatPanel() {
+  const [open, setOpen] = useState(false);
+  const [msgs, setMsgs] = useState<Msg[]>([]);
+  const [input, setInput] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState<Record<number, "up" | "down">>({});
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
+  }, [msgs, open]);
+
+  async function submit(text: string) {
+    const q = text.trim();
+    if (!q || busy) return;
+    setInput("");
+    setMsgs((m) => [...m, { role: "user", text: q }, { role: "assistant", answer: null }]);
+    setBusy(true);
+    try {
+      const answer = await ask(q);
+      setMsgs((m) => {
+        const next = [...m];
+        next[next.length - 1] = { role: "assistant", answer };
+        return next;
+      });
+    } catch {
+      setMsgs((m) => {
+        const next = [...m];
+        next[next.length - 1] = { role: "assistant", answer: null, failed: true };
+        return next;
+      });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <button
+        onClick={() => setOpen(true)}
+        aria-label="Ask about the budget"
+        className="fixed bottom-5 right-5 z-50 flex items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:scale-105 hover:bg-covblue"
+        style={{ height: 52, width: 52 }}
+      >
+        <MessageCircle className="h-6 w-6" />
+      </button>
+
+      <aside
+        aria-hidden={!open}
+        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-[420px] flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <header className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+          <div className="flex items-center gap-2.5">
+            <img
+              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              alt=""
+              className="h-8 w-8 rounded-full bg-white shadow-sm"
+            />
+            <div>
+              <div className="text-sm font-bold text-navy">Budget chat</div>
+              <div className="text-xs text-slate-500">Ask the 2027 budget document</div>
+            </div>
+          </div>
+          <button
+            onClick={() => setOpen(false)}
+            aria-label="Close chat"
+            className="rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </header>
+
+        <div ref={listRef} className="flex-1 overflow-y-auto px-4 py-4">
+          {msgs.length === 0 ? (
+            <div className="flex h-full flex-col items-center justify-center gap-5 text-center">
+              <img
+                src={`${import.meta.env.BASE_URL}favicon.svg`}
+                alt=""
+                className="h-14 w-14 rounded-full bg-white shadow-md"
+              />
+              <h2 className="text-xl font-bold text-slate-800">How can I help you today?</h2>
+              <div className="w-full space-y-1 text-left">
+                {STARTERS.map((s) => (
+                  <button
+                    key={s.text}
+                    onClick={() => submit(s.text)}
+                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50"
+                  >
+                    <s.icon className="text-slate-400" style={{ height: 18, width: 18 }} />
+                    {s.text}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {msgs.map((m, i) =>
+                m.role === "user" ? (
+                  <div key={i} className="flex justify-end">
+                    <div className="max-w-[85%] rounded-2xl rounded-br-md bg-navy px-4 py-2.5 text-sm text-white">
+                      {m.text}
+                    </div>
+                  </div>
+                ) : (
+                  <div key={i}>
+                    {m.failed ? (
+                      <div className="rounded-xl bg-page p-3 text-sm text-slate-600">
+                        Couldn't search the budget just now. Try again in a moment.
+                      </div>
+                    ) : m.answer === null ? (
+                      <div className="flex items-center gap-2 text-sm text-slate-500">
+                        <span className="h-2 w-2 animate-pulse rounded-full bg-covblue" />
+                        Searching the budget...
+                      </div>
+                    ) : (
+                      <div className="space-y-1">
+                        <AnswerBody answer={m.answer} />
+                        <div className="flex gap-1 pt-1 text-slate-300">
+                          {(["up", "down"] as const).map((v) => (
+                            <button
+                              key={v}
+                              onClick={() => setFeedback((f) => ({ ...f, [i]: v }))}
+                              className={`rounded-full p-1.5 transition hover:bg-slate-100 ${
+                                feedback[i] === v ? "text-covblue" : "hover:text-slate-500"
+                              }`}
+                              aria-label={v === "up" ? "Helpful" : "Not helpful"}
+                            >
+                              {v === "up" ? <ThumbsUp className="h-3.5 w-3.5" /> : <ThumbsDown className="h-3.5 w-3.5" />}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )
+              )}
+            </div>
+          )}
+        </div>
+
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit(input);
+          }}
+          className="border-t border-slate-200 p-3"
+        >
+          <div className="flex items-end gap-2 rounded-2xl border border-slate-200 bg-white p-2 focus-within:border-covblue/50">
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask about the 2027 budget..."
+              className="min-w-0 flex-1 bg-transparent px-2 py-1.5 text-sm text-slate-800 outline-none placeholder:text-slate-400"
+            />
+            <button
+              type="submit"
+              disabled={!input.trim() || busy}
+              aria-label="Send"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-white transition hover:bg-covblue disabled:opacity-30"
+            >
+              <ArrowUp style={{ height: 18, width: 18 }} />
+            </button>
+          </div>
+        </form>
+      </aside>
+    </>
+  );
+}

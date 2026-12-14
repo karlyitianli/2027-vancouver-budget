@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ChatPanel from "@/components/ChatPanel";
 import { About, Charts, DataSources, Home } from "@/pages";
 
 export default function App() {
@@ -17,6 +18,7 @@ export default function App() {
         </Routes>
       </main>
       <SiteFooter />
+      <ChatPanel />
     </div>
   );
 }
