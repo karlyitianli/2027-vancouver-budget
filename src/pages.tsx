@@ -28,7 +28,7 @@ export function Home() {
 
 function ChartCard({ title, note, children }: { title: string; note: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+    <div className="rounded-xl border border-slate-200 bg-white p-5 sm:p-7">
       <h2 className="text-lg font-extrabold text-navy">{title}</h2>
       <p className="mt-1 max-w-2xl text-sm text-slate-600">{note}</p>
       <div className="mt-4">{children}</div>

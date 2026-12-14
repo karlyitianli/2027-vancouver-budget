@@ -1,13 +1,16 @@
+import skyline from "@/assets/vancouver-skyline.jpg";
+
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-navy text-white">
-      <div
-        aria-hidden
-        className="absolute -top-24 right-[-10%] h-[200%] w-1/2 rotate-12 bg-white/5"
+      <img
+        src={skyline}
+        alt="Vancouver skyline and False Creek"
+        className="absolute inset-0 h-full w-full object-cover"
       />
       <div
         aria-hidden
-        className="absolute -bottom-24 right-[15%] h-[200%] w-1/4 rotate-12 bg-white/5"
+        className="absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-navy/30"
       />
       <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6">
         <p className="max-w-xl text-sm leading-relaxed text-sky-100">

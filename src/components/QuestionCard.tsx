@@ -217,7 +217,7 @@ export function QuestionCard({ q }: { q: Question }) {
   return (
     <article
       id={q.id}
-      className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7"
+      className="scroll-mt-24 rounded-xl border border-slate-200 bg-white p-5 sm:p-7"
     >
       <div className="flex items-baseline justify-between">
         <div className="text-xs font-bold uppercase tracking-wider text-covgreen">

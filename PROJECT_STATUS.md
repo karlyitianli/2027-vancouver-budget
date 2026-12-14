@@ -5,14 +5,16 @@ Independent Q&A site that makes the City of Vancouver's Proposed 2027 Budget
 document. Live: https://karls.design/2027-vancouver-budget/ (GitHub Pages,
 deploys on push to main).
 
-Updated: Dec 14, 2026.
+Updated: Dec 14, 2026 (evening).
 
 ## What exists now (v1, milestones 1 + home view of the Figma design)
 
 - **Home page** implementing Figma frame "Home / Split screen v2" (node 13-2):
   - Header: City of Vancouver logo (vectors exported from the Figma frame),
     title block, nav (Questions / Charts / Data sources / Budget report ↗ / About).
-  - Navy hero: "BUDGET / VANCOUVER 2027" headline, tagline, diagonal accents.
+  - Navy hero: "BUDGET / VANCOUVER 2027" headline and tagline over a
+    Vancouver skyline photo (licensed stock image) with a navy gradient
+    overlay, per Karl's Dec 14 Figma comment replacing the gradient look.
   - Left sidebar: search + 11 questions grouped (Basics; Where the money comes
     from; Where the money goes; What's changing) with one-line answers; click
     scrolls to the card and highlights it.
@@ -60,3 +62,18 @@ Updated: Dec 14, 2026.
 
 - Charts page reuses the card charts; no dedicated chart layouts yet.
 - Q1's relative-size bar compares operating vs capital budget only.
+
+## Dec 14 evening update
+
+- Figma comments applied (file "2027 Vancouver Budget", Karl's comments Dec 14):
+  - Hero background is now a Vancouver skyline photo (stock, licensed) under a
+    navy gradient instead of the flat/gradient blue (comment on node 13-2).
+  - Card drop shadows removed site-wide (comment on node 10-2); cards are now
+    flat white with a border. The right-column scrollable answer-card feed
+    matches the other comment on node 10-2 (was already built that way).
+- Deploy: `.github/workflows/deploy.yml` (node 22, npm ci, build, GH Pages
+  deploy, concurrency group `pages`, same pattern as Vigil). Repo Settings >
+  Pages source switched to GitHub Actions (first run failed before this was
+  set; pushes to main now build and deploy automatically).
+- Site target: https://karls.design/2027-vancouver-budget/ (GH Pages project
+  site, custom domain to be pointed after first deploy).
