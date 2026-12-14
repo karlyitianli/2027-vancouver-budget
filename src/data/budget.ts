@@ -42,6 +42,11 @@ export const P = {
   taxUtilityImpact: { label: B, page: "p. 65" } as Cite,
   infraDeficit: { label: B, page: "p. 71" } as Cite,
   glossary: { label: B, page: "p. 357" } as Cite,
+  taxRate: { label: B, page: "p. 34" } as Cite,
+  capChildcare: { label: B, page: "p. 70" } as Cite,
+  capAmenities: { label: B, page: "p. 112" } as Cite,
+  capRenewal: { label: B, page: "p. 123" } as Cite,
+  cacDetail: { label: B, page: "p. 305" } as Cite,
 };
 
 export const totals = {
@@ -219,8 +224,26 @@ export const questions: Question[] = [
     cites: [P.council],
   },
   {
-    id: "q3",
+    id: "q-rate",
     num: 5,
+    group: "basics",
+    groupLabel: "THE BASICS",
+    title: "What is the property tax rate?",
+    blurb: "Levy divided by assessed value, set per class; about 0.21% for homes",
+    variant: "facts",
+    body: [
+      "The 10.5% you hear about is the increase, not the rate. The rate itself is set fresh every year: Council divides the total tax levy it wants to collect by the total assessed value of each property class from BC Assessment. Because the levy is what Council decides, rising property values don't raise more revenue; they just lower the rate. The budget doesn't print the rate as a number, but its own dollar example implies one: the median single-family home ($2,092,000 assessed) pays $4,466 in City property taxes, an effective City rate of about 0.21% (business property works out to about 0.78%). Your bill also includes school, TransLink and other regional levies the City collects but doesn't set.",
+    ],
+    rows: [
+      { label: "How the rate is set", value: "Levy divided by assessed value", note: "per property class, each year" },
+      { label: "Median single-family home", value: "About 0.21%", note: "$4,466 on $2,092,000 assessed (computed from p. 64)" },
+      { label: "Median business property", value: "About 0.78%", note: "$9,163 on $1,177,000 assessed (computed from p. 64)" },
+    ],
+    cites: [P.taxRate, P.taxImpact],
+  },
+  {
+    id: "q3",
+    num: 6,
     group: "in",
     groupLabel: "WHERE THE MONEY COMES FROM",
     title: "What are the primary sources of the budget?",
@@ -233,20 +256,20 @@ export const questions: Question[] = [
   },
   {
     id: "q4",
-    num: 6,
+    num: 7,
     group: "in",
     groupLabel: "WHERE THE MONEY COMES FROM",
     title: "How much are property taxes going up?",
     blurb: "10.5%: 8.5% + a 2.0% infrastructure levy",
     variant: "rates",
     body: [
-      "The proposed property tax increase is 10.5%. Of that, 8.5% maintains existing City services, addresses operating cost pressures and advances Council priorities, and a 2.0% Infrastructure Levy funds renewal of the City's aging infrastructure.",
+      "The proposed property tax increase is 10.5%. Of that, 8.5% maintains existing City services, addresses operating cost pressures and advances Council priorities, and a 2.0% Infrastructure Levy funds renewal of the City's aging infrastructure. That 10.5% is the change to the rate, not the rate itself; the budget's approach to setting the rate is in the 'What is the property tax rate?' answer.",
     ],
     cites: [P.glance, P.opHighlights],
   },
   {
     id: "q5",
-    num: 7,
+    num: 8,
     group: "in",
     groupLabel: "WHERE THE MONEY COMES FROM",
     title: "How much are utility fees going up?",
@@ -259,7 +282,7 @@ export const questions: Question[] = [
   },
   {
     id: "q6",
-    num: 8,
+    num: 9,
     group: "in",
     groupLabel: "WHERE THE MONEY COMES FROM",
     title: "How much more will the average homeowner pay?",
@@ -272,7 +295,7 @@ export const questions: Question[] = [
   },
   {
     id: "q7",
-    num: 9,
+    num: 10,
     group: "out",
     groupLabel: "WHERE THE MONEY GOES",
     title: "What is the budget going towards?",
@@ -285,7 +308,7 @@ export const questions: Question[] = [
   },
   {
     id: "q8",
-    num: 10,
+    num: 11,
     group: "out",
     groupLabel: "WHERE THE MONEY GOES",
     title: "How much is the police budget?",
@@ -298,7 +321,7 @@ export const questions: Question[] = [
   },
   {
     id: "q9",
-    num: 11,
+    num: 12,
     group: "out",
     groupLabel: "WHERE THE MONEY GOES",
     title: "What is the capital budget going towards?",
@@ -311,7 +334,7 @@ export const questions: Question[] = [
   },
   {
     id: "q-deficit",
-    num: 12,
+    num: 13,
     group: "out",
     groupLabel: "WHERE THE MONEY GOES",
     title: "Does the city have a budget deficit?",
@@ -329,7 +352,7 @@ export const questions: Question[] = [
   },
   {
     id: "q10",
-    num: 13,
+    num: 14,
     group: "change",
     groupLabel: "WHAT'S CHANGING",
     title: "Why is the budget bigger than last year's?",
@@ -342,7 +365,7 @@ export const questions: Question[] = [
   },
   {
     id: "q11",
-    num: 14,
+    num: 15,
     group: "change",
     groupLabel: "WHAT'S CHANGING",
     title: "What's new in the 2027 budget?",
@@ -355,7 +378,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-eht",
-    num: 15,
+    num: 16,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "What's happening to the Empty Homes Tax?",
@@ -375,7 +398,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-levy",
-    num: 16,
+    num: 17,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "What is the Infrastructure Levy?",
@@ -395,7 +418,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-grant",
-    num: 17,
+    num: 18,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "Do I still qualify for the homeowner grant?",
@@ -414,7 +437,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-total",
-    num: 18,
+    num: 19,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "How much property tax does the City collect?",
@@ -434,7 +457,7 @@ export const questions: Question[] = [
   },
   {
     id: "h-renew",
-    num: 19,
+    num: 20,
     group: "h-owner",
     groupLabel: "FOR HOMEOWNERS",
     title: "What's being renewed or built?",
@@ -445,19 +468,20 @@ export const questions: Question[] = [
     ],
 
     checks: [
-      "Vancouver Aquatic Centre renewal",
-      "Firehalls No. 8 and 9",
-      "Cambie Bridge rehabilitation",
-      "Upgrades to community and seniors centres",
-      "New childcare facilities",
+      "Childcare at Marpole-Oakridge Community Centre (167 East 36th Ave) and Little Mountain Neighbourhood House",
+      "Childcare at Urban Native Youth Centre and Downtown South Firehall No. 8",
+      "Oakridge Civic Centre: 70,000 sq ft of new community centre, seniors centre, childcare and library space (2027)",
+      "Roundhouse Community Centre HVAC and roofing renewal",
+      "Sunset Seniors Centre addition (11,000 sq ft) and Marpole Community Centre expansion (34,000 to 42,000 sq ft), both completed in 2026",
+      "New seniors centre on West Broadway and seven daycares (350 spaces) secured through developer contributions",
     ],
 
-    cites: [P.capital, P.capProjects, P.opExpense],
+    cites: [P.capital, P.capProjects, P.capChildcare, P.capAmenities, P.capRenewal, P.cacDetail],
 
   },
   {
     id: "r-renters",
-    num: 20,
+    num: 21,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "What does the budget do for renters?",
@@ -477,7 +501,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-eht",
-    num: 21,
+    num: 22,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "Does the Empty Homes Tax help renters?",
@@ -497,7 +521,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-services",
-    num: 22,
+    num: 23,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "What City services can renters use?",
@@ -518,7 +542,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-fees",
-    num: 23,
+    num: 24,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "Are fees going up for renters?",
@@ -538,7 +562,7 @@ export const questions: Question[] = [
   },
   {
     id: "r-tax",
-    num: 24,
+    num: 25,
     group: "renter",
     groupLabel: "FOR RENTERS",
     title: "Do renters pay property tax?",
@@ -557,7 +581,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-licences",
-    num: 25,
+    num: 26,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "Are licence and permit fees changing?",
@@ -577,7 +601,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-licdev",
-    num: 26,
+    num: 27,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "How much does the City collect in licence & development fees?",
@@ -596,7 +620,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-parking",
-    num: 27,
+    num: 28,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "What's changing for parking?",
@@ -616,7 +640,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-iml",
-    num: 28,
+    num: 29,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "What changed for the inter-municipal business licence?",
@@ -635,7 +659,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-exempt",
-    num: 29,
+    num: 30,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "What does the City give up in exemptions and grants?",
@@ -654,7 +678,7 @@ export const questions: Question[] = [
   },
   {
     id: "b-cac",
-    num: 30,
+    num: 31,
     group: "biz",
     groupLabel: "FOR SMALL BUSINESS",
     title: "How do developer contributions fund amenities?",
@@ -673,7 +697,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-numbers",
-    num: 31,
+    num: 32,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "What are the headline numbers?",
@@ -695,7 +719,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-revenue",
-    num: 32,
+    num: 33,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "Which revenue lines changed most?",
@@ -717,7 +741,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-services",
-    num: 33,
+    num: 34,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "Which service lines are growing fastest?",
@@ -738,7 +762,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-downloading",
-    num: 34,
+    num: 35,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "What costs does the City absorb from other governments?",
@@ -757,7 +781,7 @@ export const questions: Question[] = [
   },
   {
     id: "w-next",
-    num: 35,
+    num: 36,
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "What happens next?",
@@ -776,7 +800,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-schools",
-    num: 36,
+    num: 37,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "Does the City fund schools?",
@@ -796,7 +820,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-childcare",
-    num: 37,
+    num: 38,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "What's in the budget for childcare?",
@@ -815,7 +839,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-parks",
-    num: 38,
+    num: 39,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "What's happening with parks and recreation?",
@@ -834,7 +858,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-library",
-    num: 39,
+    num: 40,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "What's happening with the library?",
@@ -854,7 +878,7 @@ export const questions: Question[] = [
   },
   {
     id: "p-fees",
-    num: 40,
+    num: 41,
     group: "parent",
     groupLabel: "FOR PARENTS & SCHOOLS",
     title: "Are program fees going up for families?",
@@ -874,7 +898,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-schools",
-    num: 41,
+    num: 42,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "Does the City fund your school?",
@@ -894,7 +918,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-free",
-    num: 42,
+    num: 43,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "What can you use for cheap or free?",
@@ -915,7 +939,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-building",
-    num: 43,
+    num: 44,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "What is the City building for the future?",
@@ -935,7 +959,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-say",
-    num: 44,
+    num: 45,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "How can you have a say?",
@@ -954,7 +978,7 @@ export const questions: Question[] = [
   },
   {
     id: "s-biggest",
-    num: 45,
+    num: 46,
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "What's the City's single biggest expense?",

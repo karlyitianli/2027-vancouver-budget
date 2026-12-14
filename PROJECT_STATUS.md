@@ -148,3 +148,16 @@ Updated: Dec 14, 2026 (evening).
   q4/q5/q6 card visuals. Data test updated to 45.
 
 - README and PROJECT_STATUS refreshed (Karl's Dec 14 1:44pm PT request).
+
+- Dec 14 ~1:45pm PT: two content updates.
+  - Named capital projects in h-renew "What's being renewed or built?": childcare at
+    Marpole-Oakridge CC (167 East 36th Ave) + Little Mountain Neighbourhood House (p. 68),
+    childcare at Urban Native Youth Centre + Downtown South Firehall No. 8 (p. 70),
+    Oakridge Civic Centre 70,000 sq ft (p. 112), Roundhouse CC HVAC/roofing (p. 123),
+    Sunset Seniors + Marpole CC expansions completed 2026 (p. 112), West Broadway seniors
+    centre + 7 daycares/350 spaces via CACs (p. 305).
+  - New Basics Q&A q-rate "What is the property tax rate?" (p. 34 mechanism: levy divided
+    by assessment base per property class; rising values don't raise revenue; effective
+    City rates computed from the p. 64 table: ~0.21% median single-family, ~0.78% median
+    business; doc does not print the rate itself). q4 body now cross-references it.
+  - Questions: 46. Tests 5/5, build green.
