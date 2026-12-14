@@ -107,3 +107,8 @@ Updated: Dec 14, 2026 (evening).
   size), tagline moved below, content column now centered max-w-6xl with
   left-aligned text, tighter headline-to-tagline spacing. Question count in the
   tagline stays dynamic (42).
+
+- Sidebar rebuilt per frame 13-53 + Karl's Dec 14 1:25pm PT asks: card wraps the
+  panel ("Questions" heading, count pill, right-aligned search icon, numbered
+  questions, active highlight), and each category is collapsible with a caret
+  toggle (all open by default, auto-expanded while searching).

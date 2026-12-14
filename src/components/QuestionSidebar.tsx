@@ -1,7 +1,10 @@
 import { useMemo, useState } from "react";
-import { Search } from "lucide-react";
+import { ChevronDown, Search } from "lucide-react";
 import { GROUPS, questions, type Question } from "@/data/budget";
 
+// Card-wrapped panel per Figma frame 13-53: "Questions" heading with a count
+// pill, right-aligned search icon, numbered questions, green group headings.
+// Categories are collapsible via caret toggles (Karl, Dec 14).
 export default function QuestionSidebar({
   active,
   onSelect,
@@ -10,6 +13,9 @@ export default function QuestionSidebar({
   onSelect: (q: Question) => void;
 }) {
   const [query, setQuery] = useState("");
+  const [closed, setClosed] = useState<Record<string, boolean>>({});
+  const searching = query.trim().length > 0;
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return questions;
@@ -19,52 +25,99 @@ export default function QuestionSidebar({
     );
   }, [query]);
 
+  const toggle = (id: string) => setClosed((c) => ({ ...c, [id]: !c[id] }));
+
   return (
     <aside className="self-start lg:sticky lg:top-6">
-      <div className="relative mb-5">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search questions"
-          className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-700 placeholder:text-slate-400 focus:border-covblue focus:outline-none focus:ring-2 focus:ring-covblue/20"
-        />
-      </div>
-      <nav className="space-y-5">
-        {GROUPS.map((g) => {
-          const items = visible.filter((q) => q.group === g.id);
-          if (items.length === 0) return null;
-          return (
-            <div key={g.id}>
-              <div className="text-xs font-bold uppercase tracking-wider text-covgreen">
-                {g.label}
+      <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="flex items-center justify-between">
+          <h2 className="text-2xl font-extrabold text-navy">Questions</h2>
+          <span className="rounded-full bg-accent px-3 py-1 text-sm font-bold text-covblue">
+            {visible.length}
+          </span>
+        </div>
+        <div className="relative mt-4">
+          <input
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search the questions..."
+            className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-4 pr-10 text-sm text-slate-700 placeholder:text-slate-400 focus:border-covblue focus:outline-none focus:ring-2 focus:ring-covblue/20"
+          />
+          <Search className="absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-covblue" />
+        </div>
+        <nav className="mt-5 space-y-5">
+          {GROUPS.map((g) => {
+            const items = visible.filter((q) => q.group === g.id);
+            if (items.length === 0) return null;
+            const open = searching || !closed[g.id];
+            return (
+              <div key={g.id}>
+                <button
+                  type="button"
+                  onClick={() => toggle(g.id)}
+                  aria-expanded={open}
+                  className="flex w-full items-center justify-between gap-2 text-left"
+                >
+                  <span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-covgreen">
+                      {g.label}
+                    </span>
+                    <span className="mt-1.5 block h-0.5 w-8 bg-covgreen" />
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 shrink-0 text-covgreen transition-transform ${
+                      open ? "" : "-rotate-90"
+                    }`}
+                  />
+                </button>
+                {open && (
+                  <ul className="mt-2 space-y-1">
+                    {items.map((q) => {
+                      const isActive = active === q.id;
+                      return (
+                        <li key={q.id}>
+                          <button
+                            type="button"
+                            onClick={() => onSelect(q)}
+                            className={`flex w-full items-start gap-2 rounded-lg px-3 py-2 text-left transition-colors ${
+                              isActive ? "bg-accent" : "hover:bg-page"
+                            }`}
+                          >
+                            <span
+                              className={`text-sm font-bold ${
+                                isActive ? "text-covgreen" : "text-covblue"
+                              }`}
+                            >
+                              {q.num}.
+                            </span>
+                            <span className="min-w-0">
+                              <span
+                                className={`block text-sm font-bold ${
+                                  isActive ? "text-navy" : "text-covblue"
+                                }`}
+                              >
+                                {q.title}
+                              </span>
+                              <span className="mt-0.5 block text-xs text-slate-500">
+                                {q.blurb}
+                              </span>
+                            </span>
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
               </div>
-              <div className="mt-1.5 mb-3 h-0.5 w-8 bg-covgreen" />
-              <ul className="space-y-1">
-                {items.map((q) => (
-                  <li key={q.id}>
-                    <button
-                      type="button"
-                      onClick={() => onSelect(q)}
-                      className={`w-full rounded-lg px-3 py-2 text-left transition-colors ${
-                        active === q.id ? "bg-accent" : "hover:bg-white"
-                      }`}
-                    >
-                      <div className={`text-sm font-bold ${active === q.id ? "text-navy" : "text-covblue"}`}>
-                        {q.title}
-                      </div>
-                      <div className="mt-0.5 text-xs text-slate-500">{q.blurb}</div>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          );
-        })}
-        {visible.length === 0 && (
-          <p className="text-sm text-slate-500">No questions match “{query}”.</p>
-        )}
-      </nav>
+            );
+          })}
+          {visible.length === 0 && (
+            <p className="text-sm text-slate-500">
+              No questions match &ldquo;{query}&rdquo;.
+            </p>
+          )}
+        </nav>
+      </div>
     </aside>
   );
 }
