@@ -19,10 +19,14 @@ export default function QuestionSidebar({
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) return questions;
-    return questions.filter(
-      (item) =>
-        item.title.toLowerCase().includes(q) || item.blurb.toLowerCase().includes(q),
-    );
+    return questions.filter((item) => {
+      const g = GROUPS.find((gr) => gr.id === item.group);
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.blurb.toLowerCase().includes(q) ||
+        (g ? g.label.toLowerCase().includes(q) : false)
+      );
+    });
   }, [query]);
 
   const toggle = (id: string) => setClosed((c) => ({ ...c, [id]: !c[id] }));

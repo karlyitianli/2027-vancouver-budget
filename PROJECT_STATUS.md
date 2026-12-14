@@ -112,3 +112,8 @@ Updated: Dec 14, 2026 (evening).
   panel ("Questions" heading, count pill, right-aligned search icon, numbered
   questions, active highlight), and each category is collapsible with a caret
   toggle (all open by default, auto-expanded while searching).
+
+- Search bug fix (Karl's Dec 14 1:31pm screenshot): searching "student" returned 0
+  results because the filter matched only question title + blurb. Sidebar search now
+  also matches category titles (FOR STUDENTS, FOR HOMEOWNERS, ...), so "student"
+  surfaces the five For students Q&As.
