@@ -187,3 +187,5 @@ Updated: Dec 14, 2026 (evening).
 - Dec 14 ~4:45pm PT: Header wordmark per Karl's feedback: green line now "Vancouver Budget Explorer", gray line now "2027".
 
 - Dec 14 ~4:48pm PT: Removed the green underline under each category header in the Questions sidebar per Karl's feedback; section headers retained.
+
+- Dec 14 ~5:10pm PT: Header wordmark simplified to one line, "2027 Vancouver Budget Explorer"; grey "2027" subtitle removed per Karl's feedback.

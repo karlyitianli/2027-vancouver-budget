@@ -15,11 +15,8 @@ export default function SiteHeader() {
         <Link to="/" className="flex items-center gap-4">
           <img src={logo} alt="City of Vancouver" className="h-10 w-auto" />
           <div className="hidden h-10 w-px bg-slate-200 sm:block" />
-          <div className="hidden sm:block">
-            <div className="text-lg font-bold leading-tight text-covgreen">
-              Vancouver Budget Explorer
-            </div>
-            <div className="text-xs text-slate-500">2027</div>
+          <div className="hidden text-lg font-bold leading-tight text-covgreen sm:block">
+            2027 Vancouver Budget Explorer
           </div>
         </Link>
         <nav className="flex items-center gap-5">
