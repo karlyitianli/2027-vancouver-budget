@@ -221,3 +221,5 @@ and `lg:` 1024px, nothing at md or above lg). What changed:
 SiteHeader now imports QuestionPanel from QuestionSidebar (panel extracted so
 the aside and the drawer render the same component). Build, oxlint, and the 5
 vitest tests green. Deployed via the usual push-to-main GitHub Pages workflow.
+
+Follow-up, same evening: Karl reviewed the mobile screenshot and had the green nav wordmark shortened from "2027 Vancouver Budget Explorer" to "2027 Budget Explorer".

@@ -43,7 +43,7 @@ export default function SiteHeader() {
           <img src={logo} alt="City of Vancouver" className="h-8 w-auto sm:h-10" />
           <div className="hidden h-10 w-px bg-slate-200 sm:block" />
           <div className="text-sm font-bold leading-tight text-covgreen sm:text-lg">
-            2027 Vancouver Budget Explorer
+            2027 Budget Explorer
           </div>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
