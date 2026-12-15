@@ -1,48 +1,142 @@
-import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
+import { useState } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import logo from "@/assets/cov-logo.svg";
 import { PDF_URL } from "@/data/budget";
+import type { Question } from "@/data/budget";
+import { QuestionPanel } from "@/components/QuestionSidebar";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
   `inline-flex cursor-pointer items-center text-sm font-semibold transition-colors ${
     isActive ? "text-covblue" : "text-slate-500 hover:text-navy"
   }`;
 
+const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
+  `block w-full cursor-pointer rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition-colors ${
+    isActive ? "bg-accent text-covblue" : "text-slate-500 hover:bg-page hover:text-navy"
+  }`;
+
+// Mobile menu (Karl, Dec 15): below lg the question sidebar collapses into a
+// hamburger panel opened from the header's right-hand corner. Page links join
+// the panel below md, where the inline nav no longer fits a phone. The
+// slide-over reuses the budget chat drawer's pattern.
 export default function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const location = useLocation();
+  const isHome = !["/charts", "/data-sources", "/about"].includes(
+    location.pathname,
+  );
+
+  const goToQuestion = (q: Question) => {
+    setOpen(false);
+    requestAnimationFrame(() =>
+      document
+        .getElementById(q.id)
+        ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
+  };
+
   return (
     <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-4">
-          <img src={logo} alt="City of Vancouver" className="h-10 w-auto" />
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6">
+        <Link to="/" className="flex items-center gap-3 sm:gap-4">
+          <img src={logo} alt="City of Vancouver" className="h-8 w-auto sm:h-10" />
           <div className="hidden h-10 w-px bg-slate-200 sm:block" />
-          <div className="hidden text-lg font-bold leading-tight text-covgreen sm:block">
+          <div className="text-sm font-bold leading-tight text-covgreen sm:text-lg">
             2027 Vancouver Budget Explorer
           </div>
         </Link>
-        <nav className="flex items-center gap-5">
-          <NavLink to="/" end className={navClass}>
-            Home
-          </NavLink>
-          <NavLink to="/charts" className={navClass}>
-            Charts
-          </NavLink>
-          <NavLink to="/data-sources" className={navClass}>
-            Data sources
-          </NavLink>
-          <a
-            href={PDF_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-slate-500 transition-colors hover:text-navy"
+        <div className="flex items-center gap-1 sm:gap-2">
+          <nav className="hidden items-center gap-5 md:flex">
+            <NavLink to="/" end className={navClass}>
+              Home
+            </NavLink>
+            <NavLink to="/charts" className={navClass}>
+              Charts
+            </NavLink>
+            <NavLink to="/data-sources" className={navClass}>
+              Data sources
+            </NavLink>
+            <a
+              href={PDF_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-slate-500 transition-colors hover:text-navy"
+            >
+              Budget report
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <NavLink to="/about" className={navClass}>
+              About
+            </NavLink>
+          </nav>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-navy transition-colors hover:bg-page lg:hidden"
           >
-            Budget report
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
-          <NavLink to="/about" className={navClass}>
-            About
-          </NavLink>
-        </nav>
+            <Menu className="h-6 w-6" />
+          </button>
+        </div>
       </div>
+
+      <div
+        aria-hidden={!open}
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-40 bg-navy/30 transition-opacity duration-300 ${
+          open ? "opacity-100" : "pointer-events-none opacity-0"
+        }`}
+      />
+      <aside
+        aria-hidden={!open}
+        className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-[420px] flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 ${
+          open ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
+          <span className="text-sm font-bold text-navy">Menu</span>
+          <button
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-navy transition-colors hover:bg-page"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-4">
+          <nav className="mb-4 space-y-1 border-b border-slate-100 pb-3 md:hidden">
+            <NavLink to="/" end className={drawerLinkClass}>
+              Home
+            </NavLink>
+            <NavLink to="/charts" className={drawerLinkClass}>
+              Charts
+            </NavLink>
+            <NavLink to="/data-sources" className={drawerLinkClass}>
+              Data sources
+            </NavLink>
+            <NavLink to="/about" className={drawerLinkClass}>
+              About
+            </NavLink>
+            <a
+              href={PDF_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="block w-full cursor-pointer rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-500 transition-colors hover:bg-page hover:text-navy"
+            >
+              Budget report <ArrowUpRight className="inline h-4 w-4" />
+            </a>
+          </nav>
+          {isHome ? (
+            <QuestionPanel active="" onSelect={goToQuestion} />
+          ) : (
+            <p className="px-3 text-sm text-slate-500">
+              Question navigation lives on the home page.
+            </p>
+          )}
+        </div>
+      </aside>
     </header>
   );
 }

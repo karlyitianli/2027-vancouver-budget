@@ -16,7 +16,7 @@ export function Home() {
       <Hero />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[340px_1fr]">
         <QuestionSidebar active={active} onSelect={select} />
-        <div className="space-y-6">
+        <div className="mx-auto w-full max-w-3xl space-y-6 lg:mx-0 lg:max-w-none">
           {questions.map((q) => (
             <QuestionCard key={q.id} q={q} />
           ))}

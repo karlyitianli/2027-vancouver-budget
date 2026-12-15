@@ -5,7 +5,7 @@ Independent Q&A site that makes the City of Vancouver's Proposed 2027 Budget
 document. Live: https://karls.design/2027-vancouver-budget/ (GitHub Pages,
 deploys on push to main).
 
-Updated: Dec 14, 2026 (evening).
+Updated: Dec 15, 2026.
 
 ## What exists now (v1, milestones 1 + home view of the Figma design)
 
@@ -191,3 +191,33 @@ Updated: Dec 14, 2026 (evening).
 - Dec 14 ~5:10pm PT: Header wordmark simplified to one line, "2027 Vancouver Budget Explorer"; grey "2027" subtitle removed per Karl's feedback.
 
 - Dec 14 ~5:30pm PT: Added hover states and cursor-pointer per Karl's voice memo: question category headers now get a subtle background on hover, top navigation links transition on hover, and every interactive control (nav links, sidebar headers and rows, chat panel buttons) shows the pointer cursor.
+
+## Dec 15 update: mobile responsiveness pass (Karl-reviewed)
+
+Karl asked for mobile improvements and picked the approach for each item.
+Breakpoints are unchanged (Tailwind v4 defaults; the site only uses `sm:` 640px
+and `lg:` 1024px, nothing at md or above lg). What changed:
+
+- **Hamburger menu below lg** (Karl's pick): a hamburger button in the header's
+  right-hand corner (lg:hidden) opens a right-hand slide-over drawer reusing the
+  budget chat drawer pattern. On the home page the drawer carries the full
+  question panel (search, count pill, collapsible groups); picking a question
+  closes the drawer and smooth-scrolls to the card. On other pages the drawer
+  shows a note pointing home for question navigation.
+- **Page links join the drawer below md**: the inline header nav is hidden
+  below md (5 links do not fit a phone) and rendered as a stacked list at the
+  top of the drawer.
+- **Sidebar hidden below lg**: the question sidebar aside is `hidden lg:block`,
+  so phones and tablets no longer get 46 questions stacked above the answers.
+- **Content width capped below lg**: the home Q&A column is `max-w-3xl` and
+  centered under lg (previously one full-width column up to max-w-7xl, long
+  line lengths on tablets), full width at lg and up.
+- **Tap targets bumped**: sidebar group toggles went from px-2 py-1 to
+  px-3 py-2, question rows py-2 to py-2.5.
+- **Header on phones**: bar height h-16 below sm (was h-20), logo h-8 below sm,
+  and the "2027 Vancouver Budget Explorer" wordmark now shows compact
+  (text-sm) on phones instead of hiding.
+
+SiteHeader now imports QuestionPanel from QuestionSidebar (panel extracted so
+the aside and the drawer render the same component). Build, oxlint, and the 5
+vitest tests green. Deployed via the usual push-to-main GitHub Pages workflow.
