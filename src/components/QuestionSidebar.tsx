@@ -60,7 +60,7 @@ export default function QuestionSidebar({
                   type="button"
                   onClick={() => toggle(g.id)}
                   aria-expanded={open}
-                  className="flex w-full items-center justify-between gap-2 text-left"
+                  className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-2 py-1 -mx-2 text-left transition-colors hover:bg-page"
                 >
                   <span>
                     <span className="text-xs font-bold uppercase tracking-wider text-covgreen">
@@ -82,7 +82,7 @@ export default function QuestionSidebar({
                           <button
                             type="button"
                             onClick={() => onSelect(q)}
-                            className={`flex w-full items-start gap-2 rounded-lg px-3 py-2 text-left transition-colors ${
+                            className={`flex w-full cursor-pointer items-start gap-2 rounded-lg px-3 py-2 text-left transition-colors ${
                               isActive ? "bg-accent" : "hover:bg-page"
                             }`}
                           >

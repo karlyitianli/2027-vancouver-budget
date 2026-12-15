@@ -109,7 +109,7 @@ export default function ChatPanel() {
       <button
         onClick={() => setOpen(true)}
         aria-label="Ask about the budget"
-        className="fixed bottom-5 right-5 z-50 flex items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:scale-105 hover:bg-covblue"
+        className="fixed bottom-5 right-5 z-50 flex cursor-pointer items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:scale-105 hover:bg-covblue"
         style={{ height: 52, width: 52 }}
       >
         <MessageCircle className="h-6 w-6" />
@@ -136,7 +136,7 @@ export default function ChatPanel() {
           <button
             onClick={() => setOpen(false)}
             aria-label="Close chat"
-            className="rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            className="cursor-pointer rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
           >
             <X className="h-5 w-5" />
           </button>
@@ -156,7 +156,7 @@ export default function ChatPanel() {
                   <button
                     key={s.text}
                     onClick={() => submit(s.text)}
-                    className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50"
+                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50"
                   >
                     <s.icon className="text-slate-400" style={{ height: 18, width: 18 }} />
                     {s.text}
@@ -192,7 +192,7 @@ export default function ChatPanel() {
                             <button
                               key={v}
                               onClick={() => setFeedback((f) => ({ ...f, [i]: v }))}
-                              className={`rounded-full p-1.5 transition hover:bg-slate-100 ${
+                              className={`cursor-pointer rounded-full p-1.5 transition hover:bg-slate-100 ${
                                 feedback[i] === v ? "text-covblue" : "hover:text-slate-500"
                               }`}
                               aria-label={v === "up" ? "Helpful" : "Not helpful"}
@@ -228,7 +228,7 @@ export default function ChatPanel() {
               type="submit"
               disabled={!input.trim() || busy}
               aria-label="Send"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-white transition hover:bg-covblue disabled:opacity-30"
+              className="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-navy text-white transition hover:bg-covblue disabled:opacity-30"
             >
               <ArrowUp style={{ height: 18, width: 18 }} />
             </button>

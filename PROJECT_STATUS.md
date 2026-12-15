@@ -189,3 +189,5 @@ Updated: Dec 14, 2026 (evening).
 - Dec 14 ~4:48pm PT: Removed the green underline under each category header in the Questions sidebar per Karl's feedback; section headers retained.
 
 - Dec 14 ~5:10pm PT: Header wordmark simplified to one line, "2027 Vancouver Budget Explorer"; grey "2027" subtitle removed per Karl's feedback.
+
+- Dec 14 ~5:30pm PT: Added hover states and cursor-pointer per Karl's voice memo: question category headers now get a subtle background on hover, top navigation links transition on hover, and every interactive control (nav links, sidebar headers and rows, chat panel buttons) shows the pointer cursor.

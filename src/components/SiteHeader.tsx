@@ -4,7 +4,7 @@ import logo from "@/assets/cov-logo.svg";
 import { PDF_URL } from "@/data/budget";
 
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `text-sm font-semibold ${
+  `inline-flex cursor-pointer items-center text-sm font-semibold transition-colors ${
     isActive ? "text-covblue" : "text-slate-500 hover:text-navy"
   }`;
 
@@ -33,7 +33,7 @@ export default function SiteHeader() {
             href={PDF_URL}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1 text-sm font-semibold text-slate-500 hover:text-navy"
+            className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-slate-500 transition-colors hover:text-navy"
           >
             Budget report
             <ArrowUpRight className="h-4 w-4" />
