@@ -229,3 +229,6 @@ Follow-up, same evening: Karl reviewed the mobile screenshot and had the green n
 - No other components touched; same evening as the mobile pass.
 - Follow-up same evening: root cause found. `w-full` (width:100%) plus `-mx-3` shifts the row left but does not stretch it, so the row and caret stopped ~25px short of the content edge on the right. Dropped `w-full` (the flex button already fills its parent) and restored `px-3`; the row now bleeds 12px past the content edge on both sides and the caret sits on the content edge, aligned with the count pill and search box.
 - Correction: `<button>` is fit-content by default, so removing w-full made category rows shrink to their label. Category rows now use `w-[calc(100%+1.5rem)]` with `-mx-3 px-3`: true 12px bleed both sides, caret right edge on the content edge.
+
+## Dec 15, 2026 (~10:25pm) — Search icon moved to the left of the input
+- QuestionSidebar: search icon now sits at `left-3` inside the search field; input padding flipped (`pl-4 pr-10` → `pl-10 pr-4`) so the placeholder clears the icon. Karl requested it (Dec 15 screenshot).

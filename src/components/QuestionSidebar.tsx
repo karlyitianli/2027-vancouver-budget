@@ -47,9 +47,9 @@ export function QuestionPanel({
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search the questions..."
-          className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-4 pr-10 text-sm text-slate-700 placeholder:text-slate-400 focus:border-covblue focus:outline-none focus:ring-2 focus:ring-covblue/20"
+          className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-700 placeholder:text-slate-400 focus:border-covblue focus:outline-none focus:ring-2 focus:ring-covblue/20"
         />
-        <Search className="absolute right-3 top-1/2 h-5 w-5 -translate-y-1/2 text-covblue" />
+        <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-covblue" />
       </div>
       <nav className="mt-5 space-y-5">
         {GROUPS.map((g) => {
