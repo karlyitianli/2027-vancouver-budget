@@ -62,7 +62,7 @@ export function QuestionPanel({
                 type="button"
                 onClick={() => toggle(g.id)}
                 aria-expanded={open}
-                className="-mx-3 flex cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition-colors hover:bg-page"
+                className="-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition-colors hover:bg-page"
               >
                 <span>
                   <span className="text-xs font-bold uppercase tracking-wider text-covgreen">
