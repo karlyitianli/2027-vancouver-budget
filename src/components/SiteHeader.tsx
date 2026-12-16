@@ -17,10 +17,11 @@ const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
   }`;
 
 // Mobile menu (Karl, Dec 15): below lg the question sidebar collapses into a
-// "Menu" panel opened from the header's right-hand corner, and below lg the
-// inline nav links fold into the same panel (Karl, Dec 15 evening). The header
-// is sticky so the Menu button stays reachable while scrolling. The slide-over
-// reuses the budget chat drawer's pattern.
+// "Menu" panel opened from the header's right-hand corner, and below xl
+// (Karl, Dec 15 evening: consolidate at the 1024 breakpoint) the inline nav
+// links fold into the same panel. The header is sticky so the Menu button
+// stays reachable while scrolling. The slide-over reuses the chat drawer's
+// pattern.
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -48,7 +49,7 @@ export default function SiteHeader() {
           </div>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
-          <nav className="hidden items-center gap-5 lg:flex">
+          <nav className="hidden items-center gap-5 xl:flex">
             <NavLink to="/" end className={navClass}>
               Home
             </NavLink>
@@ -74,7 +75,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-navy transition-colors hover:bg-page lg:hidden"
+            className="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-navy transition-colors hover:bg-page xl:hidden"
           >
             Menu
           </button>
@@ -106,7 +107,7 @@ export default function SiteHeader() {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-4">
-          <nav className="mb-4 space-y-1 border-b border-slate-100 pb-3 lg:hidden">
+          <nav className="mb-4 space-y-1 border-b border-slate-100 pb-3 xl:hidden">
             <NavLink to="/" end className={drawerLinkClass}>
               Home
             </NavLink>

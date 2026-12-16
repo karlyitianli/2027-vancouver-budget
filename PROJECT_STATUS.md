@@ -241,3 +241,7 @@ Follow-up, same evening: Karl reviewed the mobile screenshot and had the green n
 - QuestionSidebar: desktop sticky offset bumped lg:top-6 to lg:top-24 so the sidebar clears the now-sticky 80px header instead of sliding under it.
 - Anchor scroll targets unchanged: question cards already carry scroll-mt-24, which clears the sticky header.
 - Verified: build, vitest suite. Screenshots at 390/640/1024/1440 to follow.
+
+## December 15, 2026 (~10:33pm PT)
+
+- Breakpoint correction on the nav consolidation: "at 1024" read literally means the Menu drawer owns 1024px and below, so the inline nav now returns at xl (1280px+), not lg; the drawer link list follows (xl:hidden). At 1024 exactly the header shows the Menu button, not the inline row.
