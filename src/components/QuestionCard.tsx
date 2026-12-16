@@ -115,7 +115,7 @@ function Process() {
 function RateRow({ label, value, note, emphasis }: { label: string; value: string; note?: string; emphasis?: boolean }) {
   return (
     <div
-      className={`flex items-baseline justify-between rounded-lg px-3 py-2 ${
+      className={`flex flex-col items-start gap-0.5 rounded-lg px-3 py-2 sm:flex-row sm:items-baseline sm:justify-between ${
         emphasis ? "bg-accent" : ""
       }`}
     >

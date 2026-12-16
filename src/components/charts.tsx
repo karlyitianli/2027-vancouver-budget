@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import {
   Bar,
   BarChart,
@@ -122,10 +123,21 @@ export function PoliceCompare() {
   );
 }
 
+function useIsNarrow() {
+  const [narrow, setNarrow] = useState(() => window.matchMedia("(max-width: 639px)").matches);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 639px)");
+    const onChange = () => setNarrow(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  return narrow;
+}
+
 function WaterfallTick(props: { x?: number; y?: number; payload?: { value?: string } }) {
   const words = (props.payload?.value ?? "").split(" ");
   const mid = Math.ceil(words.length / 2);
-  const lines = words.length > 2 ? [words.slice(0, mid).join(" "), words.slice(mid).join(" ")] : words;
+  const lines = words.length > 1 ? [words.slice(0, mid).join(" "), words.slice(mid).join(" ")] : words;
   return (
     <text x={props.x} y={(props.y ?? 0) + 10} textAnchor="middle" fontSize={10} fill="#334155">
       {lines.map((l, i) => (
@@ -140,6 +152,7 @@ function WaterfallTick(props: { x?: number; y?: number; payload?: { value?: stri
 export function TaxWaterfall() {
   // Waterfall via stacked bars: a transparent base lifts each delta bar.
   let running = 0;
+  const narrow = useIsNarrow();
   const data = taxSteps.map((s) => {
     if (s.kind === "start") {
       running = s.value;
@@ -168,8 +181,9 @@ export function TaxWaterfall() {
       <BarChart data={data} margin={{ top: 28, bottom: 6, left: 0, right: 8 }}>
         <XAxis
           dataKey="label"
-          tick={<WaterfallTick />}
+          tick={narrow ? { fontSize: 10, fill: "#334155", angle: -35, textAnchor: "end" } : <WaterfallTick />}
           interval={0}
+          height={narrow ? 72 : undefined}
           tickLine={false}
           axisLine={{ stroke: "#e2e8f0" }}
         />
@@ -194,7 +208,7 @@ export function TaxWaterfall() {
           }}
         />
         <Bar dataKey="base" stackId="w" fill="transparent" />
-        <Bar dataKey="delta" stackId="w" barSize={40} radius={[3, 3, 0, 0]}>
+        <Bar dataKey="delta" stackId="w" maxBarSize={40} radius={[3, 3, 0, 0]}>
           <LabelList
             dataKey="deltaLabel"
             position="top"

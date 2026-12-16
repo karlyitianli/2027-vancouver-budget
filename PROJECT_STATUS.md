@@ -253,3 +253,12 @@ Follow-up, same evening: Karl reviewed the mobile screenshot and had the green n
 ## December 15, 2026 (~10:46pm PT)
 
 - Accordion section spacing (Karl's devtools screenshot): the gap between the question-group accordion sections in the sidebar dropped from 20px to 16px (nav space-y-5 to space-y-4 on the section list; the group headers' own padding is unchanged).
+
+## December 15, 2026 (late evening)
+
+### Responsive behavior pass (Karl's three asks)
+- **Fact rows stack on mobile:** RateRow (the label/note + big value rows, e.g. "City Manager / Donny van Dyk" and the q5 utility rates) is now `flex-col` below `sm` (640px) and keeps its side-by-side baseline row at sm+. Values keep their text-lg size, stacked under the label instead of colliding with it.
+- **Waterfall x-axis labels:** root cause of the colliding axis labels was WaterfallTick only wrapping labels of 3+ words, so two-word labels ("Cost pressures", "Revenue increases") rendered on one line wider than their slot. Now any multi-word label wraps onto two lines; below 640px the ticks rotate -35deg with textAnchor end and the axis reserves 72px. Bars switched from fixed barSize 40 to maxBarSize 40 so they auto-shrink instead of overlapping the 9 slots on narrow screens.
+- Audit of remaining cards at narrow widths (donut legend, police compare, stat card pairs, process steps, capital chips) found one more candidate: ServicesBar's YAxis reserves a fixed 215px for category labels, leaving only ~80px for the bars on a 390px screen. Reported to Karl, fix pending his call.
+
+Commits this section: (see git log). Deploy via GitHub Pages Actions.
