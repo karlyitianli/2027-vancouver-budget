@@ -51,7 +51,7 @@ export function QuestionPanel({
         />
         <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-covblue" />
       </div>
-      <nav className="mt-5 space-y-5">
+      <nav className="mt-5 space-y-4">
         {GROUPS.map((g) => {
           const items = visible.filter((q) => q.group === g.id);
           if (items.length === 0) return null;
