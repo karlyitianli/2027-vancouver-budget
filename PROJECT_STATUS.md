@@ -282,3 +282,17 @@ Commits this section: (see git log). Tests 5/5 green.
 
 ### Deep-link scroll hardening (same evening)
 - The one-shot smooth scrollIntoView for /#qN never landed: the charts measure and reflow for the first second after mount, which interrupts it. Home's hash handling now instant-scrolls every frame until the target card sits 96px below the sticky header (matching scroll-mt-24), converging on the final layout; in-app question picks keep their smooth scroll. Found while verifying the menu-drawer question nav: the drawer jump to another page's question depends on this landing reliably.
+## December 15, 2026 (11:20pm)
+
+### Hover dim on every chart (Karl)
+- Spec: hovering any chart element keeps it at full opacity and drops every
+  other element to 0.35, matching the donut tooltip pass from earlier tonight
+  (Karl's screenshot ask: "all other non hovered bars have reduced opacity …
+  apply this hover interaction spec to all charts").
+- Applied to: ServicesBar (per-row cells + hover handlers), PoliceCompare
+  (both bars), TaxWaterfall (each step's delta cell). DonutBySource already
+  had the interaction.
+- Bar labels are left at full strength on purpose: the ask was about bars,
+  and crisp numbers stay readable over dimmed bars. Easy to dim them too if
+  Karl wants it.
+- Build + vitest green (5/5).

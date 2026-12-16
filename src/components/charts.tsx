@@ -76,6 +76,10 @@ export function DonutBySource() {
 }
 
 export function ServicesBar() {
+  // Karl, Dec 15: same hover spec as the donut — the hovered bar keeps full
+  // opacity and every other bar drops back so the hovered one reads as the
+  // highlight.
+  const [hovered, setHovered] = useState<number | null>(null);
   const top = serviceSpend2027.slice(0, 10);
   return (
     <ResponsiveContainer width="100%" height={380}>
@@ -92,9 +96,15 @@ export function ServicesBar() {
         />
         <Tooltip formatter={(value: unknown) => [`$${String(value)}M`, "2027 proposed"] as [string, string]} />
         <Bar dataKey="amount" fill={NAVY} barSize={16} radius={[0, 4, 4, 0]}>
-          {top.map((s) =>
-            s.label === "Police Services" ? <Cell key={s.label} fill={BLUE} /> : null,
-          )}
+          {top.map((s, i) => (
+            <Cell
+              key={s.label}
+              fill={s.label === "Police Services" ? BLUE : NAVY}
+              opacity={hovered === null || hovered === i ? 1 : 0.35}
+              onMouseEnter={() => setHovered(i)}
+              onMouseLeave={() => setHovered(null)}
+            />
+          ))}
         </Bar>
       </BarChart>
     </ResponsiveContainer>
@@ -102,6 +112,9 @@ export function ServicesBar() {
 }
 
 export function PoliceCompare() {
+  // Same hover spec as the donut and ServicesBar: hovered bar full, the other
+  // one dimmed.
+  const [hovered, setHovered] = useState<number | null>(null);
   const data = [
     { label: "2026 restated", amount: police.y2026 },
     { label: "2027 proposed", amount: police.y2027 },
@@ -119,8 +132,18 @@ export function PoliceCompare() {
           <YAxis hide domain={[0, 640]} />
           <Tooltip formatter={(value: unknown) => [`$${String(value)}M`, "Police Services"] as [string, string]} />
           <Bar dataKey="amount" barSize={64} radius={[6, 6, 0, 0]}>
-            <Cell fill="#9db2c8" />
-            <Cell fill={NAVY} />
+            <Cell
+              fill="#9db2c8"
+              opacity={hovered === null || hovered === 0 ? 1 : 0.35}
+              onMouseEnter={() => setHovered(0)}
+              onMouseLeave={() => setHovered(null)}
+            />
+            <Cell
+              fill={NAVY}
+              opacity={hovered === null || hovered === 1 ? 1 : 0.35}
+              onMouseEnter={() => setHovered(1)}
+              onMouseLeave={() => setHovered(null)}
+            />
             <LabelList
               dataKey="amount"
               position="top"
@@ -167,6 +190,9 @@ function WaterfallTick(props: { x?: number; y?: number; payload?: { value?: stri
 
 export function TaxWaterfall() {
   // Waterfall via stacked bars: a transparent base lifts each delta bar.
+  // Hover spec matches the other charts: hovered step full opacity, the rest
+  // dimmed.
+  const [hovered, setHovered] = useState<number | null>(null);
   let running = 0;
   const narrow = useIsNarrow();
   const data = taxSteps.map((s) => {
@@ -234,9 +260,10 @@ export function TaxWaterfall() {
           {data.map((d, i) => (
             <Cell
               key={i}
-              fill={
-                d.kind === "total" ? NAVY : d.kind === "down" ? GREEN : BLUE
-              }
+              fill={d.kind === "total" ? NAVY : d.kind === "down" ? GREEN : BLUE}
+              opacity={hovered === null || hovered === i ? 1 : 0.35}
+              onMouseEnter={() => setHovered(i)}
+              onMouseLeave={() => setHovered(null)}
             />
           ))}
         </Bar>
