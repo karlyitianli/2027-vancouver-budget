@@ -1,12 +1,29 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Hero from "@/components/Hero";
 import QuestionSidebar from "@/components/QuestionSidebar";
 import { QuestionCard } from "@/components/QuestionCard";
 import { DonutBySource, PoliceCompare, ServicesBar, TaxWaterfall } from "@/components/charts";
-import { BUDGET_PAGE_URL, PDF_URL, questions, type Question } from "@/data/budget";
+import { PDF_URL, questions, type Question } from "@/data/budget";
 
 export function Home() {
   const [active, setActive] = useState(questions[0]?.id ?? "q1");
+
+  // Deep links like /#q14 (shared links, and question picks from the menu on
+  // other pages) scroll to that question once it renders. The retry covers
+  // late layout shifts from the charts measuring themselves.
+  useEffect(() => {
+    const id = window.location.hash.replace("#", "");
+    if (!id) return;
+    let frames = 0;
+    const jump = () => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ block: "start" });
+      else if (++frames < 10) requestAnimationFrame(jump);
+    };
+    jump();
+    const late = window.setTimeout(jump, 600);
+    return () => window.clearTimeout(late);
+  }, []);
   const select = (q: Question) => {
     setActive(q.id);
     document.getElementById(q.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -64,31 +81,6 @@ export function Charts() {
 
 function policeDelta() {
   return 33;
-}
-
-export function DataSources() {
-  return (
-    <div className="mx-auto max-w-3xl space-y-4 px-4 py-10 sm:px-6">
-      <h1 className="text-2xl font-extrabold text-navy">Data sources</h1>
-      <p className="text-sm leading-relaxed text-slate-600">
-        Every number on this site comes from the City of Vancouver's{" "}
-        <a href={PDF_URL} target="_blank" rel="noreferrer" className="font-medium text-covblue hover:underline">
-          Proposed 2027 Budget
-        </a>{" "}
-        (363-page PDF). Page citations use the printed page numbers shown in the document footer.
-      </p>
-      <p className="text-sm leading-relaxed text-slate-600">
-        Rate and tax figures were taken from the budget's own summary tables: the taxes and fees overview (p. 6), the capital budget highlights (p. 7), the operating budget highlights (pp. 10-11), the operating budget summary table (p. 12), the operating budget introduction (p. 48) and the revenue source breakdown (pp. 49-50).
-      </p>
-      <p className="text-sm leading-relaxed text-slate-600">
-        The City also publishes budget information on its{" "}
-        <a href={BUDGET_PAGE_URL} target="_blank" rel="noreferrer" className="font-medium text-covblue hover:underline">
-          budget page
-        </a>
-        . Data integrity checks (revenue shares summing to 100%, category totals, waterfall arithmetic) run in the site's test suite.
-      </p>
-    </div>
-  );
 }
 
 export function About() {

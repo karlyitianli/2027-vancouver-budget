@@ -22,6 +22,10 @@ const SLICE_COLORS = [
 ];
 
 export function DonutBySource() {
+  // Karl, Dec 15: tooltip copy stays black for every section, and slices that
+  // are not hovered drop back in opacity so the hovered one reads as the
+  // highlight.
+  const [hovered, setHovered] = useState<number | null>(null);
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row">
       <div className="w-full max-w-[340px]">
@@ -37,10 +41,20 @@ export function DonutBySource() {
             strokeWidth={0}
           >
             {revenueSources.map((r, i) => (
-              <Cell key={r.label} fill={SLICE_COLORS[i % SLICE_COLORS.length]} />
+              <Cell
+                key={r.label}
+                fill={SLICE_COLORS[i % SLICE_COLORS.length]}
+                opacity={hovered === null || hovered === i ? 1 : 0.35}
+                onMouseEnter={() => setHovered(i)}
+                onMouseLeave={() => setHovered(null)}
+              />
             ))}
           </Pie>
-          <Tooltip formatter={(value: unknown, name: unknown) => [`${String(value)}%`, String(name)] as [string, string]} />
+          <Tooltip
+            formatter={(value: unknown, name: unknown) => [`${String(value)}%`, String(name)] as [string, string]}
+            itemStyle={{ color: "#0f172a" }}
+            contentStyle={{ color: "#0f172a" }}
+          />
         </PieChart>
       </ResponsiveContainer>
       </div>

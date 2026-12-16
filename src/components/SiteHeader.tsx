@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, X } from "lucide-react";
 import logo from "@/assets/cov-logo.svg";
 import { PDF_URL } from "@/data/budget";
@@ -24,20 +24,29 @@ const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
 // links fold into the same panel. The header is sticky so the Menu button
 // stays reachable while scrolling. The slide-over reuses the chat drawer's
 // pattern.
+// Karl, Dec 15 late: "Data sources" is gone from the nav everywhere, the
+// drawer shows the question navigation on every page (off-home picks jump to
+// the question on the home page), every drawer link closes the panel, and the
+// item order is Home, Charts, Budget report, About in both navs.
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const isHome = !["/charts", "/data-sources", "/about"].includes(
-    location.pathname,
-  );
+  const navigate = useNavigate();
+  const isHome = location.pathname === "/";
 
   const goToQuestion = (q: Question) => {
     setOpen(false);
-    requestAnimationFrame(() =>
-      document
-        .getElementById(q.id)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" }),
-    );
+    if (isHome) {
+      requestAnimationFrame(() =>
+        document
+          .getElementById(q.id)
+          ?.scrollIntoView({ behavior: "smooth", block: "start" }),
+      );
+    } else {
+      // Off home: land on the home page at that question (Home scrolls to the
+      // URL hash after mount).
+      navigate("/#" + q.id);
+    }
   };
 
   return (
@@ -57,9 +66,6 @@ export default function SiteHeader() {
             </NavLink>
             <NavLink to="/charts" className={navClass}>
               Charts
-            </NavLink>
-            <NavLink to="/data-sources" className={navClass}>
-              Data sources
             </NavLink>
             <a
               href={PDF_URL}
@@ -110,34 +116,26 @@ export default function SiteHeader() {
         </div>
         <div className="flex-1 overflow-y-auto p-4">
           <nav className="mb-4 space-y-1 border-b border-slate-100 pb-3 xl:hidden">
-            <NavLink to="/" end className={drawerLinkClass}>
+            <NavLink to="/" end onClick={() => setOpen(false)} className={drawerLinkClass}>
               Home
             </NavLink>
-            <NavLink to="/charts" className={drawerLinkClass}>
+            <NavLink to="/charts" onClick={() => setOpen(false)} className={drawerLinkClass}>
               Charts
-            </NavLink>
-            <NavLink to="/data-sources" className={drawerLinkClass}>
-              Data sources
-            </NavLink>
-            <NavLink to="/about" className={drawerLinkClass}>
-              About
             </NavLink>
             <a
               href={PDF_URL}
               target="_blank"
               rel="noreferrer"
+              onClick={() => setOpen(false)}
               className="block w-full cursor-pointer rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-500 transition-colors hover:bg-page hover:text-navy"
             >
               Budget report <ArrowUpRight className="inline h-4 w-4" />
             </a>
+            <NavLink to="/about" onClick={() => setOpen(false)} className={drawerLinkClass}>
+              About
+            </NavLink>
           </nav>
-          {isHome ? (
-            <QuestionPanel active="" onSelect={goToQuestion} />
-          ) : (
-            <p className="px-3 text-sm text-slate-500">
-              Question navigation lives on the home page.
-            </p>
-          )}
+          <QuestionPanel active="" onSelect={goToQuestion} />
         </div>
       </aside>
     </header>

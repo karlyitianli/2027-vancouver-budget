@@ -268,3 +268,14 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
 - Audit findings still open: (1) ServicesBar YAxis reserves a fixed 215px for labels, leaving only about 80px of plot on a 390px screen - bars render as stubs with dead space to the right; proposed fix pending Karl's call. (2) The donut pie came back blank in two independent 390px full-page captures while its legend rendered; desktop renders it fine - unconfirmed whether that is a capture-tool artifact or a real phone issue.
 - Added question deep links: /#q14 etc. scroll to that question after load (App useEffect on the URL hash). Auto-scroll could not be confirmed in the test browser; behavior on real devices unverified.
 - Donut fix: the revenue donut rendered blank at 390px in two captures (legend fine, desktop fine). Moved the max-w-[340px] off the ResponsiveContainer onto a plain wrapper div so the recharts measuring div no longer combines width:100% with a max-width constraint that made it oscillate (it flip-flopped between 220px and 340px in the browser tree) and collapse to zero on resize.
+
+## December 15, 2026 (11pm)
+
+### Nav simplification + menu panel (Karl's six asks)
+- "Data sources" removed everywhere: header inline nav, menu drawer, the /data-sources route and page deleted (the "*" fallback now serves Home for that URL; footer's source line untouched). Nav order in both the header and drawer is now Home, Charts, Budget report (external, arrow), About.
+- Menu drawer shows the question navigation on every page. On the home page it scrolls to the picked question as before; off home it closes the drawer, navigates to /#qN, and Home now owns the hash scroll on mount (with a few-frame retry plus a 600ms retry for late chart layout shifts). The App-level deep-link effect moved to Home since App never remounts on route changes.
+- Every drawer link (Home, Charts, Budget report, About) closes the panel; question picks already did.
+- Donut tooltip: item text forced to near-black for every section (was inheriting the slice color, illegible on grey slices); slices that are not hovered now drop to 35% opacity so the hovered section reads as the highlight (Karl's "reduce opacity for sections that are not highlighted").
+- Icon library answer: lucide-react (the City of Vancouver logo is a custom SVG asset).
+
+Commits this section: (see git log). Tests 5/5 green.
