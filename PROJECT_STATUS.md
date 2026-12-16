@@ -262,3 +262,5 @@ Follow-up, same evening: Karl reviewed the mobile screenshot and had the green n
 - Audit of remaining cards at narrow widths (donut legend, police compare, stat card pairs, process steps, capital chips) found one more candidate: ServicesBar's YAxis reserves a fixed 215px for category labels, leaving only ~80px for the bars on a 390px screen. Reported to Karl, fix pending his call.
 
 Commits this section: (see git log). Deploy via GitHub Pages Actions.
+
+- Deep links to questions now scroll on load: App reads the URL hash (e.g. /#q14) and scrollIntoView after first render. The search-jump already used the same ids and scroll-mt-24; this completes the pattern so links to a question work from anywhere.
