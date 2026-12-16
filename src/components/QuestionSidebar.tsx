@@ -134,7 +134,7 @@ export default function QuestionSidebar({
   onSelect: (q: Question) => void;
 }) {
   return (
-    <aside className="hidden self-start lg:sticky lg:top-6 lg:block">
+    <aside className="hidden self-start lg:sticky lg:top-24 lg:block">
       <QuestionPanel active={active} onSelect={onSelect} />
     </aside>
   );

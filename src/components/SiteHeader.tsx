@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import logo from "@/assets/cov-logo.svg";
 import { PDF_URL } from "@/data/budget";
 import type { Question } from "@/data/budget";
@@ -17,9 +17,10 @@ const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
   }`;
 
 // Mobile menu (Karl, Dec 15): below lg the question sidebar collapses into a
-// hamburger panel opened from the header's right-hand corner. Page links join
-// the panel below md, where the inline nav no longer fits a phone. The
-// slide-over reuses the budget chat drawer's pattern.
+// "Menu" panel opened from the header's right-hand corner, and below lg the
+// inline nav links fold into the same panel (Karl, Dec 15 evening). The header
+// is sticky so the Menu button stays reachable while scrolling. The slide-over
+// reuses the budget chat drawer's pattern.
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
   const location = useLocation();
@@ -37,7 +38,7 @@ export default function SiteHeader() {
   };
 
   return (
-    <header className="border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-30 border-b border-slate-200 bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6">
         <Link to="/" className="flex items-center gap-3 sm:gap-4">
           <img src={logo} alt="City of Vancouver" className="h-8 w-auto sm:h-10" />
@@ -47,7 +48,7 @@ export default function SiteHeader() {
           </div>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
-          <nav className="hidden items-center gap-5 md:flex">
+          <nav className="hidden items-center gap-5 lg:flex">
             <NavLink to="/" end className={navClass}>
               Home
             </NavLink>
@@ -73,10 +74,9 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            aria-label="Open menu"
-            className="inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-navy transition-colors hover:bg-page lg:hidden"
+            className="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-navy transition-colors hover:bg-page lg:hidden"
           >
-            <Menu className="h-6 w-6" />
+            Menu
           </button>
         </div>
       </div>
@@ -106,7 +106,7 @@ export default function SiteHeader() {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto p-4">
-          <nav className="mb-4 space-y-1 border-b border-slate-100 pb-3 md:hidden">
+          <nav className="mb-4 space-y-1 border-b border-slate-100 pb-3 lg:hidden">
             <NavLink to="/" end className={drawerLinkClass}>
               Home
             </NavLink>

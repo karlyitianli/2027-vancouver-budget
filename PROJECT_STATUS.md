@@ -232,3 +232,12 @@ Follow-up, same evening: Karl reviewed the mobile screenshot and had the green n
 
 ## Dec 15, 2026 (~10:25pm) — Search icon moved to the left of the input
 - QuestionSidebar: search icon now sits at `left-3` inside the search field; input padding flipped (`pl-4 pr-10` → `pl-10 pr-4`) so the placeholder clears the icon. Karl requested it (Dec 15 screenshot).
+
+## December 15, 2026 (~10:30pm PT)
+
+- Sticky header: the top nav now sticks to the viewport top while scrolling (z-30, below the slide-over overlay), so the Menu button stays reachable on long question scrolls.
+- Nav consolidation at the lg breakpoint: the inline nav links (Home, Charts, Data sources, Budget report, About) now fold into the Menu drawer below 1024px; the inline row only shows from 1024px up. Drawer link list visibility moved from md to lg to match.
+- Menu button: the hamburger icon is replaced with a text button that says "Menu" (rounded-lg, font-semibold, hover:bg-page, consistent with the drawer's Close row).
+- QuestionSidebar: desktop sticky offset bumped lg:top-6 to lg:top-24 so the sidebar clears the now-sticky 80px header instead of sliding under it.
+- Anchor scroll targets unchanged: question cards already carry scroll-mt-24, which clears the sticky header.
+- Verified: build, vitest suite. Screenshots at 390/640/1024/1440 to follow.
