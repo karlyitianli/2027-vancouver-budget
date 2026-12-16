@@ -352,3 +352,16 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
 - Filter logic extracted to src/lib/questionSearch.ts and used by both the
   sidebar panel and the card-level search so the match rules cannot drift.
 - Build, lint (7 pre-existing warnings, 0 errors) and the 5 data tests green.
+
+## Dec 16, 2026 — Clear (x) button on both search inputs
+
+- Karl's follow-up to the card-level search: when text is in the field, a
+  small x button appears on the right of both search inputs (card-level
+  below-lg input and the sidebar Questions panel input) and clears the
+  search on click. Hidden while the field is empty; padding shifts
+  (pr-4 -> pr-10) only while it shows. aria-label "Clear search", hover
+  page-bg pill like other small controls.
+- Extracted the shared input to src/components/SearchField.tsx (loupe,
+  input, clear button) used by both spots; sidebar placeholder unified to
+  slate-500 to match.
+- Build, lint (7 pre-existing warnings, 0 errors), 5 tests green.

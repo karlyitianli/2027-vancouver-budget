@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { ChevronDown, Search } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { GROUPS, type Question } from "@/data/budget";
 import { filterQuestions, isSearching } from "@/lib/questionSearch";
+import { SearchField } from "@/components/SearchField";
 
 // Card-wrapped panel per Figma frame 13-53: "Questions" heading with a count
 // pill, right-aligned search icon, numbered questions, green group headings.
@@ -31,16 +32,7 @@ export function QuestionPanel({
           {visible.length}
         </span>
       </div>
-      <div className="relative mt-4">
-        <input
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          aria-label="Search the questions"
-          placeholder="Search the questions..."
-          className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-700 placeholder:text-slate-400 focus:border-covblue focus:outline-none focus:ring-2 focus:ring-covblue/20"
-        />
-        <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-covblue" />
-      </div>
+      <SearchField value={query} onChange={setQuery} className="mt-4" />
       <nav className="mt-5 space-y-4">
         {GROUPS.map((g) => {
           const items = visible.filter((q) => q.group === g.id);
