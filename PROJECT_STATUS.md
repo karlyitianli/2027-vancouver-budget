@@ -264,3 +264,6 @@ Follow-up, same evening: Karl reviewed the mobile screenshot and had the green n
 Commits this section: (see git log). Deploy via GitHub Pages Actions.
 
 - Deep links to questions now scroll on load: App reads the URL hash (e.g. /#q14) and scrollIntoView after first render. The search-jump already used the same ids and scroll-mt-24; this completes the pattern so links to a question work from anywhere.
+- Verification at phone width (390px): fact rows stacked correctly on q3, q4, q5 and q8; waterfall x-axis labels render rotated and separated on /charts (checked on the full charts page, same component as question 14); desktop waterfall labels wrap to two clean lines. Police compare and donut legend fine at 390.
+- Audit findings still open: (1) ServicesBar YAxis reserves a fixed 215px for labels, leaving only about 80px of plot on a 390px screen - bars render as stubs with dead space to the right; proposed fix pending Karl's call. (2) The donut pie came back blank in two independent 390px full-page captures while its legend rendered; desktop renders it fine - unconfirmed whether that is a capture-tool artifact or a real phone issue.
+- Added question deep links: /#q14 etc. scroll to that question after load (App useEffect on the URL hash). Auto-scroll could not be confirmed in the test browser; behavior on real devices unverified.
