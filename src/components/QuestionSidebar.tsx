@@ -1,6 +1,7 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { ChevronDown, Search } from "lucide-react";
-import { GROUPS, questions, type Question } from "@/data/budget";
+import { GROUPS, type Question } from "@/data/budget";
+import { filterQuestions, isSearching } from "@/lib/questionSearch";
 
 // Card-wrapped panel per Figma frame 13-53: "Questions" heading with a count
 // pill, right-aligned search icon, numbered questions, green group headings.
@@ -17,20 +18,8 @@ export function QuestionPanel({
 }) {
   const [query, setQuery] = useState("");
   const [closed, setClosed] = useState<Record<string, boolean>>({});
-  const searching = query.trim().length > 0;
-
-  const visible = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return questions;
-    return questions.filter((item) => {
-      const g = GROUPS.find((gr) => gr.id === item.group);
-      return (
-        item.title.toLowerCase().includes(q) ||
-        item.blurb.toLowerCase().includes(q) ||
-        (g ? g.label.toLowerCase().includes(q) : false)
-      );
-    });
-  }, [query]);
+  const searching = isSearching(query);
+  const visible = filterQuestions(query);
 
   const toggle = (id: string) => setClosed((c) => ({ ...c, [id]: !c[id] }));
 

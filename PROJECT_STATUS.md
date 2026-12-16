@@ -5,7 +5,7 @@ Independent Q&A site that makes the City of Vancouver's Proposed 2027 Budget
 document. Live: https://karls.design/2027-vancouver-budget/ (GitHub Pages,
 deploys on push to main).
 
-Updated: Dec 15, 2026.
+Updated: Dec 16, 2026.
 
 ## What exists now (v1, milestones 1 + home view of the Figma design)
 
@@ -336,3 +336,19 @@ errors), tests green.
   chat FAB over card text) still to verify on a real phone.
 
 Commits this section: (see git log). Deploy via GitHub Pages Actions.
+
+## Dec 16, 2026 — Card-level search below 1024px
+
+- Karl asked for a search input above the first question card at the
+  breakpoint in his screenshot (menu-button header, no sidebar; that is below
+  lg / 1024px, where the sidebar with its search is hidden).
+- Home now renders a search input directly above the first question card,
+  visible only below lg (at lg+ the sidebar search takes over, so the two
+  never show at once). Same look and behavior as the sidebar input (same
+  classes, aria-label, left icon, covblue focus ring); typing filters the
+  question cards live (title, blurb, and category label match, same rule as
+  the sidebar), non-matching cards hide, and an empty state card reads
+  "No questions match ..." when nothing matches.
+- Filter logic extracted to src/lib/questionSearch.ts and used by both the
+  sidebar panel and the card-level search so the match rules cannot drift.
+- Build, lint (7 pre-existing warnings, 0 errors) and the 5 data tests green.

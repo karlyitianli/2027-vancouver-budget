@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
+import { Search } from "lucide-react";
 import Hero from "@/components/Hero";
 import QuestionSidebar from "@/components/QuestionSidebar";
 import { QuestionCard } from "@/components/QuestionCard";
 import { DonutBySource, PoliceCompare, ServicesBar, TaxWaterfall } from "@/components/charts";
 import { PDF_URL, questions, type Question } from "@/data/budget";
+import { filterQuestions, isSearching } from "@/lib/questionSearch";
 
 // Per-route document titles (WCAG 2.4.2): the SPA previously shipped one
 // shared title for every route.
@@ -18,6 +20,12 @@ function usePageTitle(title?: string) {
 export function Home() {
   usePageTitle();
   const [active, setActive] = useState(questions[0]?.id ?? "q1");
+  // Card-level search for the widths where the question sidebar is hidden
+  // (below lg / 1024px): the sidebar and its search live in the menu drawer
+  // there, so this is the only always-visible way to find a question.
+  const [cardQuery, setCardQuery] = useState("");
+  const visibleQuestions = filterQuestions(cardQuery);
+  const searchingCards = isSearching(cardQuery);
 
   // Deep links like /#q14 (shared links, and question picks from the menu on
   // other pages) land on that question. The charts measure themselves for the
@@ -56,9 +64,24 @@ export function Home() {
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[340px_1fr]">
         <QuestionSidebar active={active} onSelect={select} />
         <div className="mx-auto w-full max-w-3xl space-y-6 lg:mx-0 lg:max-w-none">
-          {questions.map((q) => (
+          <div className="relative lg:hidden">
+            <input
+              value={cardQuery}
+              onChange={(e) => setCardQuery(e.target.value)}
+              aria-label="Search the questions"
+              placeholder="Search the questions..."
+              className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-700 placeholder:text-slate-500 focus:border-covblue focus:outline-none focus:ring-2 focus:ring-covblue/20"
+            />
+            <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-covblue" />
+          </div>
+          {visibleQuestions.map((q) => (
             <QuestionCard key={q.id} q={q} />
           ))}
+          {searchingCards && visibleQuestions.length === 0 && (
+            <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-500">
+              No questions match &ldquo;{cardQuery.trim()}&rdquo;.
+            </p>
+          )}
         </div>
       </div>
     </>
