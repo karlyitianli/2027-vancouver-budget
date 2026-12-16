@@ -9,20 +9,31 @@ export function Home() {
   const [active, setActive] = useState(questions[0]?.id ?? "q1");
 
   // Deep links like /#q14 (shared links, and question picks from the menu on
-  // other pages) scroll to that question once it renders. The retry covers
-  // late layout shifts from the charts measuring themselves.
+  // other pages) land on that question. The charts measure themselves for the
+  // first second after mount, which kept interrupting a one-shot smooth
+  // scroll, so this corrects with instant scrolls every frame until the card
+  // sits in place (about 96px below the sticky header, matching
+  // scroll-mt-24), then stops.
   useEffect(() => {
     const id = window.location.hash.replace("#", "");
     if (!id) return;
     let frames = 0;
-    const jump = () => {
+    const tick = () => {
       const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ block: "start" });
-      else if (++frames < 10) requestAnimationFrame(jump);
+      if (!el) {
+        if (++frames < 60) requestAnimationFrame(tick);
+        return;
+      }
+      const top = el.getBoundingClientRect().top + window.scrollY - 96;
+      if (Math.abs(window.scrollY - top) > 4) {
+        window.scrollTo({ top, behavior: "auto" });
+        if (++frames < 120) requestAnimationFrame(tick);
+      }
     };
-    jump();
-    const late = window.setTimeout(jump, 600);
-    return () => window.clearTimeout(late);
+    tick();
+    return () => {
+      frames = 999;
+    };
   }, []);
   const select = (q: Question) => {
     setActive(q.id);

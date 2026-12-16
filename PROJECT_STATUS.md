@@ -279,3 +279,6 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
 - Icon library answer: lucide-react (the City of Vancouver logo is a custom SVG asset).
 
 Commits this section: (see git log). Tests 5/5 green.
+
+### Deep-link scroll hardening (same evening)
+- The one-shot smooth scrollIntoView for /#qN never landed: the charts measure and reflow for the first second after mount, which interrupts it. Home's hash handling now instant-scrolls every frame until the target card sits 96px below the sticky header (matching scroll-mt-24), converging on the final layout; in-app question picks keep their smooth scroll. Found while verifying the menu-drawer question nav: the drawer jump to another page's question depends on this landing reliably.
