@@ -58,7 +58,7 @@ function AnswerBody({ answer }: { answer: RagAnswer }) {
       {answer.passages.map((p, i) => (
         <div key={i} className="rounded-xl bg-page p-3">
           <p className="text-sm leading-relaxed text-slate-700">
-            <FileText className="mr-1 inline h-3.5 w-3.5 text-slate-400" />
+            <FileText className="mr-1 inline h-3.5 w-3.5 text-slate-500" />
             {p.text.length > 340 ? p.text.slice(0, 340) + "…" : p.text}
             <PageChip page={p.page} />
           </p>
@@ -75,6 +75,42 @@ export default function ChatPanel() {
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState<Record<number, "up" | "down">>({});
   const listRef = useRef<HTMLDivElement>(null);
+  const fabRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    closeButtonRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        fabRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled])",
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  const closeChat = () => {
+    setOpen(false);
+    fabRef.current?.focus();
+  };
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
@@ -107,8 +143,11 @@ export default function ChatPanel() {
   return (
     <>
       <button
+        ref={fabRef}
         onClick={() => setOpen(true)}
         aria-label="Ask about the budget"
+        aria-expanded={open}
+        aria-controls="budget-chat"
         className="fixed bottom-5 right-5 z-50 flex cursor-pointer items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:scale-105 hover:bg-covblue"
         style={{ height: 52, width: 52 }}
       >
@@ -116,7 +155,12 @@ export default function ChatPanel() {
       </button>
 
       <aside
+        id="budget-chat"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Budget chat"
         aria-hidden={!open}
+        inert={!open}
         className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-[420px] flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
@@ -134,7 +178,8 @@ export default function ChatPanel() {
             </div>
           </div>
           <button
-            onClick={() => setOpen(false)}
+            ref={closeButtonRef}
+            onClick={closeChat}
             aria-label="Close chat"
             className="cursor-pointer rounded-full p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
           >
@@ -221,8 +266,9 @@ export default function ChatPanel() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
+              aria-label="Ask about the 2027 budget"
               placeholder="Ask about the 2027 budget..."
-              className="min-w-0 flex-1 bg-transparent px-2 py-1.5 text-sm text-slate-800 outline-none placeholder:text-slate-400"
+              className="min-w-0 flex-1 bg-transparent px-2 py-1.5 text-sm text-slate-800 outline-none placeholder:text-slate-500"
             />
             <button
               type="submit"

@@ -67,7 +67,7 @@ export function DonutBySource() {
             />
             <span className="flex-1 text-slate-700">{r.label}</span>
             <span className="font-semibold text-navy">{r.pct}%</span>
-            <span className="w-16 text-right text-xs text-slate-400">${r.amount}M</span>
+            <span className="w-16 text-right text-xs text-slate-500">${r.amount}M</span>
           </li>
         ))}
       </ul>

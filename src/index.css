@@ -8,6 +8,10 @@
   --color-navy: #1e366c;
   --color-covblue: #0074c8;
   --color-covgreen: #61a644;
+  /* Text-only green: #61a644 on white is 2.98:1, under the 4.5:1
+     floor (WCAG 1.4.3). #457a2f is the closest shade that passes (5.15:1).
+     Bright covgreen stays for non-text fills (bars, chevrons, checks). */
+  --color-covgreen-text: #457a2f;
   --color-page: #f4f7fa;
 }
 

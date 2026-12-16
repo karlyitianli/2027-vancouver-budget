@@ -5,7 +5,18 @@ import { QuestionCard } from "@/components/QuestionCard";
 import { DonutBySource, PoliceCompare, ServicesBar, TaxWaterfall } from "@/components/charts";
 import { PDF_URL, questions, type Question } from "@/data/budget";
 
+// Per-route document titles (WCAG 2.4.2): the SPA previously shipped one
+// shared title for every route.
+function usePageTitle(title?: string) {
+  useEffect(() => {
+    document.title = title
+      ? `${title} · 2027 Vancouver Budget Explorer`
+      : "2027 - Vancouver Budget Explorer";
+  }, [title]);
+}
+
 export function Home() {
+  usePageTitle();
   const [active, setActive] = useState(questions[0]?.id ?? "q1");
 
   // Deep links like /#q14 (shared links, and question picks from the menu on
@@ -71,6 +82,7 @@ function ChartCard({ title, note, children }: { title: string; note: string; chi
 }
 
 export function Charts() {
+  usePageTitle("Charts");
   return (
     <div className="mx-auto max-w-5xl space-y-6 px-4 py-10 sm:px-6">
       <h1 className="text-2xl font-extrabold text-navy">Charts</h1>
@@ -95,6 +107,7 @@ function policeDelta() {
 }
 
 export function About() {
+  usePageTitle("About");
   return (
     <div className="mx-auto max-w-3xl space-y-4 px-4 py-10 sm:px-6">
       <h1 className="text-2xl font-extrabold text-navy">About</h1>

@@ -296,3 +296,43 @@ Commits this section: (see git log). Tests 5/5 green.
   and crisp numbers stay readable over dimmed bars. Easy to dim them too if
   Karl wants it.
 - Build + vitest green (5/5).
+## December 16, 2026 (8am)
+
+### WCAG pass, all three waves (Karl: "Go all 3")
+Follow-up to the WCAG audit Karl asked for this morning (report:
+contrast + labels + panel focus + charts were the gaps). Everything below
+is shipped in one pass; build + lint green (7 pre-existing warnings, 0
+errors), tests green.
+
+- Wave 1, no-visual-change labels and contrast:
+  - `aria-label` on the sidebar search ("Search the questions") and the
+    chat input ("Ask about the 2027 budget") - both were placeholder-only.
+  - Legend $ amounts and the chat FileText icon slate-400 -> slate-500
+    (2.56:1 -> 4.76:1); input placeholders slate-400 -> slate-500.
+  - Question-count badge and the drawer's active link: covblue on accent
+    (4.32:1, just under the 4.5 floor for 14px bold) -> navy (10.4:1).
+- Wave 2, keyboard and panels:
+  - Both slide-overs (menu drawer, chat panel) are `inert` when closed, so
+    their links are out of the tab order (they used to stay focusable
+    off-screen under aria-hidden - WCAG 2.4.3/4.1.2).
+  - Open focuses the panel's close button; Escape closes; Tab cycles inside
+    the panel; closing hands focus back to the Menu button / chat FAB.
+    Menu button gets aria-expanded + aria-controls; panels are
+    role="dialog" aria-modal="true" with labels.
+  - "Skip to main content" skip link before the header (visible on focus).
+  - Per-route document titles via a usePageTitle helper (Charts, About;
+    home keeps the base title) - WCAG 2.4.2.
+  - Hero headline is now an h1 (was styled spans; home had no h1).
+- Wave 3, the green (design call Karl approved):
+  - New `--color-covgreen-text: #457a2f` (5.15:1 on white, closest shade to
+    the City green that passes 4.5:1). Applied to text-covgreen usages:
+    header wordmark, sidebar group labels, sidebar active question number,
+    QuestionCard stat emphasis. Bright #61a644 stays for non-text fills
+    (progress bar, chevrons, Check icons) per the audit note that they only
+    need 3:1 - they sit at 2.98:1, effectively at the line.
+- Charts still hover-only with no data alternative (audit finding 04) -
+  deliberately deferred, medium effort.
+- 320px reflow flags from the audit (hero headline near the right edge,
+  chat FAB over card text) still to verify on a real phone.
+
+Commits this section: (see git log). Deploy via GitHub Pages Actions.

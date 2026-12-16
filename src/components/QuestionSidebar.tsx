@@ -38,7 +38,7 @@ export function QuestionPanel({
     <div className="rounded-xl border border-slate-200 bg-white p-5">
       <div className="flex items-center justify-between">
         <h2 className="text-2xl font-extrabold text-navy">Questions</h2>
-        <span className="rounded-full bg-accent px-3 py-1 text-sm font-bold text-covblue">
+        <span className="rounded-full bg-accent px-3 py-1 text-sm font-bold text-navy">
           {visible.length}
         </span>
       </div>
@@ -46,6 +46,7 @@ export function QuestionPanel({
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
+          aria-label="Search the questions"
           placeholder="Search the questions..."
           className="w-full rounded-lg border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-700 placeholder:text-slate-400 focus:border-covblue focus:outline-none focus:ring-2 focus:ring-covblue/20"
         />
@@ -65,7 +66,7 @@ export function QuestionPanel({
                 className="-mx-3 flex w-[calc(100%+1.5rem)] cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left transition-colors hover:bg-page"
               >
                 <span>
-                  <span className="text-xs font-bold uppercase tracking-wider text-covgreen">
+                  <span className="text-xs font-bold uppercase tracking-wider text-covgreen-text">
                     {g.label}
                   </span>
                 </span>
@@ -90,7 +91,7 @@ export function QuestionPanel({
                         >
                           <span
                             className={`text-sm font-bold ${
-                              isActive ? "text-covgreen" : "text-covblue"
+                              isActive ? "text-covgreen-text" : "text-covblue"
                             }`}
                           >
                             {q.num}.

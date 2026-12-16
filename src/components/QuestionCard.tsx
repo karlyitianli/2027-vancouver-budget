@@ -123,7 +123,7 @@ function RateRow({ label, value, note, emphasis }: { label: string; value: strin
         {label}
         {note ? <span className="ml-2 text-xs text-slate-400">{note}</span> : null}
       </div>
-      <div className={`text-lg font-extrabold ${emphasis ? "text-covgreen" : "text-navy"}`}>{value}</div>
+      <div className={`text-lg font-extrabold ${emphasis ? "text-covgreen-text" : "text-navy"}`}>{value}</div>
     </div>
   );
 }

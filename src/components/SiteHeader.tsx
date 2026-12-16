@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { ArrowUpRight, X } from "lucide-react";
 import logo from "@/assets/cov-logo.svg";
@@ -15,7 +15,7 @@ const navClass = ({ isActive }: { isActive: boolean }) =>
 
 const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
   `block w-full cursor-pointer rounded-lg px-3 py-2.5 text-left text-sm font-semibold transition-colors ${
-    isActive ? "bg-accent text-covblue" : "text-slate-500 hover:bg-page hover:text-navy"
+    isActive ? "bg-accent text-navy" : "text-slate-500 hover:bg-page hover:text-navy"
   }`;
 
 // Mobile menu (Karl, Dec 15): below lg the question sidebar collapses into a
@@ -30,12 +30,48 @@ const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
 // item order is Home, Charts, Budget report, About in both navs.
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
   const location = useLocation();
   const navigate = useNavigate();
   const isHome = location.pathname === "/";
 
-  const goToQuestion = (q: Question) => {
+  useEffect(() => {
+    if (!open) return;
+    closeButtonRef.current?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+        return;
+      }
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+        "a[href], button:not([disabled])",
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  const closeMenu = () => {
     setOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  const goToQuestion = (q: Question) => {
+    closeMenu();
     if (isHome) {
       requestAnimationFrame(() =>
         document
@@ -55,7 +91,7 @@ export default function SiteHeader() {
         <Link to="/" className="flex items-center gap-3 sm:gap-4">
           <img src={logo} alt="City of Vancouver" className="h-8 w-auto sm:h-10" />
           <div className="hidden h-10 w-px bg-slate-200 sm:block" />
-          <div className="text-sm font-bold leading-tight text-covgreen sm:text-lg">
+          <div className="text-sm font-bold leading-tight text-covgreen-text sm:text-lg">
             2027 Budget Explorer
           </div>
         </Link>
@@ -82,7 +118,10 @@ export default function SiteHeader() {
           </nav>
           <button
             type="button"
+            ref={triggerRef}
             onClick={() => setOpen(true)}
+            aria-expanded={open}
+            aria-controls="site-menu"
             className="cursor-pointer rounded-lg px-3 py-2 text-sm font-semibold text-navy transition-colors hover:bg-page xl:hidden"
           >
             Menu
@@ -92,13 +131,19 @@ export default function SiteHeader() {
 
       <div
         aria-hidden={!open}
+        inert={!open}
         onClick={() => setOpen(false)}
         className={`fixed inset-0 z-40 bg-navy/30 transition-opacity duration-300 ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
       />
       <aside
+        id="site-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
         aria-hidden={!open}
+        inert={!open}
         className={`fixed inset-y-0 right-0 z-50 flex w-full max-w-[420px] flex-col border-l border-slate-200 bg-white shadow-2xl transition-transform duration-300 ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
@@ -107,7 +152,8 @@ export default function SiteHeader() {
           <span className="text-sm font-bold text-navy">Menu</span>
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            ref={closeButtonRef}
+            onClick={closeMenu}
             aria-label="Close menu"
             className="inline-flex cursor-pointer items-center justify-center rounded-lg p-2 text-navy transition-colors hover:bg-page"
           >
@@ -116,22 +162,22 @@ export default function SiteHeader() {
         </div>
         <div className="flex-1 overflow-y-auto p-4">
           <nav className="mb-4 space-y-1 border-b border-slate-100 pb-3 xl:hidden">
-            <NavLink to="/" end onClick={() => setOpen(false)} className={drawerLinkClass}>
+            <NavLink to="/" end onClick={closeMenu} className={drawerLinkClass}>
               Home
             </NavLink>
-            <NavLink to="/charts" onClick={() => setOpen(false)} className={drawerLinkClass}>
+            <NavLink to="/charts" onClick={closeMenu} className={drawerLinkClass}>
               Charts
             </NavLink>
             <a
               href={PDF_URL}
               target="_blank"
               rel="noreferrer"
-              onClick={() => setOpen(false)}
+              onClick={closeMenu}
               className="block w-full cursor-pointer rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-500 transition-colors hover:bg-page hover:text-navy"
             >
               Budget report <ArrowUpRight className="inline h-4 w-4" />
             </a>
-            <NavLink to="/about" onClick={() => setOpen(false)} className={drawerLinkClass}>
+            <NavLink to="/about" onClick={closeMenu} className={drawerLinkClass}>
               About
             </NavLink>
           </nav>
