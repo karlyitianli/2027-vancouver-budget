@@ -227,3 +227,4 @@ Follow-up, same evening: Karl reviewed the mobile screenshot and had the green n
 ## Dec 15, 2026 (evening) — Category caret alignment nudge
 - QuestionSidebar: category row button right padding removed (`px-3` → `pl-3`), so the collapsible caret sits flush toward the panel's right rail instead of floating ~12px short of the search box edge. Karl flagged the spacing on mobile (Dec 15 screenshots).
 - No other components touched; same evening as the mobile pass.
+- Follow-up same evening: root cause found. `w-full` (width:100%) plus `-mx-3` shifts the row left but does not stretch it, so the row and caret stopped ~25px short of the content edge on the right. Dropped `w-full` (the flex button already fills its parent) and restored `px-3`; the row now bleeds 12px past the content edge on both sides and the caret sits on the content edge, aligned with the count pill and search box.
