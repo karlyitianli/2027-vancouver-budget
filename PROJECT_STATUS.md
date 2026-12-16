@@ -245,3 +245,7 @@ Follow-up, same evening: Karl reviewed the mobile screenshot and had the green n
 ## December 15, 2026 (~10:33pm PT)
 
 - Breakpoint correction on the nav consolidation: "at 1024" read literally means the Menu drawer owns 1024px and below, so the inline nav now returns at xl (1280px+), not lg; the drawer link list follows (xl:hidden). At 1024 exactly the header shows the Menu button, not the inline row.
+
+## December 15, 2026 (~10:45pm PT)
+
+- Inline nav hover state (Karl's screenshot): the Menu button's hover treatment now applies to the xl+ inline nav links (Home, Charts, Data sources, Budget report, About). Each link is a rounded-lg pill with px-3 py-2 that fills bg-page and turns navy on hover; the active link (covblue) also picks up the fill. Row gap tightened to gap-0.5 with -mx-3 so text positions stay visually where they were.

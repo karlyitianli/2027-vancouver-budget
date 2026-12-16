@@ -6,9 +6,11 @@ import { PDF_URL } from "@/data/budget";
 import type { Question } from "@/data/budget";
 import { QuestionPanel } from "@/components/QuestionSidebar";
 
+// Inline nav links carry the Menu button's hover treatment (Karl, Dec 15):
+// rounded pill, bg-page fill, navy text on hover.
 const navClass = ({ isActive }: { isActive: boolean }) =>
-  `inline-flex cursor-pointer items-center text-sm font-semibold transition-colors ${
-    isActive ? "text-covblue" : "text-slate-500 hover:text-navy"
+  `inline-flex cursor-pointer items-center rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
+    isActive ? "text-covblue hover:bg-page" : "text-slate-500 hover:bg-page hover:text-navy"
   }`;
 
 const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -49,7 +51,7 @@ export default function SiteHeader() {
           </div>
         </Link>
         <div className="flex items-center gap-1 sm:gap-2">
-          <nav className="hidden items-center gap-5 xl:flex">
+          <nav className="-mx-3 hidden items-center gap-0.5 xl:flex">
             <NavLink to="/" end className={navClass}>
               Home
             </NavLink>
@@ -63,7 +65,7 @@ export default function SiteHeader() {
               href={PDF_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex cursor-pointer items-center gap-1 text-sm font-semibold text-slate-500 transition-colors hover:text-navy"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-slate-500 transition-colors hover:bg-page hover:text-navy"
             >
               Budget report
               <ArrowUpRight className="h-4 w-4" />
