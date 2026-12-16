@@ -24,7 +24,8 @@ const SLICE_COLORS = [
 export function DonutBySource() {
   return (
     <div className="flex flex-col items-center gap-4 sm:flex-row">
-      <ResponsiveContainer width="100%" height={280} className="max-w-[340px]">
+      <div className="w-full max-w-[340px]">
+      <ResponsiveContainer width="100%" height={280}>
         <PieChart>
           <Pie
             data={revenueSources}
@@ -42,6 +43,7 @@ export function DonutBySource() {
           <Tooltip formatter={(value: unknown, name: unknown) => [`${String(value)}%`, String(name)] as [string, string]} />
         </PieChart>
       </ResponsiveContainer>
+      </div>
       <ul className="w-full space-y-1.5 text-sm">
         {revenueSources.slice(0, 6).map((r, i) => (
           <li key={r.label} className="flex items-center gap-2">
