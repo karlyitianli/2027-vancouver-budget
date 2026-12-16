@@ -223,3 +223,7 @@ the aside and the drawer render the same component). Build, oxlint, and the 5
 vitest tests green. Deployed via the usual push-to-main GitHub Pages workflow.
 
 Follow-up, same evening: Karl reviewed the mobile screenshot and had the green nav wordmark shortened from "2027 Vancouver Budget Explorer" to "2027 Budget Explorer".
+
+## Dec 15, 2026 (evening) — Category caret alignment nudge
+- QuestionSidebar: category row button right padding removed (`px-3` → `pl-3`), so the collapsible caret sits flush toward the panel's right rail instead of floating ~12px short of the search box edge. Karl flagged the spacing on mobile (Dec 15 screenshots).
+- No other components touched; same evening as the mobile pass.
