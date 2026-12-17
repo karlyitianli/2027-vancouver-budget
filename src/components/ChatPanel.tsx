@@ -5,7 +5,7 @@ import {
   ChevronDown,
   ChevronRight,
   Home,
-  MessageCircle,
+  MessageCircleMore,
   Percent,
   Scale,
   ThumbsDown,
@@ -266,10 +266,11 @@ export default function ChatPanel() {
         aria-label="Ask about the budget"
         aria-expanded={open}
         aria-controls="budget-chat"
-        className="fixed bottom-5 right-5 z-50 flex cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-navy text-white transition hover:scale-105 hover:bg-covblue"
-        style={{ height: 52, width: 52 }}
+        className="fixed bottom-5 right-5 z-50 flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-navy px-5 text-white transition hover:scale-105 hover:bg-covblue"
+        style={{ height: 52 }}
       >
-        <MessageCircle className="h-6 w-6" />
+        <MessageCircleMore className="h-6 w-6 shrink-0" />
+        <span className="text-[15px] font-semibold">Chat with us</span>
       </button>
 
       <aside

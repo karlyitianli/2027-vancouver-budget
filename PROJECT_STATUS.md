@@ -463,3 +463,8 @@ Chat: Perplexity-style citation chips (commit pending).
 - Chat FAB: shadow-lg replaced with a plain 1px border (border-slate-200 = var(--color-slate-200)) per Karl.
 - Known leftover: the per-passage thumbs buttons still render but do nothing beyond local highlight (no data goes anywhere). Left in place pending Karl's call: remove, or keep for phase 2.
 - Commit: chat-honesty fixes in ChatPanel.tsx. Build/lint/tests green.
+
+## Dec 17, ~1:55pm PT - FAB gets a "Chat with us" label (Karl's mockup)
+- FAB reshaped per Karl's mockup (pasted-image-4): circle -> rounded rectangle (rounded-xl, h-52px, px-5), MessageCircleMore icon (chat bubble with dots) left, "Chat with us" text-[15px] font-semibold right of it; navy bg, white text, 1px slate-200 border kept from the earlier ask, hover scale + covblue kept.
+- aria-label updated to "Chat with us"; focus trap still targets fabRef so focus returns here on panel close.
+- Commit: FAB label. Build/lint/tests green.
