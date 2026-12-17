@@ -398,3 +398,20 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
   as `hidden sm:block`. Restored it at all widths (h-8 below sm, h-10 at sm+,
   shrink-0 so it never collapses when the header gets tight).
 - Build, lint (7 pre-existing warnings, 0 errors), 5 tests green.
+
+## Dec 16, 2026 — Page clipped below ~815px: stat cards refused to shrink
+
+- Karl reported content clipped and "not resizing after a certain breakpoint"
+  and asked whether a max-width was stuck. Diagnosis (Playwright sweep at
+  700-1200px): document scrollWidth pinned at 808px below 815px viewport.
+  Root cause: Q1's operating/capital stat pair goes side-by-side at sm+
+  (flex-row, flex-1 children) and flex items keep min-width:auto, so each
+  stat card's min-content (~349px) forced the card column to ~766px minimum;
+  as a grid item with min-width:auto it then overflowed the viewport, pushing
+  the pills row's -mx-4 bleed past the edge too. Note the max-w-3xl (768px)
+  cap on the card column below lg is intentional (readability), not the bug.
+- Fix: min-w-0 on the questions grid item (pages.tsx) and on the three
+  flex-1 stat-card rows in QuestionCard.tsx so content wraps instead of
+  forcing width. Verified: scrollWidth == clientWidth at 700/768/820/900/985/
+  1023/1024/1080/1200. Build, lint (7 pre-existing warnings, 0 errors),
+  5 tests green.

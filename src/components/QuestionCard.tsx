@@ -24,7 +24,7 @@ function StatCard({
   accent: string;
 }) {
   return (
-    <div className="flex-1 rounded-lg bg-page p-4" style={{ borderTop: `3px solid ${accent}` }}>
+    <div className="min-w-0 flex-1 rounded-lg bg-page p-4" style={{ borderTop: `3px solid ${accent}` }}>
       <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</div>
       <div className="mt-1 text-3xl font-extrabold text-navy">{value}</div>
       <div className="mt-1 text-xs text-slate-500">{note}</div>
@@ -134,11 +134,11 @@ function Rates({ q }: { q: Question }) {
       <div className="space-y-3">
         <div className="text-4xl font-extrabold text-navy">10.5%</div>
         <div className="flex flex-col gap-3 sm:flex-row">
-          <div className="flex-1 rounded-lg bg-page p-4" style={{ borderTop: "3px solid #0074c8" }}>
+          <div className="min-w-0 flex-1 rounded-lg bg-page p-4" style={{ borderTop: "3px solid #0074c8" }}>
             <div className="text-2xl font-extrabold text-navy">8.5%</div>
             <div className="mt-1 text-sm text-slate-600">Maintain services, cover cost pressures, advance Council priorities</div>
           </div>
-          <div className="flex-1 rounded-lg bg-page p-4" style={{ borderTop: "3px solid #61a644" }}>
+          <div className="min-w-0 flex-1 rounded-lg bg-page p-4" style={{ borderTop: "3px solid #61a644" }}>
             <div className="text-2xl font-extrabold text-navy">2.0%</div>
             <div className="mt-1 text-sm text-slate-600">Infrastructure Levy for renewing aging infrastructure</div>
           </div>
