@@ -486,3 +486,9 @@ Chat: Perplexity-style citation chips (commit pending).
 - Starter suggestion icons all switched to the CornerDownRight curved arrow (matching the post-answer follow-up rows); Scale/Home/Percent/Building2 imports removed.
 - Extra space added above the "I'm in beta" paragraph in the intro (mt-2 on the second <p>; the two paragraphs previously rendered flush).
 - tsc/build/lint/tests green. Deploy out on push.
+
+## Dec 17, ~2:50pm PT - Answer accuracy: vetted card leads the AI context + evals
+- Fix for the wrong-headline problem (police question answered from a revenue passage): the retrieval's matched Q&A card is now prepended to the LLM context in ChatPanel (curated answer + blurb as key figures, real cite page), so fact-checked numbers pin the answer. Page chips include the card's page.
+- evals/retrieval-eval.mjs (npm run eval:retrieval): free, offline, deterministic. Embeds all 46 canonical titles + 18 paraphrases (evals/cases.json) with the same MiniLM model and checks top-1/top-3 curated-QA hits. Baseline: 59/64 top-1 exact, 61/64 in top-3; misses are mostly near-duplicate variants (student/renter wording of the same question), e.g. "Does the City fund schools?" hit the student variant #42 instead of #37.
+- evals/llm-eval.mjs (npm run eval:llm): end-to-end against the deployed worker; mirrors the client path (top passages + card) and checks the streamed answer contains the expected facts (evals/llm-cases.json, 5 cases). Costs ~1 worker call per case; keep the list small. After the card fix: 5/5 (the capital-budget case previously omitted the $933M headline; fixed by adding the blurb as explicit key figures in the card context).
+- No worker changes needed (prompt unchanged); tsc/build/lint/tests green.

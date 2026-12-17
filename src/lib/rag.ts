@@ -2,7 +2,7 @@
 // Index and embeddings are built ahead of time (scripts/build-rag-index.mjs)
 // and served statically; the query is embedded in the browser.
 type PageChunk = { kind: "page"; page: number; text: string };
-type QaChunk = { kind: "qa"; id: string; num: number; title: string; blurb: string };
+export type QaChunk = { kind: "qa"; id: string; num: number; title: string; blurb: string };
 type Chunk = PageChunk | QaChunk;
 
 export type RagAnswer = {

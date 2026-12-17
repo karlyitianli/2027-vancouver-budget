@@ -9,7 +9,9 @@
     "postbuild": "cp dist/index.html dist/404.html",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "eval:retrieval": "node evals/retrieval-eval.mjs",
+    "eval:llm": "node evals/llm-eval.mjs"
   },
   "dependencies": {
     "@fontsource/noto-sans": "^5.3.1",

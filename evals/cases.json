@@ -1,0 +1,23 @@
+{
+  "comment": "Paraphrase cases for the retrieval eval. expectNum = the Q&A number that should be the top curated-QA hit. The 46 canonical titles are evaluated automatically from chunks.json; these catch wording drift the titles don't.",
+  "cases": [
+    { "q": "how much is policing", "expectNum": 11 },
+    { "q": "what percent do property taxes go up", "expectNum": 7 },
+    { "q": "how much more will I pay as a homeowner", "expectNum": 9 },
+    { "q": "empty homes tax", "expectNum": 16 },
+    { "q": "what is the infrastructure levy for", "expectNum": 17 },
+    { "q": "do I still qualify for the homeowner grant", "expectNum": 18 },
+    { "q": "what is the city building", "expectNum": 12 },
+    { "q": "parks and recreation spending", "expectNum": 39 },
+    { "q": "library budget", "expectNum": 40 },
+    { "q": "childcare", "expectNum": 38 },
+    { "q": "do renters pay property tax", "expectNum": 25 },
+    { "q": "what's the single biggest expense", "expectNum": 46 },
+    { "q": "when does council vote on this", "expectNum": 36 },
+    { "q": "is the city running a deficit", "expectNum": 13 },
+    { "q": "are user fees going up", "expectNum": 24 },
+    { "q": "where does the city's money come from", "expectNum": 6 },
+    { "q": "water and sewer rate increases", "expectNum": 8 },
+    { "q": "what services can renters use", "expectNum": 23 }
+  ]
+}

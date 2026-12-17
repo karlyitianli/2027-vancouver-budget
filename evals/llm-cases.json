@@ -1,0 +1,10 @@
+{
+  "comment": "End-to-end answer checks. Each case is asked through the real retrieval+worker path; the streamed answer must contain every string in mustInclude. Costs worker API calls (~1 per case), so keep this list small.",
+  "cases": [
+    { "q": "How much is the police budget?", "mustInclude": ["559"] },
+    { "q": "What is the property tax rate?", "mustInclude": ["0.21"] },
+    { "q": "How much are property taxes going up?", "mustInclude": ["10.5"] },
+    { "q": "What is the capital budget going towards?", "mustInclude": ["933"] },
+    { "q": "Does the city have a budget deficit?", "mustInclude": ["infrastructure"] }
+  ]
+}

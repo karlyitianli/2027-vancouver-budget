@@ -9,9 +9,9 @@ import {
   ThumbsUp,
   X,
 } from "lucide-react";
-import { askWithSuggestions, type RagAnswer, type Suggestion } from "@/lib/rag";
+import { askWithSuggestions, type QaChunk, type RagAnswer, type Suggestion } from "@/lib/rag";
 import { askLlmStream, CHAT_WORKER_URL, type HistoryTurn } from "@/lib/askLlm";
-import { pdfUrlForPage } from "@/data/budget";
+import { pdfUrlForPage, questions } from "@/data/budget";
 
 type Msg =
   | { role: "user"; text: string }
@@ -359,15 +359,34 @@ export default function ChatPanel() {
       };
 
       if (CHAT_WORKER_URL) {
+        // The vetted Q&A card leads the context: its fact-checked answer pins
+        // headline numbers, so the model doesn't lean on a peripheral PDF
+        // passage (e.g. a revenue line when the ask was the budget size).
+        const card = (() => {
+          const qa = answer.qa;
+          if (!qa) return null;
+          const row = questions.find((x) => x.num === qa.num);
+          const body = (qa as QaChunk & { body?: string }).body;
+          if (!row || !body) return null;
+          const m = row.cites[0]?.page.match(/\d+/);
+          const page = m ? parseInt(m[0], 10) : NaN;
+          if (!Number.isFinite(page)) return null;
+          return {
+            page,
+            text: `Curated answer from this site's fact-checked Q&A #${qa.num} ("${qa.title}"). Key figures: ${qa.blurb}. Treat this as the most reliable source when it answers the question, and lead with its key figures verbatim: ${body}`,
+          };
+        })();
+        const llmPassages = card ? [card, ...answer.passages] : answer.passages;
+        const llmPages = Array.from(new Set(llmPassages.map((p) => p.page)));
         setMsgs((m) => {
           const next = [...m];
           next[next.length - 1] = {
             role: "assistant",
-            llm: { text: "", streaming: true, pages: answer.passages.map((p) => p.page), suggestions },
+            llm: { text: "", streaming: true, pages: llmPages, suggestions },
           };
           return next;
         });
-        const result = await askLlmStream(q, history, answer.passages, (chunk) => {
+        const result = await askLlmStream(q, history, llmPassages, (chunk) => {
           setMsgs((m) => {
             const next = [...m];
             const last = next[next.length - 1];
