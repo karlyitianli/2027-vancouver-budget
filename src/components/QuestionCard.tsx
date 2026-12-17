@@ -94,7 +94,7 @@ function Process() {
     {
       n: 2,
       title: "Council decides",
-      text: "On December 15, 2026, Vancouver City Council considers the proposed operating budget. The budget is subject to Council consideration and approval.",
+      text: "On January 12, 2027, Vancouver City Council votes on the proposed operating budget (deferred from December 15, 2026). The budget is subject to Council consideration and approval.",
     },
   ];
   return (

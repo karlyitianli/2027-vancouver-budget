@@ -420,3 +420,11 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
 - Bug (Karl): typing a no-match query (e.g. "asdf") in the card-level search below lg, then resizing above 1024px, left an awkward "No questions match" with an empty sidebar search.
 - Fix: one shared query state, owned by App.tsx. The card-level search (Home), the desktop sidebar panel, and the menu-drawer panel all read/write it. QuestionPanel accepts optional controlled `query`/`onQueryChange` props and falls back to internal state when standalone.
 - Verified locally in a real browser: type "asdf" at 900px → "No questions match"; resize to 1200px → sidebar input shows "asdf", count pill 0; clear in sidebar → 46 back; type "water" at 1200px → resize to 900px → card input shows "water", 1 matching card.
+
+### December 16, 2026 (~10:35pm): Council vote date update
+On Dec 15 council voted to defer the 2027 budget decision to **January 12, 2027** (per CBC and CityNews, Dec 15-16). Updated every stale reference:
+- **Q2** blurb: "Council votes Jan 12, 2027".
+- **Q36** ("What happens next?"): blurb, body (slated Dec 15, deferred to Jan 12), and fact row "Jan 12, 2027 (deferred from Dec 15)".
+- **Q45** ("How can you have a say?"): blurb, body, fact row, same treatment.
+- **Q2 process card** (QuestionCard.tsx): step 2 now says the vote is Jan 12, deferred from Dec 15.
+Note: the deferral is from news reporting, not the budget PDF, so these updates carry no page citation.

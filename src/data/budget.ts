@@ -193,7 +193,7 @@ export const questions: Question[] = [
     group: "basics",
     groupLabel: "THE BASICS",
     title: "Who decides the budget?",
-    blurb: "Staff propose. Council votes Dec 15, 2026",
+    blurb: "Staff propose. Council votes Jan 12, 2027",
     variant: "process",
     body: [
       "City staff draft the budget and present it to Council and the public. Council then debates and votes on it. The proposed budget is subject to Council consideration and approval, so nothing here is final until Council passes it.",
@@ -796,14 +796,14 @@ export const questions: Question[] = [
     group: "watcher",
     groupLabel: "FOR JOURNALISTS & CITY WATCHERS",
     title: "What happens next?",
-    blurb: "Council votes December 15, 2026",
+    blurb: "Council votes January 12, 2027",
     variant: "facts",
     body: [
-      "Council considers the proposed operating budget on December 15, 2026, and the budget is subject to Council consideration and approval, so nothing here is final until then. The full 363-page document is public, and the City's annual budget page carries the official materials.",
+      "Council was slated to vote on December 15, 2026, but councillors voted that day to defer the budget decision to January 12, 2027, so nothing here is final until then. The full 363-page document is public, and the City's annual budget page carries the official materials.",
     ],
 
     rows: [
-      { label: "Council decision date", value: "Dec 15, 2026" },
+      { label: "Council decision date", value: "Jan 12, 2027 (deferred from Dec 15)" },
     ],
 
     cites: [P.intro],
@@ -974,14 +974,14 @@ export const questions: Question[] = [
     group: "student",
     groupLabel: "FOR STUDENTS",
     title: "How can you have a say?",
-    blurb: "Council votes Dec 15; the document is public",
+    blurb: "Council votes Jan 12; the document is public",
     variant: "facts",
     body: [
-      "Council considers the proposed budget on December 15, 2026, and council meetings are public. The full 363-page budget document and the City's annual budget page are online, so you can read the same numbers everyone else argues about.",
+      "Council votes on the proposed budget on January 12, 2027 (deferred from December 15 at the Dec 15 meeting), and council meetings are public. The full 363-page budget document and the City's annual budget page are online, so you can read the same numbers everyone else argues about.",
     ],
 
     rows: [
-      { label: "Council decision date", value: "Dec 15, 2026" },
+      { label: "Council decision date", value: "Jan 12, 2027 (deferred from Dec 15)" },
     ],
 
     cites: [P.intro],
