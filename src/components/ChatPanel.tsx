@@ -52,14 +52,15 @@ function IntroMessage() {
   return (
     <div>
       <p className="text-sm leading-relaxed text-slate-700">
-        Hi! I'm the 2027 Budget Explorer chat bot. I'm here to answer your questions and
-        provide information, directing you to information on vancouver.ca when needed.
+        Hi! I'm the 2027 Budget Explorer chat bot. Ask me anything about the City of
+        Vancouver's Proposed 2027 Budget: I search the budget document itself (the
+        363-page PDF) plus the 46 Q&amp;As on this site, and I cite the exact pages my
+        answers come from. I only know what's in those documents, so I can't answer
+        questions beyond them.
       </p>
       <p className="text-sm leading-relaxed text-slate-700">
-        I'm currently in a testing phase (beta), which means I'm still improving and
-        learning from your feedback. You can help me get better by submitting feedback
-        after each of my responses. Please do not share any personal, confidential, or
-        sensitive information.
+        I'm in beta, so my answers may not be perfect. Please don't share personal or
+        confidential information.
       </p>
       <button
         onClick={() => setShowDisclaimers((v) => !v)}
@@ -87,16 +88,11 @@ function IntroMessage() {
               Is for informational purposes only and does not constitute legal,
               financial, or professional advice.
             </li>
-            <li>Interactions are logged and monitored to improve service quality.</li>
+            <li>
+              Interactions are not logged, stored, or monitored. Your chat stays in
+              this browser and is gone when you close the panel.
+            </li>
           </ul>
-          <a
-            href="https://vancouver.ca/your-government/terms-of-use.aspx"
-            target="_blank"
-            rel="noreferrer"
-            className="text-xs font-semibold text-covblue hover:underline"
-          >
-            Terms of Use
-          </a>
         </div>
       )}
     </div>
@@ -270,7 +266,7 @@ export default function ChatPanel() {
         aria-label="Ask about the budget"
         aria-expanded={open}
         aria-controls="budget-chat"
-        className="fixed bottom-5 right-5 z-50 flex cursor-pointer items-center justify-center rounded-full bg-navy text-white shadow-lg transition hover:scale-105 hover:bg-covblue"
+        className="fixed bottom-5 right-5 z-50 flex cursor-pointer items-center justify-center rounded-full border border-slate-200 bg-navy text-white transition hover:scale-105 hover:bg-covblue"
         style={{ height: 52, width: 52 }}
       >
         <MessageCircle className="h-6 w-6" />

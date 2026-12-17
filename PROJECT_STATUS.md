@@ -455,3 +455,11 @@ Chat: Perplexity-style citation chips (commit pending).
   - Intro message and the failure line: bubbles removed, plain text like other bot replies. Q&A card, thumbs feedback, loading dots unchanged.
   - Lint 0 errors; tests 5/5.
 - Not yet done (Karl's call): making the reply itself conversational (lead with the curated answer sentence, demote raw passages to a sources line) needs either template phrasing now or the phase 2 LLM from RAG_CHAT_PLAN.md; real token streaming also arrives with phase 2.
+
+## Dec 17, ~1:55pm PT - Chat honesty fixes (Karl)
+- Karl audited the chat intro/disclaimers and asked to make them accurate. Code audit confirmed there is no logging of any kind: no analytics, no backend; the only network calls are the static RAG index fetches, and the thumbs buttons only update local React state. So the old copy overclaimed.
+- IntroMessage rewritten: explains how the bot works (searches the 363-page Proposed 2027 Budget PDF plus the 46 on-site Q&As, cites exact pages, only knows what's in those documents), keeps a short beta note, drops the false "still learning from your feedback / submit feedback after each response" line.
+- Disclaimer bullets: the false "Interactions are logged and monitored to improve service quality" replaced with "Interactions are not logged, stored, or monitored. Your chat stays in this browser and is gone when you close the panel." Terms of Use link removed.
+- Chat FAB: shadow-lg replaced with a plain 1px border (border-slate-200 = var(--color-slate-200)) per Karl.
+- Known leftover: the per-passage thumbs buttons still render but do nothing beyond local highlight (no data goes anywhere). Left in place pending Karl's call: remove, or keep for phase 2.
+- Commit: chat-honesty fixes in ChatPanel.tsx. Build/lint/tests green.
