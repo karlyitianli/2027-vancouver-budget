@@ -1,14 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
-  Building2,
   ChevronDown,
   ChevronRight,
   CornerDownRight,
-  Home,
   MessageCircleMore,
-  Percent,
-  Scale,
   ThumbsDown,
   ThumbsUp,
   X,
@@ -33,10 +29,10 @@ type Msg =
     };
 
 const STARTERS = [
-  { icon: Scale, text: "How much is the police budget?" },
-  { icon: Home, text: "What's in the budget for renters?" },
-  { icon: Percent, text: "What is the property tax rate?" },
-  { icon: Building2, text: "What's being built with the capital budget?" },
+  { icon: CornerDownRight, text: "How much is the police budget?" },
+  { icon: CornerDownRight, text: "What's in the budget for renters?" },
+  { icon: CornerDownRight, text: "What is the property tax rate?" },
+  { icon: CornerDownRight, text: "What's being built with the capital budget?" },
 ];
 
 function SourceChip({ page }: { page: number }) {
@@ -70,7 +66,7 @@ function IntroMessage() {
         answers come from. My written answers are drafted with AI from those same pages.
         I only know what's in those documents, so I can't answer questions beyond them.
       </p>
-      <p className="text-sm leading-relaxed text-slate-700">
+      <p className="mt-2 text-sm leading-relaxed text-slate-700">
         I'm in beta, so my answers may not be perfect. Please don't share personal or
         confidential information.
       </p>

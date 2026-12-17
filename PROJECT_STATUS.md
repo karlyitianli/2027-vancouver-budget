@@ -481,3 +481,8 @@ Chat: Perplexity-style citation chips (commit pending).
 ## Dec 17, ~2:35pm PT - Phase 2 live: worker wired in
 - Karl deployed the Cloudflare worker (renamed 2027-vancouver-budget-chat) and fixed the secret setup: GEMINI_API_KEY had first been saved to Previews only (dashboard default flipped the environment checkboxes), which is why the worker answered not_configured. After deleting the Previews copy and adding it to Production, direct POST test streamed a correct grounded answer citing (p. 292).
 - CHAT_WORKER_URL set to https://2027-vancouver-budget-chat.karl-yitian-li.workers.dev/ in src/lib/askLlm.ts; tsc/build/lint/tests green. Deploy goes out with real LLM answers (streamed, grounded-only, page cites), suggestions, and the quota fallback path.
+
+## Dec 17, ~2:40pm PT - Chat starters + intro polish (Karl's asks)
+- Starter suggestion icons all switched to the CornerDownRight curved arrow (matching the post-answer follow-up rows); Scale/Home/Percent/Building2 imports removed.
+- Extra space added above the "I'm in beta" paragraph in the intro (mt-2 on the second <p>; the two paragraphs previously rendered flush).
+- tsc/build/lint/tests green. Deploy out on push.
