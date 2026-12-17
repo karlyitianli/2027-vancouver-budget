@@ -1,4 +1,5 @@
 # 2027 Vancouver Budget Explorer
+<img width="1321" height="923" alt="image" src="https://github.com/user-attachments/assets/e3850e14-e4ab-46cb-88cb-c749d34905ca" />
 
 Explore the City of Vancouver's proposed 2027 budget by asking simple questions: plain-language answers, charts, and every number cited to a page in the official budget document.
 
