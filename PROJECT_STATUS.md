@@ -507,3 +507,7 @@ Chat: Perplexity-style citation chips (commit pending).
 - evals/llm-eval.mjs mirrors the same conversion (still 5/5).
 - UI: source chip icon now the flower-only bot icon (bot-icon.png) instead of the full City of Vancouver logo favicon; chat header drops the "Ask the 2027 budget document" subtitle; both bot avatars lose the drop shadow and gain a 1px border-slate-200; disclaimers collapsed by default (toggle now reads "Show disclaimers").
 - tsc/build/lint/tests green (5 passed). Deploy out on push.
+
+## Dec 17, ~3:20pm PT - Fo-style typing indicator in chat
+- Chat status rows now show three pulsing dots (staggered opacity/scale keyframes, .typing-dot animation in index.css) instead of the single static dot, with the label cycling every 1.4s: retrieval wait cycles "Thinking..." -> "Let me check...", LLM wait cycles "Finding the answer..." -> "Writing the answer...". Replaces "Searching the budget..." and "Writing the answer...". role="status" on the row so screen readers announce it.
+- tsc/tests/build green. Deploy out on push.

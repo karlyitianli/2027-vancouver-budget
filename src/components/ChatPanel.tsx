@@ -163,6 +163,32 @@ function StreamedPassage({
   );
 }
 
+const RETRIEVAL_STATUS = ["Thinking...", "Let me check..."];
+const LLM_STATUS = ["Finding the answer...", "Writing the answer..."];
+
+function TypingStatus({ phrases }: { phrases: string[] }) {
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    if (phrases.length < 2) return;
+    const t = setInterval(() => setI((v) => v + 1), 1400);
+    return () => clearInterval(t);
+  }, [phrases]);
+  return (
+    <div className="flex items-center gap-2 text-sm text-slate-500" role="status">
+      <span aria-hidden className="flex gap-1">
+        {[0, 1, 2].map((d) => (
+          <span
+            key={d}
+            className="h-2 w-2 animate-[typing-dot_1.1s_ease-in-out_infinite] rounded-full bg-covblue"
+            style={{ animationDelay: `${d * 180}ms` }}
+          />
+        ))}
+      </span>
+      {phrases[i % phrases.length]}
+    </div>
+  );
+}
+
 function RetrievalAnswer({ answer, notice }: { answer: RagAnswer; notice?: string }) {
   return (
     <div className="space-y-3">
@@ -187,10 +213,7 @@ function LlmAnswer({
   return (
     <div className="space-y-1">
       {m.text === "" ? (
-        <div className="flex items-center gap-2 text-sm text-slate-500">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-covblue" />
-          Writing the answer...
-        </div>
+        <TypingStatus phrases={LLM_STATUS} />
       ) : (
         <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">
           {m.text}
@@ -528,10 +551,7 @@ export default function ChatPanel() {
                         Couldn't search the budget just now. Try again in a moment.
                       </p>
                     ) : m.retrieval === null ? (
-                      <div className="flex items-center gap-2 text-sm text-slate-500">
-                        <span className="h-2 w-2 animate-pulse rounded-full bg-covblue" />
-                        Searching the budget...
-                      </div>
+                      <TypingStatus phrases={RETRIEVAL_STATUS} />
                     ) : (
                       <div className="space-y-1">
                         <RetrievalAnswer answer={m.retrieval} notice={m.notice} />
