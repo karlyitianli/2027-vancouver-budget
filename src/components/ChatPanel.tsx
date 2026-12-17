@@ -175,12 +175,12 @@ function TypingStatus({ phrases }: { phrases: string[] }) {
   }, [phrases]);
   return (
     <div className="flex items-center gap-2 text-sm text-slate-500" role="status">
-      <span aria-hidden className="flex gap-1">
+      <span aria-hidden className="flex items-center gap-1">
         {[0, 1, 2].map((d) => (
           <span
             key={d}
-            className="h-2 w-2 animate-[typing-dot_1.1s_ease-in-out_infinite] rounded-full bg-covblue"
-            style={{ animationDelay: `${d * 180}ms` }}
+            className="h-2 w-2 animate-[typing-dot_0.9s_ease-in-out_infinite] rounded-full bg-covblue"
+            style={{ animationDelay: `${d * 150}ms` }}
           />
         ))}
       </span>

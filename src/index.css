@@ -83,17 +83,18 @@ body {
   display: none;
 }
 
-/* Karl (Dec 17): typing indicator dots for the chat panel (three dots pulsing
-   in sequence, like a messenger "typing" cue). Used by ChatPanel's status rows. */
+/* Karl (Dec 17): typing indicator dots for the chat panel (three dots bouncing
+   up and down in sequence, a wave travelling across them, like the iMessage
+   "typing" cue). Used by ChatPanel's status rows. */
 @keyframes typing-dot {
   0%,
   60%,
   100% {
-    opacity: 0.25;
-    transform: scale(0.85);
+    transform: translateY(0);
+    opacity: 0.4;
   }
   30% {
+    transform: translateY(-4px);
     opacity: 1;
-    transform: scale(1);
   }
 }

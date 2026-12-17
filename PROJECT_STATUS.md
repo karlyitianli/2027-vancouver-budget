@@ -511,3 +511,6 @@ Chat: Perplexity-style citation chips (commit pending).
 ## Dec 17, ~3:20pm PT - Fo-style typing indicator in chat
 - Chat status rows now show three pulsing dots (staggered opacity/scale keyframes, .typing-dot animation in index.css) instead of the single static dot, with the label cycling every 1.4s: retrieval wait cycles "Thinking..." -> "Let me check...", LLM wait cycles "Finding the answer..." -> "Writing the answer...". Replaces "Searching the budget..." and "Writing the answer...". role="status" on the row so screen readers announce it.
 - tsc/tests/build green. Deploy out on push.
+
+## Dec 17, ~3:40pm PT (Karl) — Typing dots: bounce wave instead of pulse
+- ChatPanel typing indicator dots now bounce up and down in sequence (a wave travels across them, iMessage-style) instead of pulsing in place. Keyframes: translateY 0 -> -4px at 30%, opacity 0.4 -> 1, 0.9s ease-in-out infinite; stagger tightened 180ms -> 150ms; dots row gets items-center so they bounce around the centerline.
