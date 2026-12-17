@@ -428,3 +428,11 @@ On Dec 15 council voted to defer the 2027 budget decision to **January 12, 2027*
 - **Q45** ("How can you have a say?"): blurb, body, fact row, same treatment.
 - **Q2 process card** (QuestionCard.tsx): step 2 now says the vote is Jan 12, deferred from Dec 15.
 Note: the deferral is from news reporting, not the budget PDF, so these updates carry no page citation.
+### December 17, 2026 (~9:45am PT)
+
+Chat: Perplexity-style citation chips (commit pending).
+
+- ChatPanel answer passages now cite with a chip in the Perplexity pattern: favicon + "vancouver.ca" + page number ("p. 12"), still linking straight to that page of the budget PDF.
+- Dropped the old bare "p. N" pill and the FileText icon that opened each passage; the chip now carries the source identity.
+- Each passage cites exactly one page, so there is no "+N" case in the data; the page number rides in the chip instead.
+- tsc + build clean.

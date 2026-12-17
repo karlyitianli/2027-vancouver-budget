@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
   Building2,
-  FileText,
   Home,
   MessageCircle,
   Percent,
@@ -25,15 +24,22 @@ const STARTERS = [
   { icon: Building2, text: "What's being built with the capital budget?" },
 ];
 
-function PageChip({ page }: { page: number }) {
+function SourceChip({ page }: { page: number }) {
   return (
     <a
       href={pdfUrlForPage(page)}
       target="_blank"
       rel="noreferrer"
-      className="ml-1 inline-flex shrink-0 items-center rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-covblue ring-1 ring-slate-200 hover:underline"
+      aria-label={`Source: City of Vancouver budget PDF, page ${page}`}
+      className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-white py-0.5 pl-1.5 pr-2 text-xs font-semibold text-covblue ring-1 ring-slate-200 transition hover:bg-slate-50 hover:ring-covblue/40"
     >
-      p. {page}
+      <img
+        src={`${import.meta.env.BASE_URL}favicon.svg`}
+        alt=""
+        className="h-3 w-3"
+      />
+      vancouver.ca
+      <span className="font-medium text-slate-400">p. {page}</span>
     </a>
   );
 }
@@ -58,9 +64,8 @@ function AnswerBody({ answer }: { answer: RagAnswer }) {
       {answer.passages.map((p, i) => (
         <div key={i} className="rounded-xl bg-page p-3">
           <p className="text-sm leading-relaxed text-slate-700">
-            <FileText className="mr-1 inline h-3.5 w-3.5 text-slate-500" />
             {p.text.length > 340 ? p.text.slice(0, 340) + "…" : p.text}
-            <PageChip page={p.page} />
+            <SourceChip page={p.page} />
           </p>
         </div>
       ))}
