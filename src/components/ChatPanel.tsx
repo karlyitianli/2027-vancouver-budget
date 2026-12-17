@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   ArrowUp,
   Building2,
+  ChevronDown,
+  ChevronRight,
   Home,
   MessageCircle,
   Percent,
@@ -15,7 +17,8 @@ import { PDF_URL, pdfUrlForPage } from "@/data/budget";
 
 type Msg =
   | { role: "user"; text: string }
-  | { role: "assistant"; answer: RagAnswer | null; failed?: boolean };
+  | { role: "assistant"; answer: RagAnswer | null; failed?: boolean }
+  | { role: "assistant"; intro: true };
 
 const STARTERS = [
   { icon: Scale, text: "How much is the police budget?" },
@@ -41,6 +44,62 @@ function SourceChip({ page }: { page: number }) {
       vancouver.ca
       <span className="font-medium text-slate-400">p. {page}</span>
     </a>
+  );
+}
+
+function IntroMessage() {
+  const [showDisclaimers, setShowDisclaimers] = useState(true);
+  return (
+    <div className="rounded-xl bg-page p-3">
+      <p className="text-sm leading-relaxed text-slate-700">
+        Hi! I'm the 2027 Budget Explorer chat bot. I'm here to answer your questions and
+        provide information, directing you to information on vancouver.ca when needed.
+      </p>
+      <p className="text-sm leading-relaxed text-slate-700">
+        I'm currently in a testing phase (beta), which means I'm still improving and
+        learning from your feedback. You can help me get better by submitting feedback
+        after each of my responses. Please do not share any personal, confidential, or
+        sensitive information.
+      </p>
+      <button
+        onClick={() => setShowDisclaimers((v) => !v)}
+        aria-expanded={showDisclaimers}
+        className="mt-1 flex cursor-pointer items-center gap-1 text-xs font-semibold text-slate-500 transition hover:text-slate-700"
+      >
+        {showDisclaimers ? (
+          <ChevronDown className="h-3.5 w-3.5" />
+        ) : (
+          <ChevronRight className="h-3.5 w-3.5" />
+        )}
+        {showDisclaimers ? "Hide disclaimers" : "Show disclaimers"}
+      </button>
+      {showDisclaimers && (
+        <div className="mt-1.5 border-l-2 border-slate-200 pl-3">
+          <p className="text-xs leading-relaxed text-slate-500">The chat bot:</p>
+          <ul className="list-disc space-y-1 py-1 pl-4 text-xs leading-relaxed text-slate-500">
+            <li>
+              Provides content from publicly available documents on vancouver.ca and it
+              may be inaccurate or outdated. Please only use for general inquiries. It
+              cannot address specific questions that need analysis or access to
+              non-public information.
+            </li>
+            <li>
+              Is for informational purposes only and does not constitute legal,
+              financial, or professional advice.
+            </li>
+            <li>Interactions are logged and monitored to improve service quality.</li>
+          </ul>
+          <a
+            href="https://vancouver.ca/your-government/terms-of-use.aspx"
+            target="_blank"
+            rel="noreferrer"
+            className="text-xs font-semibold text-covblue hover:underline"
+          >
+            Terms of Use
+          </a>
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -86,6 +145,7 @@ export default function ChatPanel() {
 
   useEffect(() => {
     if (!open) return;
+    setMsgs((m) => (m.length === 0 ? [{ role: "assistant", intro: true } as Msg] : m));
     closeButtonRef.current?.focus();
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -173,7 +233,7 @@ export default function ChatPanel() {
         <header className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
           <div className="flex items-center gap-2.5">
             <img
-              src={`${import.meta.env.BASE_URL}favicon.svg`}
+              src={`${import.meta.env.BASE_URL}bot-icon.png`}
               alt=""
               className="h-8 w-8 rounded-full bg-white shadow-sm"
             />
@@ -196,7 +256,7 @@ export default function ChatPanel() {
           {msgs.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center gap-5 text-center">
               <img
-                src={`${import.meta.env.BASE_URL}favicon.svg`}
+                src={`${import.meta.env.BASE_URL}bot-icon.png`}
                 alt=""
                 className="h-14 w-14 rounded-full bg-white shadow-md"
               />
@@ -223,6 +283,8 @@ export default function ChatPanel() {
                       {m.text}
                     </div>
                   </div>
+                ) : "intro" in m ? (
+                  <IntroMessage key={i} />
                 ) : (
                   <div key={i}>
                     {m.failed ? (
@@ -255,6 +317,25 @@ export default function ChatPanel() {
                     )}
                   </div>
                 )
+              )}
+              {msgs.every((m) => m.role === "assistant" && "intro" in m) && (
+                <div className="pt-1">
+                  <h2 className="mb-1 text-base font-bold text-slate-800">
+                    How can I help you today?
+                  </h2>
+                  <div className="w-full space-y-1 text-left">
+                    {STARTERS.map((s) => (
+                      <button
+                        key={s.text}
+                        onClick={() => submit(s.text)}
+                        className="flex w-full cursor-pointer items-center gap-3 rounded-lg px-3 py-2.5 text-sm text-slate-700 transition hover:bg-slate-50"
+                      >
+                        <s.icon className="text-slate-400" style={{ height: 18, width: 18 }} />
+                        {s.text}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
           )}

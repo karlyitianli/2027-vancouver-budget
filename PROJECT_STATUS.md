@@ -436,3 +436,12 @@ Chat: Perplexity-style citation chips (commit pending).
 - Dropped the old bare "p. N" pill and the FileText icon that opened each passage; the chip now carries the source identity.
 - Each passage cites exactly one page, so there is no "+N" case in the data; the page number rides in the chip instead.
 - tsc + build clean.
+
+### December 17, 2026 (~1:30pm PT)
+
+**Chat: bot icon + intro/disclaimer script (unofficial, adapted from the City's chatbot copy)**
+- Swapped the chat header and empty-state icons from favicon.svg to a new bot icon (public/bot-icon.png, 200x200).
+- First open of the panel seeds an assistant intro message: greeting, beta/testing-phase note, feedback thumbs nudge, "do not share personal info" line.
+- Collapsible "Hide disclaimers" section (ChevronDown/Right, default expanded) with three bullets: publicly available documents only / informational not professional advice / interactions logged and monitored. Links to vancouver.ca Terms of Use.
+- First line adapted to "2027 Budget Explorer chat bot" (not "City of Vancouver's chatbot") so the unofficial site doesn't claim City identity; rest of the script verbatim.
+- Starter buttons ("How can I help you today?") now render under the intro until the first real answer.
