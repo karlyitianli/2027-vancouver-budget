@@ -50,7 +50,7 @@ function SourceChip({ page }: { page: number }) {
 function IntroMessage() {
   const [showDisclaimers, setShowDisclaimers] = useState(true);
   return (
-    <div className="rounded-xl bg-page p-3">
+    <div>
       <p className="text-sm leading-relaxed text-slate-700">
         Hi! I'm the 2027 Budget Explorer chat bot. I'm here to answer your questions and
         provide information, directing you to information on vancouver.ca when needed.
@@ -103,6 +103,63 @@ function IntroMessage() {
   );
 }
 
+// Karl (Dec 17): bot replies are plain text instead of grey bubbles. There is
+// no language model in phase 1 (answers come from the static search index), so
+// "streaming" is a typewriter reveal of each retrieved passage, with its page
+// chip appearing once the text is fully shown. Honors prefers-reduced-motion
+// by rendering instantly.
+function StreamedPassage({
+  text,
+  page,
+  delay,
+}: {
+  text: string;
+  page: number;
+  delay: number;
+}) {
+  // Render the full text immediately under prefers-reduced-motion; otherwise
+  // the effect below streams it.
+  const [shown, setShown] = useState(() =>
+    typeof window !== "undefined" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? text.length
+      : 0,
+  );
+  const done = shown >= text.length;
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let raf = 0;
+    let start: number | null = null;
+    const duration = Math.min(1600, Math.max(500, text.length * 3));
+    const step = (t: number) => {
+      if (start === null) start = t;
+      const elapsed = t - start - delay;
+      if (elapsed <= 0) {
+        raf = requestAnimationFrame(step);
+        return;
+      }
+      const n = Math.min(text.length, Math.round((elapsed / duration) * text.length));
+      setShown((prev) => (n > prev ? n : prev));
+      if (n < text.length) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+    // setShown is stable; listed for the linter.
+  }, [text, delay, setShown]);
+  return (
+    <p className="text-sm leading-relaxed text-slate-700">
+      {text.slice(0, shown)}
+      {!done && (
+        <span
+          aria-hidden
+          className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse rounded-full bg-slate-400 align-middle"
+        />
+      )}
+      {done && <SourceChip page={page} />}
+    </p>
+  );
+}
+
 function AnswerBody({ answer }: { answer: RagAnswer }) {
   return (
     <div className="space-y-3">
@@ -121,12 +178,12 @@ function AnswerBody({ answer }: { answer: RagAnswer }) {
         </a>
       )}
       {answer.passages.map((p, i) => (
-        <div key={i} className="rounded-xl bg-page p-3">
-          <p className="text-sm leading-relaxed text-slate-700">
-            {p.text.length > 340 ? p.text.slice(0, 340) + "…" : p.text}
-            <SourceChip page={p.page} />
-          </p>
-        </div>
+        <StreamedPassage
+          key={i}
+          text={p.text.length > 340 ? p.text.slice(0, 340) + "…" : p.text}
+          page={p.page}
+          delay={i * 350}
+        />
       ))}
     </div>
   );
@@ -279,7 +336,7 @@ export default function ChatPanel() {
               {msgs.map((m, i) =>
                 m.role === "user" ? (
                   <div key={i} className="flex justify-end">
-                    <div className="max-w-[85%] rounded-2xl rounded-br-md bg-navy px-4 py-2.5 text-sm text-white">
+                    <div className="max-w-[85%] rounded-2xl rounded-br-md bg-page px-4 py-2.5 text-sm text-slate-700">
                       {m.text}
                     </div>
                   </div>
@@ -288,9 +345,9 @@ export default function ChatPanel() {
                 ) : (
                   <div key={i}>
                     {m.failed ? (
-                      <div className="rounded-xl bg-page p-3 text-sm text-slate-600">
+                      <p className="text-sm leading-relaxed text-slate-600">
                         Couldn't search the budget just now. Try again in a moment.
-                      </div>
+                      </p>
                     ) : m.answer === null ? (
                       <div className="flex items-center gap-2 text-sm text-slate-500">
                         <span className="h-2 w-2 animate-pulse rounded-full bg-covblue" />

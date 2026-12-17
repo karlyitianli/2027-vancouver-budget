@@ -445,3 +445,13 @@ Chat: Perplexity-style citation chips (commit pending).
 - Collapsible "Hide disclaimers" section (ChevronDown/Right, default expanded) with three bullets: publicly available documents only / informational not professional advice / interactions logged and monitored. Links to vancouver.ca Terms of Use.
 - First line adapted to "2027 Budget Explorer chat bot" (not "City of Vancouver's chatbot") so the unofficial site doesn't claim City identity; rest of the script verbatim.
 - Starter buttons ("How can I help you today?") now render under the intro until the first real answer.
+
+## Dec 17, ~1:40pm PT — Chat restyle: plain streamed bot replies, grey user bubbles
+- Karl's asks: understand why the bot replies with cards; make it more conversational; stream reply text without a bubble; restyle user messages to match the grey bubble style the bot used.
+- Why cards (design note): phase 1 chat has no language model. Each reply is a retrieval result: the strongest match shown as the explainer Question card (tap to open the full answer) plus the raw budget-document passages that matched, each with a page chip. Nothing is generated, so nothing can be paraphrased conversationally yet.
+- Shipped in ChatPanel.tsx:
+  - User bubbles: navy filled -> the same grey (bg-page, slate-700 text) the bot bubbles used; shape and right tail unchanged.
+  - Bot passages: grey boxes removed; each passage now renders as plain text with a typewriter reveal (fast, ~0.5-1.6s per passage, staggered 350ms), its vancouver.ca page chip appears when the text finishes. prefers-reduced-motion renders instantly (no animation).
+  - Intro message and the failure line: bubbles removed, plain text like other bot replies. Q&A card, thumbs feedback, loading dots unchanged.
+  - Lint 0 errors; tests 5/5.
+- Not yet done (Karl's call): making the reply itself conversational (lead with the curated answer sentence, demote raw passages to a sources line) needs either template phrasing now or the phase 2 LLM from RAG_CHAT_PLAN.md; real token streaming also arrives with phase 2.
