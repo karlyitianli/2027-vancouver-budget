@@ -365,3 +365,20 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
   input, clear button) used by both spots; sidebar placeholder unified to
   slate-500 to match.
 - Build, lint (7 pre-existing warnings, 0 errors), 5 tests green.
+
+## Dec 16, 2026 — Category tabs below 1024px
+
+- Karl's follow-up to the card-level search: a row of tabs under the input,
+  "All" selected by default plus one tab per question category, named
+  concisely (one word or less, per Karl). Names: Basics, Sources, Spending,
+  Changes, Homeowners, Renters, Business, Journalists, Parents, Students
+  (sidebar order).
+- Clicking a tab filters the question cards to that category; the filter
+  combines with search text (tab + search both apply). "All" restores the
+  full list. Tabs render only below lg, under the card-level search; the
+  sidebar panel is unchanged for now (Karl: card search only for now).
+- Row scrolls horizontally instead of wrapping, selected tab is a filled
+  covblue pill, the rest quiet outline pills, aria-pressed on each button.
+- filterQuestions gained an optional group parameter; short labels live in
+  src/lib/questionSearch.ts (CATEGORY_TABS) so tabs and data stay in sync.
+- Build, lint (7 pre-existing warnings, 0 errors), 5 tests green.

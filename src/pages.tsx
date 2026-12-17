@@ -5,7 +5,7 @@ import QuestionSidebar from "@/components/QuestionSidebar";
 import { QuestionCard } from "@/components/QuestionCard";
 import { DonutBySource, PoliceCompare, ServicesBar, TaxWaterfall } from "@/components/charts";
 import { PDF_URL, questions, type Question } from "@/data/budget";
-import { filterQuestions, isSearching } from "@/lib/questionSearch";
+import { CATEGORY_TABS, filterQuestions, isSearching } from "@/lib/questionSearch";
 
 // Per-route document titles (WCAG 2.4.2): the SPA previously shipped one
 // shared title for every route.
@@ -17,6 +17,15 @@ function usePageTitle(title?: string) {
   }, [title]);
 }
 
+// Pill styling for the card-level category tabs: the selected tab is filled
+// covblue, the rest are quiet outline pills.
+const catTabClass = (selected: boolean) =>
+  `shrink-0 rounded-full border px-3.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-covblue/40 ${
+    selected
+      ? "border-covblue bg-covblue text-white"
+      : "border-slate-200 bg-white text-slate-600 hover:border-covblue hover:text-covblue"
+  }`;
+
 export function Home() {
   usePageTitle();
   const [active, setActive] = useState(questions[0]?.id ?? "q1");
@@ -24,7 +33,11 @@ export function Home() {
   // (below lg / 1024px): the sidebar and its search live in the menu drawer
   // there, so this is the only always-visible way to find a question.
   const [cardQuery, setCardQuery] = useState("");
-  const visibleQuestions = filterQuestions(cardQuery);
+  // Category tabs under the card-level search (Karl, Dec 16): "All" by
+  // default, then one tab per question category. Picking a tab narrows the
+  // cards to that category on top of any search text.
+  const [activeCat, setActiveCat] = useState("all");
+  const visibleQuestions = filterQuestions(cardQuery, activeCat);
   const searchingCards = isSearching(cardQuery);
 
   // Deep links like /#q14 (shared links, and question picks from the menu on
@@ -69,6 +82,32 @@ export function Home() {
             onChange={setCardQuery}
             className="lg:hidden"
           />
+          <div
+            className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 lg:hidden"
+            aria-label="Filter questions by category"
+          >
+            <div className="flex w-max gap-2">
+              <button
+                type="button"
+                aria-pressed={activeCat === "all"}
+                onClick={() => setActiveCat("all")}
+                className={catTabClass(activeCat === "all")}
+              >
+                All
+              </button>
+              {CATEGORY_TABS.map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  aria-pressed={activeCat === tab.id}
+                  onClick={() => setActiveCat(tab.id)}
+                  className={catTabClass(activeCat === tab.id)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+          </div>
           {visibleQuestions.map((q) => (
             <QuestionCard key={q.id} q={q} />
           ))}
