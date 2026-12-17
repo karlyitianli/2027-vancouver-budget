@@ -1,9 +1,9 @@
 // Phase 2: LLM answers through the Cloudflare Worker proxy (worker/worker.js).
 // The worker keeps the Gemini key server-side, answers only from the passages
-// the client retrieves, and streams plain text back. CHAT_WORKER_URL stays
-// empty until the worker is deployed; the chat then runs in retrieval-only
-// mode (plain text, no cards). Flip the constant once the worker URL exists.
-export const CHAT_WORKER_URL = "";
+// the client retrieves, and streams plain text back. Deployed Dec 17 by Karl:
+// 2027-vancouver-budget-chat.karl-yitian-li.workers.dev (worker/worker.js).
+export const CHAT_WORKER_URL =
+  "https://2027-vancouver-budget-chat.karl-yitian-li.workers.dev/";
 
 export type HistoryTurn = { role: "user" | "assistant"; text: string };
 
