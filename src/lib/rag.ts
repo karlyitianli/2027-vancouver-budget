@@ -1,6 +1,8 @@
 // Client-side RAG over the City of Vancouver 2027 budget document.
 // Index and embeddings are built ahead of time (scripts/build-rag-index.mjs)
 // and served statically; the query is embedded in the browser.
+import { PDF_PAGE_OFFSET } from "@/data/budget";
+
 type PageChunk = { kind: "page"; page: number; text: string };
 export type QaChunk = { kind: "qa"; id: string; num: number; title: string; blurb: string };
 type Chunk = PageChunk | QaChunk;
@@ -69,7 +71,9 @@ export async function ask(query: string): Promise<RagAnswer> {
     if (passages.length >= 3) break;
     if (item.kind !== "page" || seenPages.has(item.page)) continue;
     seenPages.add(item.page);
-    passages.push({ page: item.page, text: item.text, score });
+    // chunks.json stores physical PDF pages (printed p. 12 = physical 16);
+    // everything downstream (chips, worker prompt) speaks printed pages.
+    passages.push({ page: item.page - PDF_PAGE_OFFSET, text: item.text, score });
   }
   return { qa, passages };
 }
@@ -100,7 +104,9 @@ export async function askWithSuggestions(
     if (passages.length >= 3) break;
     if (item.kind !== "page" || seenPages.has(item.page)) continue;
     seenPages.add(item.page);
-    passages.push({ page: item.page, text: item.text, score });
+    // chunks.json stores physical PDF pages (printed p. 12 = physical 16);
+    // everything downstream (chips, worker prompt) speaks printed pages.
+    passages.push({ page: item.page - PDF_PAGE_OFFSET, text: item.text, score });
   }
 
   const suggestions: Suggestion[] = scored

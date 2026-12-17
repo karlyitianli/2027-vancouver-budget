@@ -45,9 +45,9 @@ function SourceChip({ page }: { page: number }) {
       className="ml-1 inline-flex shrink-0 items-center gap-1 rounded-full bg-white py-0.5 pl-1.5 pr-2 text-xs font-semibold text-covblue ring-1 ring-slate-200 transition hover:bg-slate-50 hover:ring-covblue/40"
     >
       <img
-        src={`${import.meta.env.BASE_URL}favicon.svg`}
+        src={`${import.meta.env.BASE_URL}bot-icon.png`}
         alt=""
-        className="h-3 w-3"
+        className="h-3 w-3 rounded-full"
       />
       vancouver.ca
       <span className="font-medium text-slate-400">p. {page}</span>
@@ -56,7 +56,7 @@ function SourceChip({ page }: { page: number }) {
 }
 
 function IntroMessage() {
-  const [showDisclaimers, setShowDisclaimers] = useState(true);
+  const [showDisclaimers, setShowDisclaimers] = useState(false);
   return (
     <div>
       <p className="text-sm leading-relaxed text-slate-700">
@@ -462,11 +462,10 @@ export default function ChatPanel() {
             <img
               src={`${import.meta.env.BASE_URL}bot-icon.png`}
               alt=""
-              className="h-8 w-8 rounded-full bg-white shadow-sm"
+              className="h-8 w-8 rounded-full border border-slate-200 bg-white"
             />
             <div>
               <div className="text-sm font-bold text-navy">Budget chat</div>
-              <div className="text-xs text-slate-500">Ask the 2027 budget document</div>
             </div>
           </div>
           <button
@@ -485,7 +484,7 @@ export default function ChatPanel() {
               <img
                 src={`${import.meta.env.BASE_URL}bot-icon.png`}
                 alt=""
-                className="h-14 w-14 rounded-full bg-white shadow-md"
+                className="h-14 w-14 rounded-full border border-slate-200 bg-white"
               />
               <h2 className="text-xl font-bold text-slate-800">How can I help you today?</h2>
               <div className="w-full space-y-1 text-left">

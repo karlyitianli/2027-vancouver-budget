@@ -37,7 +37,7 @@ for (const c of cases) {
     if (passages.length >= 3) break;
     if (item.kind !== "page" || seen.has(item.page)) continue;
     seen.add(item.page);
-    passages.push({ page: item.page, text: item.text });
+    passages.push({ page: item.page - 4, text: item.text }); // physical -> printed, mirrors src/lib/rag.ts
   }
   const body = passages;
   if (qa && passages.length) body.unshift({ page: passages[0].page, text: `Curated answer from this site's fact-checked Q&A #${qa.num} ("${qa.title}"). Key figures: ${qa.blurb}. Treat this as the most reliable source when it answers the question, and lead with its key figures verbatim: ${qa.body}` });

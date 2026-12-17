@@ -501,3 +501,9 @@ Chat: Perplexity-style citation chips (commit pending).
 - Deleted 15 unreferenced files (~2.3 MB): the Dec 14 Figma exports and favicon iterations at the repo root (f17-hdr/hero/top, fav-check-16/big, frame13-53, frame17-871/1813, logo/lotus/lotus2-preview, mockup-home.png/svg), the unused duplicate cov-logo.svg at the root (SiteHeader imports @/assets/cov-logo.svg), and public/icon-512.png (no webmanifest references it; favicon.ico/svg + apple-touch-icon cover the icon needs).
 - Verified each by reference scan (code, index.html, md) before deleting; all remain recoverable in git history.
 - Kept: favicon.ico/favicon.svg/apple-touch-icon.png, public/bot-icon.png (chat FAB), src/assets/cov-logo.svg (header) and src/assets/vancouver-skyline.jpg (hero).
+
+## Dec 17, ~3:10pm PT - Chat chips cite printed pages; header/beta polish
+- Chip bug root cause: chunks.json stores PHYSICAL pdf pages (printed p. 12 = physical 16), so chat chips labelled and opened 4 pages past the cited content (pdfUrlForPage then added the +4 offset on top). Fixed in src/lib/rag.ts: page-chunk passages now convert physical -> printed (item.page - PDF_PAGE_OFFSET) at read time, so chips, the worker prompt, and Gemini's (p. N) citations all speak printed pages and every chip opens the right physical page. Verified against the PDF itself with pypdf (footers: physical 16 = printed 12, physical 292 = printed 288; offset 4 holds throughout).
+- evals/llm-eval.mjs mirrors the same conversion (still 5/5).
+- UI: source chip icon now the flower-only bot icon (bot-icon.png) instead of the full City of Vancouver logo favicon; chat header drops the "Ask the 2027 budget document" subtitle; both bot avatars lose the drop shadow and gain a 1px border-slate-200; disclaimers collapsed by default (toggle now reads "Show disclaimers").
+- tsc/build/lint/tests green (5 passed). Deploy out on push.
