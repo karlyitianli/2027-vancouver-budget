@@ -415,3 +415,8 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
   forcing width. Verified: scrollWidth == clientWidth at 700/768/820/900/985/
   1023/1024/1080/1200. Build, lint (7 pre-existing warnings, 0 errors),
   5 tests green.
+
+## Dec 16, ~9:50pm PT — Shared search query across breakpoints
+- Bug (Karl): typing a no-match query (e.g. "asdf") in the card-level search below lg, then resizing above 1024px, left an awkward "No questions match" with an empty sidebar search.
+- Fix: one shared query state, owned by App.tsx. The card-level search (Home), the desktop sidebar panel, and the menu-drawer panel all read/write it. QuestionPanel accepts optional controlled `query`/`onQueryChange` props and falls back to internal state when standalone.
+- Verified locally in a real browser: type "asdf" at 900px → "No questions match"; resize to 1200px → sidebar input shows "asdf", count pill 0; clear in sidebar → 46 back; type "water" at 1200px → resize to 900px → card input shows "water", 1 matching card.

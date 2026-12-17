@@ -28,7 +28,13 @@ const drawerLinkClass = ({ isActive }: { isActive: boolean }) =>
 // drawer shows the question navigation on every page (off-home picks jump to
 // the question on the home page), every drawer link closes the panel, and the
 // item order is Home, Charts, Budget report, About in both navs.
-export default function SiteHeader() {
+export default function SiteHeader({
+  query,
+  onQueryChange,
+}: {
+  query: string;
+  onQueryChange: (q: string) => void;
+}) {
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -181,7 +187,7 @@ export default function SiteHeader() {
               About
             </NavLink>
           </nav>
-          <QuestionPanel active="" onSelect={goToQuestion} />
+          <QuestionPanel active="" onSelect={goToQuestion} query={query} onQueryChange={onQueryChange} />
         </div>
       </aside>
     </header>

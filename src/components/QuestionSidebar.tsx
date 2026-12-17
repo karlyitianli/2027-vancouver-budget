@@ -13,11 +13,20 @@ import { SearchField } from "@/components/SearchField";
 export function QuestionPanel({
   active,
   onSelect,
+  query: queryProp,
+  onQueryChange,
 }: {
   active: string;
   onSelect: (q: Question) => void;
+  query?: string;
+  onQueryChange?: (q: string) => void;
 }) {
-  const [query, setQuery] = useState("");
+  // Controlled when the caller owns the query (the card search and this
+  // search share one query, Karl, Dec 16); otherwise self-contained, as in
+  // standalone embeds.
+  const [fallbackQuery, setFallbackQuery] = useState("");
+  const query = queryProp ?? fallbackQuery;
+  const setQuery = onQueryChange ?? setFallbackQuery;
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const searching = isSearching(query);
   const visible = filterQuestions(query);
@@ -111,13 +120,17 @@ export function QuestionPanel({
 export default function QuestionSidebar({
   active,
   onSelect,
+  query,
+  onQueryChange,
 }: {
   active: string;
   onSelect: (q: Question) => void;
+  query?: string;
+  onQueryChange?: (q: string) => void;
 }) {
   return (
     <aside className="hidden self-start lg:sticky lg:top-24 lg:block">
-      <QuestionPanel active={active} onSelect={onSelect} />
+      <QuestionPanel active={active} onSelect={onSelect} query={query} onQueryChange={onQueryChange} />
     </aside>
   );
 }

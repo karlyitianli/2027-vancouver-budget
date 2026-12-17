@@ -26,19 +26,26 @@ const catTabClass = (selected: boolean) =>
       : "border-slate-200 bg-white text-slate-600 hover:border-covblue hover:text-covblue"
   }`;
 
-export function Home() {
+export function Home({
+  query,
+  onQueryChange,
+}: {
+  query: string;
+  onQueryChange: (q: string) => void;
+}) {
   usePageTitle();
   const [active, setActive] = useState(questions[0]?.id ?? "q1");
-  // Card-level search for the widths where the question sidebar is hidden
-  // (below lg / 1024px): the sidebar and its search live in the menu drawer
-  // there, so this is the only always-visible way to find a question.
-  const [cardQuery, setCardQuery] = useState("");
+  // The query here is shared with the sidebar's search (App owns the state,
+  // Karl, Dec 16): below lg / 1024px this card-level search is the only
+  // visible input, above lg the sidebar's takes over, and the query survives
+  // resizing across the breakpoint instead of leaving an empty sidebar over
+  // a "no questions match" column.
   // Category tabs under the card-level search (Karl, Dec 16): "All" by
   // default, then one tab per question category. Picking a tab narrows the
   // cards to that category on top of any search text.
   const [activeCat, setActiveCat] = useState("all");
-  const visibleQuestions = filterQuestions(cardQuery, activeCat);
-  const searchingCards = isSearching(cardQuery);
+  const visibleQuestions = filterQuestions(query, activeCat);
+  const searchingCards = isSearching(query);
 
   // Deep links like /#q14 (shared links, and question picks from the menu on
   // other pages) land on that question. The charts measure themselves for the
@@ -75,11 +82,11 @@ export function Home() {
     <>
       <Hero />
       <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:px-6 lg:grid-cols-[340px_1fr]">
-        <QuestionSidebar active={active} onSelect={select} />
+        <QuestionSidebar active={active} onSelect={select} query={query} onQueryChange={onQueryChange} />
         <div className="mx-auto w-full max-w-3xl min-w-0 space-y-6 lg:mx-0 lg:max-w-none">
           <SearchField
-            value={cardQuery}
-            onChange={setCardQuery}
+            value={query}
+            onChange={onQueryChange}
             className="lg:hidden"
           />
           <div
@@ -113,7 +120,7 @@ export function Home() {
           ))}
           {searchingCards && visibleQuestions.length === 0 && (
             <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-500">
-              No questions match &ldquo;{cardQuery.trim()}&rdquo;.
+              No questions match &ldquo;{query.trim()}&rdquo;.
             </p>
           )}
         </div>
