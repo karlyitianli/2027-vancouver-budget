@@ -5,7 +5,7 @@ Independent Q&A site that makes the City of Vancouver's Proposed 2027 Budget
 document. Live: https://karls.design/2027-vancouver-budget/ (GitHub Pages,
 deploys on push to main).
 
-Updated: Dec 16, 2026.
+Updated: Dec 17, 2026.
 
 ## What exists now (v1, milestones 1 + home view of the Figma design)
 
@@ -496,3 +496,8 @@ Chat: Perplexity-style citation chips (commit pending).
 ## Dec 17, ~3:00pm PT - README refresh + security audit
 - README was stale (said 45 Q&As / nine groups, no chat): now 46 Q&As / ten groups, added chat + worker/README + evals pointers, and "Planned home" replaced with the live URL.
 - Security audit (Dec 17): scanned all 56 commits for real key formats (AIza…, sk-…, GitHub/AWS tokens, private keys) — zero hits; no .env/credential/pem files tracked; Gemini key lives only as a Cloudflare Worker secret (env.GEMINI_API_KEY); live site bundle and index.html scanned for embedded keys — none. Worker CORS allowlisted to karls.design + localhost, POST-only, per-IP throttle with 429 → {error:"quota"|"rate_limited"} fallback path.
+
+## Dec 17, ~3:05pm PT - Repo hygiene: removed stray image exports
+- Deleted 15 unreferenced files (~2.3 MB): the Dec 14 Figma exports and favicon iterations at the repo root (f17-hdr/hero/top, fav-check-16/big, frame13-53, frame17-871/1813, logo/lotus/lotus2-preview, mockup-home.png/svg), the unused duplicate cov-logo.svg at the root (SiteHeader imports @/assets/cov-logo.svg), and public/icon-512.png (no webmanifest references it; favicon.ico/svg + apple-touch-icon cover the icon needs).
+- Verified each by reference scan (code, index.html, md) before deleting; all remain recoverable in git history.
+- Kept: favicon.ico/favicon.svg/apple-touch-icon.png, public/bot-icon.png (chat FAB), src/assets/cov-logo.svg (header) and src/assets/vancouver-skyline.jpg (hero).
