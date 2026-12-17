@@ -90,7 +90,7 @@ export default function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6">
         <Link to="/" className="flex items-center gap-3 sm:gap-4">
           <img src={logo} alt="City of Vancouver" className="h-8 w-auto sm:h-10" />
-          <div className="hidden h-10 w-px bg-slate-200 sm:block" />
+          <div className="h-8 w-px shrink-0 bg-slate-200 sm:h-10" />
           <div className="text-sm font-bold leading-tight text-covgreen-text sm:text-lg">
             2027 Budget Explorer
           </div>

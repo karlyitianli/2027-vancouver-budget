@@ -390,3 +390,11 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
   (scrollbar-width: none, ::-webkit-scrollbar display none) and applied it to
   the tab row wrapper; the row still scrolls by touch, trackpad and drag.
 - Build, lint (7 pre-existing warnings, 0 errors), 5 tests green.
+
+## Dec 16, 2026 — Header divider at every width
+
+- Karl noticed the thin vertical divider between the City of Vancouver logo
+  and the "2027 Budget Explorer" title disappears below sm (640px): it shipped
+  as `hidden sm:block`. Restored it at all widths (h-8 below sm, h-10 at sm+,
+  shrink-0 so it never collapses when the header gets tight).
+- Build, lint (7 pre-existing warnings, 0 errors), 5 tests green.
