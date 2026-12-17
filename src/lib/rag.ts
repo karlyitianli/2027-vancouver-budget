@@ -73,3 +73,40 @@ export async function ask(query: string): Promise<RagAnswer> {
   }
   return { qa, passages };
 }
+
+export type Suggestion = { num: number; title: string };
+
+// One embedding pass that returns the retrieval answer plus Perplexity-style
+// follow-up suggestions: the nearest curated Q&As to the question, excluding
+// the one already answered.
+export async function askWithSuggestions(
+  query: string,
+): Promise<{ answer: RagAnswer; suggestions: Suggestion[] }> {
+  const [extractor, index] = await Promise.all([getExtractor(), getIndex()]);
+  if (!extractor) throw new Error("search unavailable");
+  const out = (await extractor([query], { pooling: "mean", normalize: true })) as {
+    0: { data: Float32Array };
+  };
+  const qv = out[0].data;
+  const scored = index.items
+    .map((item, i) => ({ item, score: dot(qv, index.vectors[i]) }))
+    .sort((a, b) => b.score - a.score);
+
+  const qa = (scored.find((s) => s.item.kind === "qa" && s.score >= 0.65)?.item ?? null) as QaChunk | null;
+
+  const passages: { page: number; text: string; score: number }[] = [];
+  const seenPages = new Set<number>();
+  for (const { item, score } of scored) {
+    if (passages.length >= 3) break;
+    if (item.kind !== "page" || seenPages.has(item.page)) continue;
+    seenPages.add(item.page);
+    passages.push({ page: item.page, text: item.text, score });
+  }
+
+  const suggestions: Suggestion[] = scored
+    .filter((s) => s.item.kind === "qa" && s.item.num !== (qa ? qa.num : null))
+    .slice(0, 3)
+    .map((s) => ({ num: (s.item as QaChunk).num, title: (s.item as QaChunk).title }));
+
+  return { answer: { qa, passages }, suggestions };
+}

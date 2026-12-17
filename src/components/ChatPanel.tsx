@@ -4,6 +4,7 @@ import {
   Building2,
   ChevronDown,
   ChevronRight,
+  CornerDownRight,
   Home,
   MessageCircleMore,
   Percent,
@@ -12,13 +13,24 @@ import {
   ThumbsUp,
   X,
 } from "lucide-react";
-import { ask, type RagAnswer } from "@/lib/rag";
-import { PDF_URL, pdfUrlForPage } from "@/data/budget";
+import { askWithSuggestions, type RagAnswer, type Suggestion } from "@/lib/rag";
+import { askLlmStream, CHAT_WORKER_URL, type HistoryTurn } from "@/lib/askLlm";
+import { pdfUrlForPage } from "@/data/budget";
 
 type Msg =
   | { role: "user"; text: string }
-  | { role: "assistant"; answer: RagAnswer | null; failed?: boolean }
-  | { role: "assistant"; intro: true };
+  | { role: "assistant"; intro: true }
+  | {
+      role: "assistant";
+      llm: { text: string; streaming: boolean; pages: number[]; suggestions: Suggestion[] };
+    }
+  | {
+      role: "assistant";
+      retrieval: RagAnswer | null;
+      failed?: boolean;
+      notice?: string;
+      suggestions?: Suggestion[];
+    };
 
 const STARTERS = [
   { icon: Scale, text: "How much is the police budget?" },
@@ -55,8 +67,8 @@ function IntroMessage() {
         Hi! I'm the 2027 Budget Explorer chat bot. Ask me anything about the City of
         Vancouver's Proposed 2027 Budget: I search the budget document itself (the
         363-page PDF) plus the 46 Q&amp;As on this site, and I cite the exact pages my
-        answers come from. I only know what's in those documents, so I can't answer
-        questions beyond them.
+        answers come from. My written answers are drafted with AI from those same pages.
+        I only know what's in those documents, so I can't answer questions beyond them.
       </p>
       <p className="text-sm leading-relaxed text-slate-700">
         I'm in beta, so my answers may not be perfect. Please don't share personal or
@@ -89,8 +101,9 @@ function IntroMessage() {
               financial, or professional advice.
             </li>
             <li>
-              Interactions are not logged, stored, or monitored. Your chat stays in
-              this browser and is gone when you close the panel.
+              Sends questions to Google's Gemini API to draft answers, and logs,
+              stores, and monitors nothing itself. Your chat stays in this browser and
+              is gone when you close the panel.
             </li>
           </ul>
         </div>
@@ -99,11 +112,9 @@ function IntroMessage() {
   );
 }
 
-// Karl (Dec 17): bot replies are plain text instead of grey bubbles. There is
-// no language model in phase 1 (answers come from the static search index), so
-// "streaming" is a typewriter reveal of each retrieved passage, with its page
-// chip appearing once the text is fully shown. Honors prefers-reduced-motion
-// by rendering instantly.
+// Retrieval-only replies stream as plain text (typewriter reveal, reduced-motion
+// aware); the page chip appears once a passage finishes typing. No cards: phase
+// 2 falls back to this shape when the LLM worker is unavailable or out of quota.
 function StreamedPassage({
   text,
   page,
@@ -156,23 +167,10 @@ function StreamedPassage({
   );
 }
 
-function AnswerBody({ answer }: { answer: RagAnswer }) {
+function RetrievalAnswer({ answer, notice }: { answer: RagAnswer; notice?: string }) {
   return (
     <div className="space-y-3">
-      {answer.qa && (
-        <a
-          href={PDF_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="block rounded-xl border border-slate-200 bg-page p-3 transition hover:border-covblue/40"
-        >
-          <div className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Question {answer.qa.num}
-          </div>
-          <div className="mt-0.5 font-bold text-navy">{answer.qa.title}</div>
-          <div className="mt-1 text-sm text-slate-600">{answer.qa.blurb}</div>
-        </a>
-      )}
+      {notice && <p className="text-sm leading-relaxed text-slate-600">{notice}</p>}
       {answer.passages.map((p, i) => (
         <StreamedPassage
           key={i}
@@ -185,12 +183,107 @@ function AnswerBody({ answer }: { answer: RagAnswer }) {
   );
 }
 
+function LlmAnswer({
+  m,
+}: {
+  m: { text: string; streaming: boolean; pages: number[] };
+}) {
+  return (
+    <div className="space-y-1">
+      {m.text === "" ? (
+        <div className="flex items-center gap-2 text-sm text-slate-500">
+          <span className="h-2 w-2 animate-pulse rounded-full bg-covblue" />
+          Writing the answer...
+        </div>
+      ) : (
+        <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">
+          {m.text}
+          {m.streaming && (
+            <span
+              aria-hidden
+              className="ml-0.5 inline-block h-3.5 w-0.5 animate-pulse rounded-full bg-slate-400 align-middle"
+            />
+          )}
+        </p>
+      )}
+      {!m.streaming && (
+        <div className="pt-0.5">
+          <span className="text-xs text-slate-400">
+            Source: Proposed 2027 Budget, City of Vancouver
+          </span>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {m.pages.map((p) => (
+              <SourceChip key={p} page={p} />
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Perplexity-style follow-ups: curved arrow icon, one suggested question each.
+function Suggestions({
+  items,
+  onPick,
+}: {
+  items: Suggestion[];
+  onPick: (q: string) => void;
+}) {
+  if (items.length === 0) return null;
+  return (
+    <div className="mt-3 border-t border-slate-100 pt-1.5">
+      {items.map((s) => (
+        <button
+          key={s.num}
+          onClick={() => onPick(s.title)}
+          className="flex w-full cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-left text-sm text-slate-600 transition hover:bg-slate-50"
+        >
+          <CornerDownRight className="h-4 w-4 shrink-0 text-slate-400" />
+          <span className="min-w-0 flex-1 truncate">{s.title}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+// Kept for looks (Karl, Dec 17): the thumbs highlight locally and send nothing.
+type FeedbackMap = Record<number, "up" | "down">;
+type SetFeedback = (f: FeedbackMap | ((prev: FeedbackMap) => FeedbackMap)) => void;
+
+function ThumbsRow({
+  index,
+  feedback,
+  onSet,
+}: {
+  index: number;
+  feedback: FeedbackMap;
+  onSet: SetFeedback;
+}) {
+  return (
+    <div className="flex gap-1 pt-1 text-slate-300">
+      {(["up", "down"] as const).map((v) => (
+        <button
+          key={v}
+          onClick={() => onSet((f) => ({ ...f, [index]: v }))}
+          className={`cursor-pointer rounded-full p-1.5 transition hover:bg-slate-100 ${
+            feedback[index] === v ? "text-covblue" : "hover:text-slate-500"
+          }`}
+          aria-label={v === "up" ? "Helpful" : "Not helpful"}
+        >
+          {v === "up" ? <ThumbsUp className="h-3.5 w-3.5" /> : <ThumbsDown className="h-3.5 w-3.5" />}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export default function ChatPanel() {
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [feedback, setFeedback] = useState<Record<number, "up" | "down">>({});
+  const [feedback, setFeedback] = useState<FeedbackMap>({});
   const listRef = useRef<HTMLDivElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -234,23 +327,88 @@ export default function ChatPanel() {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [msgs, open]);
 
+  // Last three exchanges go to the worker as conversation memory.
+  function historyFrom(list: Msg[]): HistoryTurn[] {
+    const out: HistoryTurn[] = [];
+    for (const m of list) {
+      if (m.role === "user") out.push({ role: "user", text: m.text });
+      else if ("llm" in m) out.push({ role: "assistant", text: m.llm.text });
+      else if ("retrieval" in m && m.retrieval)
+        out.push({
+          role: "assistant",
+          text:
+            m.retrieval.qa?.blurb ??
+            (m.retrieval.passages[0]?.text.slice(0, 300) ?? ""),
+        });
+    }
+    return out.slice(-6);
+  }
+
   async function submit(text: string) {
     const q = text.trim();
     if (!q || busy) return;
     setInput("");
-    setMsgs((m) => [...m, { role: "user", text: q }, { role: "assistant", answer: null }]);
+    setMsgs((m) => [...m, { role: "user", text: q }, { role: "assistant", retrieval: null }]);
     setBusy(true);
     try {
-      const answer = await ask(q);
-      setMsgs((m) => {
-        const next = [...m];
-        next[next.length - 1] = { role: "assistant", answer };
-        return next;
-      });
+      const { answer, suggestions } = await askWithSuggestions(q);
+      const history = historyFrom(msgs);
+
+      const finishRetrieval = (notice?: string) => {
+        setMsgs((m) => {
+          const next = [...m];
+          next[next.length - 1] = { role: "assistant", retrieval: answer, notice, suggestions };
+          return next;
+        });
+      };
+
+      if (CHAT_WORKER_URL) {
+        setMsgs((m) => {
+          const next = [...m];
+          next[next.length - 1] = {
+            role: "assistant",
+            llm: { text: "", streaming: true, pages: answer.passages.map((p) => p.page), suggestions },
+          };
+          return next;
+        });
+        const result = await askLlmStream(q, history, answer.passages, (chunk) => {
+          setMsgs((m) => {
+            const next = [...m];
+            const last = next[next.length - 1];
+            if (last && last.role === "assistant" && "llm" in last) {
+              next[next.length - 1] = {
+                ...last,
+                llm: { ...last.llm, text: last.llm.text + chunk },
+              };
+            }
+            return next;
+          });
+        });
+        if (result === "ok") {
+          setMsgs((m) => {
+            const next = [...m];
+            const last = next[next.length - 1];
+            if (last && last.role === "assistant" && "llm" in last && last.llm.text.trim()) {
+              next[next.length - 1] = { ...last, llm: { ...last.llm, streaming: false } };
+            } else {
+              next[next.length - 1] = { role: "assistant", retrieval: answer, suggestions };
+            }
+            return next;
+          });
+        } else if (result === "quota") {
+          finishRetrieval(
+            "That's my limit on AI-written answers for now; the free allowance refills on its own. Here's the document directly:",
+          );
+        } else {
+          finishRetrieval();
+        }
+      } else {
+        finishRetrieval();
+      }
     } catch {
       setMsgs((m) => {
         const next = [...m];
-        next[next.length - 1] = { role: "assistant", answer: null, failed: true };
+        next[next.length - 1] = { role: "assistant", retrieval: null, failed: true };
         return next;
       });
     } finally {
@@ -263,7 +421,7 @@ export default function ChatPanel() {
       <button
         ref={fabRef}
         onClick={() => setOpen(true)}
-        aria-label="Ask about the budget"
+        aria-label="Chat with us"
         aria-expanded={open}
         aria-controls="budget-chat"
         className="fixed bottom-5 right-5 z-50 flex cursor-pointer items-center gap-2.5 rounded-xl border border-slate-200 bg-navy px-5 text-white transition hover:scale-105 hover:bg-covblue"
@@ -341,32 +499,30 @@ export default function ChatPanel() {
                   <IntroMessage key={i} />
                 ) : (
                   <div key={i}>
-                    {m.failed ? (
+                    {"llm" in m ? (
+                      <div className="space-y-1">
+                        <LlmAnswer m={m.llm} />
+                        {!m.llm.streaming && (
+                          <>
+                            <ThumbsRow index={i} feedback={feedback} onSet={setFeedback} />
+                            <Suggestions items={m.llm.suggestions} onPick={submit} />
+                          </>
+                        )}
+                      </div>
+                    ) : m.failed ? (
                       <p className="text-sm leading-relaxed text-slate-600">
                         Couldn't search the budget just now. Try again in a moment.
                       </p>
-                    ) : m.answer === null ? (
+                    ) : m.retrieval === null ? (
                       <div className="flex items-center gap-2 text-sm text-slate-500">
                         <span className="h-2 w-2 animate-pulse rounded-full bg-covblue" />
                         Searching the budget...
                       </div>
                     ) : (
                       <div className="space-y-1">
-                        <AnswerBody answer={m.answer} />
-                        <div className="flex gap-1 pt-1 text-slate-300">
-                          {(["up", "down"] as const).map((v) => (
-                            <button
-                              key={v}
-                              onClick={() => setFeedback((f) => ({ ...f, [i]: v }))}
-                              className={`cursor-pointer rounded-full p-1.5 transition hover:bg-slate-100 ${
-                                feedback[i] === v ? "text-covblue" : "hover:text-slate-500"
-                              }`}
-                              aria-label={v === "up" ? "Helpful" : "Not helpful"}
-                            >
-                              {v === "up" ? <ThumbsUp className="h-3.5 w-3.5" /> : <ThumbsDown className="h-3.5 w-3.5" />}
-                            </button>
-                          ))}
-                        </div>
+                        <RetrievalAnswer answer={m.retrieval} notice={m.notice} />
+                        <ThumbsRow index={i} feedback={feedback} onSet={setFeedback} />
+                        <Suggestions items={m.suggestions ?? []} onPick={submit} />
                       </div>
                     )}
                   </div>
