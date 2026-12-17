@@ -83,7 +83,7 @@ export function Home() {
             className="lg:hidden"
           />
           <div
-            className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 lg:hidden"
+            className="-mx-4 mt-3 overflow-x-auto px-4 pb-1 no-scrollbar lg:hidden"
             aria-label="Filter questions by category"
           >
             <div className="flex w-max gap-2">

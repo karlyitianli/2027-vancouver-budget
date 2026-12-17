@@ -382,3 +382,11 @@ Commits this section: (see git log). Deploy via GitHub Pages Actions.
 - filterQuestions gained an optional group parameter; short labels live in
   src/lib/questionSearch.ts (CATEGORY_TABS) so tabs and data stay in sync.
 - Build, lint (7 pre-existing warnings, 0 errors), 5 tests green.
+
+## Dec 16, 2026 — Hide the tab row's native scrollbar
+
+- Karl flagged the native horizontal scrollbar (with arrow buttons) showing
+  under the category tab pills. Added a no-scrollbar utility to src/index.css
+  (scrollbar-width: none, ::-webkit-scrollbar display none) and applied it to
+  the tab row wrapper; the row still scrolls by touch, trackpad and drag.
+- Build, lint (7 pre-existing warnings, 0 errors), 5 tests green.

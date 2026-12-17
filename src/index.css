@@ -71,3 +71,14 @@ html {
 body {
   @apply bg-background text-foreground font-sans antialiased;
 }
+
+/* Karl (Dec 16): hide the native scrollbar on horizontally scrollable rows
+   (the category tab pills under the below-lg search). The row still scrolls
+   by touch, trackpad and drag; the scrollbar just stops rendering. */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
