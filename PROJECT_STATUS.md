@@ -514,3 +514,6 @@ Chat: Perplexity-style citation chips (commit pending).
 
 ## Dec 17, ~3:40pm PT (Karl) — Typing dots: bounce wave instead of pulse
 - ChatPanel typing indicator dots now bounce up and down in sequence (a wave travels across them, iMessage-style) instead of pulsing in place. Keyframes: translateY 0 -> -4px at 30%, opacity 0.4 -> 1, 0.9s ease-in-out infinite; stagger tightened 180ms -> 150ms; dots row gets items-center so they bounce around the centerline.
+
+## Dec 18, ~3:10pm PT - GA4 analytics tag
+- Added the Google tag (gtag.js) snippet for G-V860QR9DCR right after <head> in index.html, matching the tag already live on the rest of karls.design, so visits to /2027-vancouver-budget/ now count in the same GA4 property and show in Reports > Realtime. Deploys out on push via the Pages action.
